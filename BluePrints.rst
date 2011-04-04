@@ -1,3 +1,4 @@
+## page was renamed from Blueprints
 Blueprints are for feature changes to Goby. Blueprints should first be registered at https://blueprints.launchpad.net/goby and then linked here for detailed discussion.
 
 Contents:
