@@ -1,19 +1,12 @@
-## Please edit system and help pages ONLY in the master wiki!
-## For more information, please see MoinMoin:MoinDev/Translation.
-##master-page:FrontPage
-#format wiki
-#language en
-#pragma section-numbers off
-= WikiName Wiki =
+= Goby Wiki =
 
-What is this wiki about?
+This is the wiki for the Goby Underwater Autonomy Project hosted at https://launchpad.net/goby. It is intended for informal documentation and developer discussion. Official documentation is available at http://gobysoft.com/doc
 
 Interesting starting points:
  * RecentChanges: see where people are currently working
  * WikiSandBox: feel free to change this page and experiment with editing
  * FindPage: find some content, explore the wiki
  * HelpOnMoinWikiSyntax: quick access to wiki markup
-
 
 == How to use this site ==
 
