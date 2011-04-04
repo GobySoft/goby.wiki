@@ -2,7 +2,12 @@
 
 This is the wiki for the Goby Underwater Autonomy Project hosted at https://launchpad.net/goby. It is intended for informal documentation and developer discussion. Official documentation is available at http://gobysoft.com/doc.
 
-Interesting starting points:
+Contents: 
+ * Blueprints: details for blueprints registered at https://blueprints.launchpad.net/goby
+ * QuickStart: get started using Goby without wasting your time. 
+ 
+
+Wiki-related contents:
  * RecentChanges: see where people are currently working
  * WikiSandBox: feel free to change this page and experiment with editing
  * FindPage: find some content, explore the wiki
