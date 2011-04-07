@@ -11,7 +11,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * AboutTheWiki: information on use of this wiki.
 
 === Other Goby Sites ===
- * Documentation: http://gobysoft.com/doc.
+ * Documentation (including Doxygen): http://gobysoft.com/doc.
  * Wiki: http://gobysoft.com/wiki
  * Mailing list: goby@mit.edu; join: http://mailman.mit.edu/mailman/listinfo/goby.
  * Ubuntu packages: https://launchpad.net/~goby-dev/+archive/ppa
