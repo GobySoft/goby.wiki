@@ -1,7 +1,7 @@
 ## page was renamed from GobyStartingPage
 == Goby Wiki ==
 
-This is the wiki for the Goby Underwater Autonomy Project: https://launchpad.net/goby.
+This is the wiki for the '''Goby Underwater Autonomy Project'''.
 
 The Goby Underwater Autonomy Project aims to create a unified framework for multiple scientific autonomous marine vehicle collaboration, seamlessly incorporating acoustic, ethernet, wifi, and serial communications. Presently the main thrust of the project is developing a set of robust acoustic networking libraries.
 
@@ -13,8 +13,8 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 
 === Other Goby Sites ===
  * {{attachment:launchpad.png|Launchpad Logo}} Home page (code, bug tracking, questions): https://launchpad.net/goby
- * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen): http://gobysoft.com/doc.
+ * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen): http://gobysoft.com/doc
  * {{attachment:moin.png|MoinMoin Logo}} Wiki: http://gobysoft.com/wiki
- * {{attachment:mailman.png|Mailman Logo}} Mailing list: goby@mit.edu; join: http://mailman.mit.edu/mailman/listinfo/goby.
+ * {{attachment:mailman.png|Mailman Logo}} Mailing list: goby@mit.edu; join: http://mailman.mit.edu/mailman/listinfo/goby
  * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages: https://launchpad.net/~goby-dev/+archive/ppa
- * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard: http://gobysoft.com/CDash/
+ * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard: http://gobysoft.com/CDash
