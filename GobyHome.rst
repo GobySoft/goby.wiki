@@ -1,3 +1,4 @@
+## page was renamed from GobyStartingPage
 == Goby Wiki ==
 
 This is the wiki for the Goby Underwater Autonomy Project: https://launchpad.net/goby.
