@@ -7,12 +7,12 @@ Please download or checkout the code using bazaar.
 
 ==== Download ====
 
-Download the latest release from: https://launchpad.net/goby/+download
+ * Download the latest release from: https://launchpad.net/goby/+download
 
-Uncompress the tar.gz file:
-{{{
+ * Uncompress the tar.gz file:
+ {{{
 tar -xfvz goby*.tgz 
-}}}
+ }}}
 
 
 ==== VCS Access (bazaar) ====
@@ -26,7 +26,7 @@ Please note that this code is likely to contain bugs.
   {{{
 bzr checkout lp:goby
   }}}
-  (Please note that the following message that is displayed by bzr is ''not'' an error, as you are only attempting to gain read access to goby (not write): {{{You have not   informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".}}} )
+  (Please note that the following message that is displayed by bzr is ''not'' an error, as you are only attempting to gain read access to goby (not write): {{{You have not informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".}}} )
   * Read / write (developers of goby):
    * Register or login to launchpad: <https://launchpad.net/goby/+login>
    * Contact <https://launchpad.net/~tes> for access to the goby project
