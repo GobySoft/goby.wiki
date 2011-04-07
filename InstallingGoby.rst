@@ -1,7 +1,7 @@
 === Platforms ===
 
- * UbuntuLinuxInstall ( >= 10.04 )
- * DebianLinuxInstall ( >= 6 [Stable] )
+ * UbuntuLinuxInstall
+ * DebianLinuxInstall
  * [[MacOSXInstall]]
  * Other Linux / Unix: InstallFromSource
 
