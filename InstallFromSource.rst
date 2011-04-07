@@ -3,7 +3,7 @@ These instructions are for installing Goby from source code for developers, user
 
 === Get Code ===
 
-Please choose one of the methods available to access the source code:
+Please download or checkout the code using bazaar.
 
 ==== Download ====
 
