@@ -29,3 +29,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
    . https://launchpad.net/~goby-dev/+archive/ppa
  * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
    . http://gobysoft.com/CDash
+
+=== Who we are ===
+
+Goby is developed by the Goby Developers group (https://launchpad.net/~goby-dev). The lead developer is Toby Schneider (http://gobysoft.com)
