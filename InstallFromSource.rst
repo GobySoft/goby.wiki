@@ -1,3 +1,4 @@
+## page was renamed from OtherLinuxInstall
 These instructions are for installing Goby from source code for developers, users of distributions without a Goby package, and generally ambitious individuals.
 
 === Get Code ===
