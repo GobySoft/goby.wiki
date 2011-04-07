@@ -22,4 +22,4 @@ For a full listing of available packages, see https://launchpad.net/~goby-dev/+a
 
 === Install from source ===
 
-For other ways to access Goby (via version control software, from source, etc.) see OtherLinuxInstall
+For other ways to access Goby (via version control software, from source, etc.) see InstallFromSource
