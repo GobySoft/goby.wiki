@@ -1,0 +1,68 @@
+These instructions are for installing Goby from source code for developers, users of distributions without a Goby package, and generally ambitious individuals.
+
+=== Get Code ===
+
+Please choose one of the methods available to access the source code:
+
+==== Download ====
+
+Download the latest release from: https://launchpad.net/goby/+download
+
+Uncompress the tar.gz file:
+{{{
+tar -xfvz goby*.tgz 
+}}}
+
+
+==== VCS Access (bazaar) ====
+
+If you are a Goby developer or want the cutting edge version of Goby, use these instructions here.
+Please note that this code is likely to contain bugs.
+
+ * Install bazaar (bzr) version control system: http://wiki.bazaar.canonical.com/Download
+ * Check out a branch of the goby project ({{{lp:goby}}} is trunk, see https://code.launchpad.net/goby for other branches):
+  * Read-only:
+  {{{
+bzr checkout lp:goby
+  }}}
+  (Please note that the following message that is displayed by bzr is ''not'' an error, as you are only attempting to gain read access to goby (not write): {{{You have not   informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".}}} )
+  * Read / write (developers of goby):
+   * Register or login to launchpad: <https://launchpad.net/goby/+login>
+   * Contact <https://launchpad.net/~tes> for access to the goby project
+   * Let bzr know your launchpad id (replacing tes with your new launchpad id):
+   {{{ 
+bzr launchpad-login tes 
+   }}}
+   * Checkout a copy of goby (trunk):
+   {{{
+bzr checkout lp:goby 
+   }}}
+
+=== Compile and Install ===
+
+ * Satisfy third-party library dependences (boost, etc.):
+  * Ubuntu/Debian:
+  {{{
+cd goby; sudo ./DEPENDENCIES 
+  }}}
+  * Everyone else:
+  {{{
+cd goby; less DEPENDENCIES 
+  }}}
+ * Configure using CMake to {{{goby/build}}}:
+  {{{
+./CONFIGURE 
+  }}}
+ * Optionally enable / disable building of components (such as examples and tools) and fine tuning of build system:
+  {{{
+sudo apt-get install cmake-gui 
+cmake-gui goby/build 
+  }}}
+ * Compile to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
+  {{{
+cd goby; ./INSTALL 
+  }}}
+ * To install to {{{/usr/local}}} (optional):
+  {{{
+sudo ./INSTALL 
+  }}}
