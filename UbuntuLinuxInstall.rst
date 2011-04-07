@@ -1,0 +1,25 @@
+=== Stable Series ===
+
+==== Using the package manager recommended) ====
+
+If you are Ubuntu older than 10.04, please see OtherLinuxInstall.
+
+Core applications and developer libraries:
+{{{
+sudo add-apt-repository ppa:goby-dev/ppa
+sudo add-apt-repository ppa:pgquiles/wt
+sudo apt-get update
+sudo apt-get install libgoby1-dev goby1-core
+}}}
+
+Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
+
+{{{
+sudo apt-get install goby1-moos
+}}}
+
+For a full listing of available packages, see https://launchpad.net/~goby-dev/+archive/ppa
+
+=== Install from source ===
+
+For other ways to access Goby (via version control software, from source, etc.) see OtherLinuxInstall
