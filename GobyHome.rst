@@ -9,8 +9,12 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 === Contents ===
  * QuickStart: get started using Goby now.
  * InstallingGoby: steps for installing Goby on various platforms.
- * BluePrints: details for blueprints registered at https://blueprints.launchpad.net/goby
+ * [[Examples]]: simple snippets of code showing how to use Goby.
  * AboutTheWiki: information to help you use this wiki.
+
+=== Developer ===
+ * BluePrints: details for blueprints registered at https://blueprints.launchpad.net/goby
+
 
 === Other Goby Sites ===
  * {{attachment:launchpad.png|Launchpad Logo}} Home page (download or checkout code, bug tracking, answers)
