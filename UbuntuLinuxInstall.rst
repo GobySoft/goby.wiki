@@ -2,7 +2,7 @@
 
 ==== Using the package manager recommended) ====
 
-If you are Ubuntu older than 10.04, please see OtherLinuxInstall.
+If you are Ubuntu older than 10.04, please see InstallFromSource.
 
 Core applications and developer libraries:
 {{{
