@@ -2,7 +2,17 @@
 
 This is the wiki for the Goby Underwater Autonomy Project: https://launchpad.net/goby.
 
+The Goby Underwater Autonomy Project aims to create a unified framework for multiple scientific autonomous marine vehicle collaboration, seamlessly incorporating acoustic, ethernet, wifi, and serial communications. Presently the main thrust of the project is developing a set of robust acoustic networking libraries.
+
+
 === Contents ===
  * QuickStart: get started using Goby without wasting your time. 
  * BluePrints: details for blueprints registered at https://blueprints.launchpad.net/goby
  * AboutTheWiki: information on use of this wiki.
+
+=== Other Goby Sites ===
+ * Documentation: http://gobysoft.com/doc.
+ * Wiki: http://gobysoft.com/wiki
+ * Mailing list: goby@mit.edu; join: http://mailman.mit.edu/mailman/listinfo/goby.
+ * Ubuntu packages: https://launchpad.net/~goby-dev/+archive/ppa
+ * Nightly build dashboard: http://gobysoft.com/CDash/
