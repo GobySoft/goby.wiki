@@ -1,7 +1,7 @@
 ## page was renamed from GobyStartingPage
 == Goby Wiki ==
 
-This is the wiki for the '''Goby Underwater Autonomy Project'''.
+This is the wiki for the '''Goby Underwater Autonomy Project'''. You are welcome to contribute your knowledge here.
 
 The Goby Underwater Autonomy Project aims to create a unified framework for multiple scientific autonomous marine vehicle collaboration, seamlessly incorporating acoustic, ethernet, wifi, and serial communications. Presently the main thrust of the project is developing a set of robust acoustic networking libraries.
 
