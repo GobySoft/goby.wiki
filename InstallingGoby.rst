@@ -1,6 +1,8 @@
 === Platforms ===
 
- * UbuntuLinuxInstall
- * Other Linux / Unix: InstallFromSource
+ * {{attachment:GobyHome/ubuntu.png|Ubuntu Logo}} Ubuntu (>= 10.04): UbuntuLinuxInstall.
+ * {{attachment:GobyHome/debian.png|Debian Logo}} Debian (>= 6): InstallFromSource.
+ * {{attachment:GobyHome/apple.png|Mac Logo}} Mac OS X (Darwin): InstallFromSource; use the [[http://www.macports.org/|MacPorts]] package manager.
+ * {{attachment:GobyHome/linux.png|Linux Logo}} Other Linux / Unix: InstallFromSource.
 
 Non-UNIX systems are not supported at this time.
