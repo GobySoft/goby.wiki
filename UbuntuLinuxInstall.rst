@@ -1,6 +1,6 @@
 === Stable Series ===
 
-==== Using the package manager recommended) ====
+==== Using the package manager (recommended) ====
 
 If you are Ubuntu older than 10.04, please see InstallFromSource.
 
