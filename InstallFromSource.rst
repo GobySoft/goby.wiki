@@ -39,7 +39,7 @@ bzr launchpad-login tes
 bzr checkout lp:goby 
    }}}
 
-=== Compile and Install ===
+=== Configure, Compile, and Install ===
 
  * Satisfy third-party library dependences (boost, etc.):
   * Ubuntu/Debian:
