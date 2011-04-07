@@ -12,9 +12,15 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * AboutTheWiki: information to help you use this wiki.
 
 === Other Goby Sites ===
- * {{attachment:launchpad.png|Launchpad Logo}} Home page (code, bug tracking, questions): https://launchpad.net/goby
- * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen): http://gobysoft.com/doc
- * {{attachment:moin.png|MoinMoin Logo}} Wiki: http://gobysoft.com/wiki
- * {{attachment:mailman.png|Mailman Logo}} Mailing list: goby@mit.edu; join: http://mailman.mit.edu/mailman/listinfo/goby
- * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages: https://launchpad.net/~goby-dev/+archive/ppa
- * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard: http://gobysoft.com/CDash
+ * {{attachment:launchpad.png|Launchpad Logo}} Home page (code, bug tracking, questions)
+   . https://launchpad.net/goby
+ * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
+   . http://gobysoft.com/doc
+ * {{attachment:moin.png|MoinMoin Logo}} Wiki
+   . http://gobysoft.com/wiki
+ * {{attachment:mailman.png|Mailman Logo}} Mailing list
+   . goby@mit.edu; Join: http://mailman.mit.edu/mailman/listinfo/goby
+ * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages
+   . https://launchpad.net/~goby-dev/+archive/ppa
+ * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
+   . http://gobysoft.com/CDash
