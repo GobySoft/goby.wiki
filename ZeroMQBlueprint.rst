@@ -1,4 +1,17 @@
-Wire specification [int32 - protocol specification (e.g. CCL, DCCL, Protobuf, ... )][64 bit djb? hash of "message name" / "message type" / "channel type" as defined by the protocol specification][body of message (variable bytes)]
+Wire specification [uint32 - protocol specification (e.g. CCL, DCCL, Protobuf, ... )][type/name/subname/subsubname][body of message (variable bytes)]
+
+Protocol specification:
+ * protobuf = 1
+ * CCL = 2
+ * DCCL = 3
+ * LCM = 4
+
+
+== PGM (reliable multicast) Possibility   ==
+
+No centralized daemon; works similar to LCM
+
+== TCP / Unix Sockets Possibility  ==
 
 {{{gobyd}}} serves a local list of publishers and their applicable sockets.
  * upon request it will provide the current list of publishers for a given variable type. 
