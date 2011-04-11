@@ -4,3 +4,4 @@ Blueprints are for feature changes to Goby. Blueprints should first be registere
 Contents:
  * [[LcmFrontend|lcm-frontend-for-goby-acomms]]
  * [[DcclV2|dccl-protobuf-overhaul]]
+ * [[ZeroMQBlueprint|zero-mq-for-goby-core]]
