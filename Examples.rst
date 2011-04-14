@@ -11,4 +11,9 @@ make
 }}}
 to compile the examples.
 
+If your examples are in folders requiring root permissions (e.g. {{{/usr/local/share/}}}) you may wish to copy the examples to your home folder first.
+{{{
+cp -r /usr/local/share/goby/examples ~goby-examples
+}}}
+
 A listing and source code for these examples is provided as part of the developers' documentation at http://gobysoft.com/doc/examples.html
