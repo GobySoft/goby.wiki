@@ -7,7 +7,7 @@ Goby provides a number of examples that are stored in either
 
 If your examples are in folders requiring root permissions (e.g. {{{/usr/local/share/}}}) you may wish to copy the examples to your home folder first.
 {{{
-cp -r /usr/local/share/goby/examples ~goby-examples
+cp -r /usr/local/share/goby/examples ~/goby-examples
 }}}
 
 Then, to build these examples you will need Goby (obviously) and CMake. Go into the {{{examples}}} directory and type
