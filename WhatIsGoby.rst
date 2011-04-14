@@ -1,10 +1,10 @@
-=== What is Goby? ===
-
 {{{#!wiki note
 '''Note'''
 
 This page refers to Goby v2, which is still in development. To learn about the (released) Goby v1, please visit http://gobysoft.com/doc/
 }}}
+
+=== What is Goby? ===
 
  * Goby-Acomms provides a field-tested networking system for acoustic modems, such as the WHOI Micro-Modem. Acoustic modems are widely used in subsea environments where light based (radio, microwave, etc.) systems fail. The interface between Goby-Core and Goby-Acomms relies on simple extensions to Google Protocol Buffers and the "in-water" marshalling scheme is the Dynamic Compact Control Language (DCCL), which provides (internally) high levels of compression for basic types (int, unsigned int, double, string, etc.) as well as the option to define custom codecs for any given Google Protocol Buffers message type (e.g. one could write a "lossy" codec that sends the shape parameter for a CTD cast instead of the full set of samples).
 
