@@ -11,6 +11,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  -- Antoine de Saint-Exupéry, ''Terre des Hommes'' (1939)
 
 === Contents ===
+ * WhatIsGoby: a brief description of what the Goby project contains.
  * QuickStart: get started using Goby now.
  * InstallingGoby: steps for installing Goby on various platforms.
  * [[Examples]]: simple snippets of code showing how to use Goby.
