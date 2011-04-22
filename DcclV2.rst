@@ -102,3 +102,11 @@ A very basic variable sized codec could be defined as such
 so min size = 1, max size = 1 + size of data field
 
 Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivalent. However if the field is omitted often, this is a much better choice.
+
+== List of Broken things to fix ==
+ * DCCL
+  * Delta encoding
+ * Queue
+  * On demand manipulators
+  * Manipulators in general
+  * CCL
