@@ -5,3 +5,4 @@ Contents:
  * [[LcmFrontend|lcm-frontend-for-goby-acomms]]
  * [[DcclV2|dccl-protobuf-overhaul]]
  * [[ZeroMQBlueprint|zero-mq-for-goby-core]]
+ * [[ImproveCatoaRanging|improve-catoa-ranging]]
