@@ -5,7 +5,7 @@ For our reference, the WHOI manual including CATOA: [[http://acomms.whoi.edu/doc
 Below, {{{MMDriver}}} refers to the class {{{goby::acomms::MMDriver}}} that implements the {{{goby::acomms::DriverBase}}} for the WHOI Micro-Modem. The source code is in {{{goby/src/acomms/libmodemdriver/mm_driver.[h/cpp].}}}
 
 === Current Implementation of CATOA ranging ===
- * The user is responsible for setting {{{[MicroModemConfig.nvram_cfg]: "SNV,1"}}} and {{{[MicroModemConfig.nvram_cfg]: "TOA,1"}}} in the [[http://gobysoft.com/doc/mm__driver_8proto_source.html|extensions]] to [[http://gobysoft.com/doc/driver__base_8proto_source.html||DriverConfig]] so that $CCCFG,SNV,1 and $CCCFG,TOA,1 get sent to the modem on startup (turning on synchronous transmission and the CATOA message).
+ * The user is responsible for setting {{{[MicroModemConfig.nvram_cfg]: "SNV,1"}}} and {{{[MicroModemConfig.nvram_cfg]: "TOA,1"}}} in the [[http://gobysoft.com/doc/mm__driver_8proto_source.html|extensions]] to [[http://gobysoft.com/doc/driver__base_8proto_source.html|DriverConfig]] so that $CCCFG,SNV,1 and $CCCFG,TOA,1 get sent to the modem on startup (turning on synchronous transmission and the CATOA message).
  * $CCCLK is sent by {{{MMDriver}}} ({{{void goby::acomms::MMDriver::set_clock()}}}) when 
   * {{{MMDriver}}} is started (startup)
   * After reboot ($CAREV,INIT,*)
