@@ -7,7 +7,6 @@ If you are using Ubuntu older than 10.04, please see InstallFromSource.
 Core applications and developer libraries:
 {{{
 sudo add-apt-repository ppa:goby-dev/ppa
-sudo add-apt-repository ppa:pgquiles/wt
 sudo apt-get update
 sudo apt-get install libgoby1-dev goby1-core
 }}}
