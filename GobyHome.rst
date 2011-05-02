@@ -38,5 +38,3 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 === Who we are ===
 
 Goby is developed by the Goby Developers group (https://launchpad.net/~goby-dev). The lead developer is Toby Schneider (http://gobysoft.com)
-
-test
