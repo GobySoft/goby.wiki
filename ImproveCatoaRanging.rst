@@ -16,10 +16,12 @@ Below, {{{MMDriver}}} refers to the class {{{goby::acomms::MMDriver}}} that impl
   * CARXD - {{{flush_toa}}} is called to populate the {{{ranging_msg}}} source and destination from that of the CARXD and {{{signal_range_reply}}} is signaled (for users of {{{MMDriver}}}).
   * CAACK - {{{flush_toa}}} is called to populate the {{{ranging_msg}}} source and destination from that of the CAACK and {{{signal_range_reply}}} is signaled (for users of {{{MMDriver}}}).
 
-A valid {{{goby::acomms::ModemRangingReply}}} (defined in [[http://gobysoft.com/doc/modem__message_8proto_source.html|modem_message.proto]]) for a CATOA should like like this (ranging_msg.DebugString()): 
+A valid {{{goby::acomms::ModemRangingReply}}} (defined in [[http://gobysoft.com/doc/modem__message_8proto_source.html|modem_message.proto]]) for a CATOA should look like this: 
 
+{{{
 $CATOA,102301.0123,3
 $CARXD,1,3,1,0,abcdef
+}}}
 
 becomes
 
@@ -31,6 +33,7 @@ base
   time: "2011 May 02 10:23:01.0123"
   time_source: MODEM_TIME
 }
+# ambiguity must be resolved at a higher level
 one_way_travel_time: 0.0123
 one_way_travel_time: 1.0123
 one_way_travel_time: 2.0123
