@@ -1,7 +1,7 @@
 {{{#!wiki note
 '''Note'''
 
-This page refers to Goby v2, which is still in development. To learn about the (released) Goby v1, please visit http://gobysoft.com/doc/
+This page refers to Goby v2, which is still in development. To learn about the (released) Goby v1, please visit http://gobysoft.com/doc/1.0
 }}}
 
 === What is Goby? ===
