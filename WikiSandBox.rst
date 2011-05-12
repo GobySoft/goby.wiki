@@ -9,15 +9,35 @@
 You may want to open HelpOnEditing in a new window or tab while you edit.
 
 ----
+{{{#!GraphViz dot
+ digraph G11 {
+    a -- b [dir=both color=red]
+  }
+}}}
 
-{{{#!GraphViz neato
-graph SomeGraph {
-  $STD_GRAPH_HEADER
-  A -- { B C D }
-  B -- { A C D }
-  C -- { A B D } 
-  D -- { A B C } 
-}
+{{{#!GraphViz dot
+digraph G
+{
+ a -> b -> c;
+ b -> d;
+ a [shape=polygon,sides=5,peripheries=3,color=purple,style=filled];
+ c [shape=polygon,sides=4,skew=.4,label="hello world"]
+ d [shape=invtriangle];
+ e [shape=polygon,sides=4,distortion=.7];
+ }
+}}}
+{{{#!GraphViz dot
+ digraph E {
+ main -> parse -> execute;
+ main -> init;
+ main -> cleanup;
+ cleanup -> main;
+ execute -> make_string;
+ execute -> printf
+ init -> make_string;
+ main -> printf;
+ execute -> compare;
+ }
 }}}
 <<Anchor(formatting)>>
 == Formatting ==
