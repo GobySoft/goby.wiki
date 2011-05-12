@@ -10,7 +10,7 @@ You may want to open HelpOnEditing in a new window or tab while you edit.
 
 ----
 {{{#!GraphViz dot
- digraph G11 {
+ graph G11 {
     a -- b [dir=both color=red]
   }
 }}}
