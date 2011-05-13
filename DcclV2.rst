@@ -57,7 +57,7 @@ message TestMsg
 which gets compiled into the definition (Descriptor) of !TestMsg and can be used by the DCCL field codecs.
 
 This replaces the analogous DCCL1 XML file snippet
-{{{
+{{{#!highlight xml
 <message>
   <layout>
     <float>
@@ -116,7 +116,7 @@ Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivale
 Maintaining transitional backwards compatibility for pAcommsHandler is going to be necessary. We will need a module that allows conversion from the old XML files an equivalent protobuf message than be passed to DCCL v2. 
 
 i.e.
-{{{
+{{{#!highlight cpp
 void goby::acomms::DCCLMessage::write_schema_to_dccl2(std::ofstream* proto_file);
 void goby::acomms::DCCLMessage::write_data_to_dccl2(google::protobuf::Message*);
 void goby::acomms::DCCLMessage::read_data_from_dccl2(const google::protobuf::Message&);
