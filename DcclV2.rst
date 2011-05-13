@@ -117,7 +117,7 @@ Maintaining transitional backwards compatibility for pAcommsHandler is going to 
 
 i.e.
 {{{
-google::protobuf::Message* xml_to_dccl2(const std::string& xml_file);
-void goby::acomms::DCCLMessage::write_to_dccl2(google::protobuf::Message*);
-void goby::acomms::DCCLMessage::read_from_dccl2(const google::protobuf::Message&);
+void goby::acomms::DCCLMessage::write_schema_to_dccl2(std::ofstream* proto_file);
+void goby::acomms::DCCLMessage::write_data_to_dccl2(google::protobuf::Message*);
+void goby::acomms::DCCLMessage::read_data_from_dccl2(const google::protobuf::Message&);
 }}}
