@@ -103,10 +103,21 @@ so min size = 1, max size = 1 + size of data field
 
 Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivalent. However if the field is omitted often, this is a much better choice.
 
-== List of Broken things to fix ==
+=== List of Broken things to fix ===
  * DCCL
   * Delta encoding
  * Queue
   * On demand manipulators
   * Manipulators in general
   * CCL
+
+=== Backwards compatibility for pAcommsHandler ===
+
+Maintaining transitional backwards compatibility for pAcommsHandler is going to be necessary. We will need a module that allows conversion from the old XML files an equivalent protobuf message than be passed to DCCL v2. 
+
+i.e.
+{{{
+google::protobuf::Message* xml_to_dccl2(const std::string& xml_file);
+void goby::acomms::DCCLMessage::write_to_dccl2(google::protobuf::Message*);
+void goby::acomms::DCCLMessage::read_from_dccl2(const google::protobuf::Message&);
+}}}
