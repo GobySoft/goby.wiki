@@ -9,9 +9,19 @@
 You may want to open HelpOnEditing in a new window or tab while you edit.
 
 ----
+
+{{{#!GraphViz neato
+ graph MOOS6 {
+    MOOSDB -- { pHelmIvp iBellhop pAcommsHandler pEnvtGrad iHuxley } [dir=both color=red]
+    iBellhop -- { 1 2 3 } [dir=both color=blue]
+graph [overlap=false]
+  }
+}}}
+
 {{{#!GraphViz dot
  graph G11 {
     a -- b [dir=both color=red]
+    a -- c [dir=both color=red]
   }
 }}}
 
