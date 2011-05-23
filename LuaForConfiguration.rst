@@ -62,13 +62,11 @@ The problem is however, that [[attachment:simple.pb.cfg]] is static and contains
 '''simple.lua'''
 {{{#!highlight lua
 
-local pi = 3.14159
-
 SimpleConfig = 
 {
-  a_double: pi
-  a_bool: true
-  a_string: "hello"
+  a_double  = math.pi,
+  a_bool    = true,
+  a_string  = "hello",
 }
 }}}
 
