@@ -2,7 +2,7 @@ Right now in [[http://launchpad.net/goby/2.0|Goby2]] we're using Protocol Buffer
 
 E.g.,
 
-[[attachment:simple.proto]] (defines a "message" that gets compiled to a C++ / Java / Python *class*)
+[[attachment:simple.proto]] (defines a "message" that gets compiled to a C++ / Java / Python '''class''')
 {{{
 message SimpleConfig
 { 
