@@ -71,3 +71,5 @@ SimpleConfig =
   a_string: "hello"
 }
 }}}
+
+With some additional code in goby::core::Application to call the Lua API and instantiate the appropriate proto file, the simple.cpp code shouldn't need to change.
