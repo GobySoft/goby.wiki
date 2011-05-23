@@ -57,7 +57,7 @@ g++ simple.cpp simple.pb.cc -o simple -lgoby_core -I ~/goby/2.0/include -L ~/gob
 ./simple simple.pb.cfg
 }}}
 
-simple.pb.cfg is static and contains no scripting capability. What would be powerful is combining the schema (.proto) enforced configuration that we already have with the scripting power provided by Lua. I think this could work perhaps by redefining (or as an option) simple.pb.cfg to simple.lua:
+The problem is however, that simple.pb.cfg is static and contains no scripting capability. What would be powerful is combining the schema (.proto) enforced configuration that we already have with the scripting power provided by Lua. I think this could work perhaps by redefining (or as an option) simple.pb.cfg to simple.lua:
 
 '''simple.lua'''
 {{{#!highlight lua
