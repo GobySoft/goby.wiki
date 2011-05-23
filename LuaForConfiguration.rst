@@ -13,7 +13,7 @@ message SimpleConfig
 }}}
 
 
-[[attachment:simple.pb.cfg]] (equivalent to a single ProcessConfig block of a ".moos" file)
+[[attachment:simple.pb.cfg]] (equivalent to a single !ProcessConfig block of a ".moos" file)
 {{{
 a_double: 3.14159
 a_bool: true
