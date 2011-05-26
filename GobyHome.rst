@@ -25,16 +25,16 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * {{attachment:launchpad.png|Launchpad Logo}} Home page (download or checkout code, bug tracking, answers)
    . https://launchpad.net/goby
  * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
-   . http://gobysoft.com/doc
+   . http://gobysoft.org/doc
  * {{attachment:moin.png|MoinMoin Logo}} Wiki
-   . http://gobysoft.com/wiki
+   . http://gobysoft.org/wiki
  * {{attachment:mailman.png|Mailman Logo}} Mailing list
    . goby@mit.edu; Join: http://mailman.mit.edu/mailman/listinfo/goby
  * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages
    . https://launchpad.net/~goby-dev/+archive/ppa
  * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
-   . http://gobysoft.com/CDash
+   . http://gobysoft.org/CDash
 
 === Who we are ===
 
-Goby is developed by the Goby Developers group (https://launchpad.net/~goby-dev). The lead developer is Toby Schneider (http://gobysoft.com)
+Goby is developed by the Goby Developers group (https://launchpad.net/~goby-dev). The lead developer is Toby Schneider (http://gobysoft.org)
