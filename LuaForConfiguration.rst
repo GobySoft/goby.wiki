@@ -1,3 +1,5 @@
+== Overview ==
+
 Right now in [[http://launchpad.net/goby/2.0|Goby2]] we're using Protocol Buffers [[http://code.google.com/apis/protocolbuffers/docs/reference/cpp/google.protobuf.text_format.html|Text Format]] syntax for configuration files, which is nice because you have to define a strict schema (the .proto file) for your configuration in the same (default) language used on the wire.
 
 E.g.,
@@ -71,3 +73,22 @@ SimpleConfig =
 }}}
 
 With some additional code in goby::core::Application to call the Lua API and instantiate the appropriate proto file, the [[attachment:simple.cpp]] code shouldn't need to change.
+
+== Support for class based configuration hierarchy ==
+
+
+{{{#!GraphViz dot
+digraph G
+{
+   size ="12, 30";
+   platform -> { auv topside kayak glider mooring }
+   auv -> { passive_sonar_auv environmental_auv sidescan_auv bluefin_auv }
+   passive_sonar_auv -> { unicorn macrura }
+   environmental_auv -> { unicorn macrura discovery }
+   bluefin_auv -> { unicorn macrura discovery }
+   sidescan_auv -> { discovery }
+   kayak -> { bobby dee elanor }
+   glider -> { spray slocum }
+   cruise -> {glint_08 glint_09 glint_10 swamsi_09 swamsi_11 }
+}
+}}}
