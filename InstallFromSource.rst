@@ -63,11 +63,11 @@ cd goby; ./BUILD
   {{{
 sudo ./BUILD install
   }}}
- * to install to some other location (e.g. /home/me/test/usr)
+ * To install to some other location (e.g. /home/me/test/usr)
   {{{
  GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./BUILD
   }}}
- * to compile with four jobs (make -j4)
+ * To compile with four jobs (make -j4)
   {{{
   ./BUILD -j4
   }}}
@@ -75,4 +75,8 @@ sudo ./BUILD install
 
   {{{
    GOBY_MAKE_FLAGS="-j4" ./BUILD
+  }}}
+ * To compile with debug symbols 
+  {{{
+ GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./BUILD
   }}}
