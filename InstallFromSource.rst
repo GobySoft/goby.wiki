@@ -50,10 +50,6 @@ cd goby; sudo ./DEPENDENCIES
   {{{
 cd goby; less DEPENDENCIES 
   }}}
- * Configure using CMake to {{{goby/build}}}:
-  {{{
-./CONFIGURE 
-  }}}
  * Optionally enable / disable building of components (such as examples and tools) and fine tuning of build system:
   {{{
 sudo apt-get install cmake-gui 
@@ -66,4 +62,17 @@ cd goby; ./BUILD
  * To install to {{{/usr/local}}} (optional):
   {{{
 sudo ./BUILD install
+  }}}
+ * to install to some other location (e.g. /home/me/test/usr)
+  {{{
+ GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./BUILD
+  }}}
+ * to compile with four jobs (make -j4)
+  {{{
+  ./BUILD -j4
+  }}}
+   or 
+
+  {{{
+   GOBY_MAKE_FLAGS="-j4" ./BUILD
   }}}
