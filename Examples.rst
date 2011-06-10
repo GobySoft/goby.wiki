@@ -1,8 +1,8 @@
 Goby provides a number of examples that are stored in either
 
- * {{{goby/share/examples}}} (build locally, i.e. {{{./INSTALL}}})
+ * {{{goby/share/examples}}} (build locally, i.e. {{{./BUILD}}})
  * {{{/usr/share/goby/examples}}} (package)
- * {{{/usr/local/share/goby/examples}}} ({{{make install}}} or {{{sudo ./INSTALL}}})
+ * {{{/usr/local/share/goby/examples}}} ({{{make install}}} or {{{./BUILD install}}})
 
 
 If your examples are in folders requiring root permissions (e.g. {{{/usr/local/share/}}}) you may wish to copy the examples to your home folder first.
