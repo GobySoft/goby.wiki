@@ -65,5 +65,5 @@ cd goby; ./BUILD
   }}}
  * To install to {{{/usr/local}}} (optional):
   {{{
-sudo ./BUIlD install
+sudo ./BUILD install
   }}}
