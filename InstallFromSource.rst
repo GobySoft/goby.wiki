@@ -74,6 +74,10 @@ GOBY_MAKE_FLAGS="-j4" ./BUILD
   {{{
 GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./BUILD
   }}}
+ * Display all available CMake flags (to be set with GOBY_CMAKE_FLAGS="-DSOME_FLAG=ON")
+  {{{
+cmake -LAH goby/build
+  }}}
  * Optionally enable / disable building of components (such as examples and tools) and fine tuning of build system:
   {{{
 sudo apt-get install cmake-gui 
