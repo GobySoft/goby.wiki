@@ -50,11 +50,6 @@ cd goby; sudo ./DEPENDENCIES
   {{{
 cd goby; less DEPENDENCIES 
   }}}
- * Optionally enable / disable building of components (such as examples and tools) and fine tuning of build system:
-  {{{
-sudo apt-get install cmake-gui 
-cmake-gui goby/build 
-  }}}
  * Compile to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
 cd goby; ./BUILD 
@@ -65,18 +60,22 @@ sudo ./BUILD install
   }}}
  * To install to some other location (e.g. /home/me/test/usr)
   {{{
- GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./BUILD
+GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./BUILD
   }}}
  * To compile with four jobs (make -j4)
   {{{
-  ./BUILD -j4
+./BUILD -j4
   }}}
    or 
-
   {{{
-   GOBY_MAKE_FLAGS="-j4" ./BUILD
+GOBY_MAKE_FLAGS="-j4" ./BUILD
   }}}
  * To compile with debug symbols 
   {{{
- GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./BUILD
+GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./BUILD
+  }}}
+ * Optionally enable / disable building of components (such as examples and tools) and fine tuning of build system:
+  {{{
+sudo apt-get install cmake-gui 
+cmake-gui goby/build 
   }}}
