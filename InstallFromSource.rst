@@ -21,7 +21,7 @@ If you are a Goby developer or want the cutting edge version of Goby, use these 
 Please note that this code is likely to contain bugs.
 
  * Install bazaar (bzr) version control system: http://wiki.bazaar.canonical.com/Download
- * Check out a branch of the goby project ({{{lp:goby}}} is trunk, see https://code.launchpad.net/goby for other branches):
+ * Check out a branch of the goby project ({{{lp:goby}}} is the current stable series, see https://code.launchpad.net/goby for other branches):
   * Read-only:
   {{{
 bzr checkout lp:goby
@@ -61,9 +61,9 @@ cmake-gui goby/build
   }}}
  * Compile to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
-cd goby; ./INSTALL 
+cd goby; ./BUILD 
   }}}
  * To install to {{{/usr/local}}} (optional):
   {{{
-sudo ./INSTALL 
+sudo ./BUIlD install
   }}}
