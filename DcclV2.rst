@@ -117,6 +117,7 @@ Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivale
   * On demand manipulators
   * Manipulators in general?
   * CCL
+  * Promiscuous mode
  * pAcommsHandler
   * Add new protobuf handling capabilities
   * Fully test libtransitional DCCL1 XML compatibility
