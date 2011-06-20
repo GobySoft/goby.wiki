@@ -4,7 +4,7 @@ The goal of this blueprint is to rewrite DCCL to use Google Protocol Buffers as 
 
 === New Message Structure ===
 
-As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header. The final details of the header are still to be determined but it will likely include:
+As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header. The final details of the header are still to be determined but it will likely be minimum 1 byte to maximum 3 bytes:
 
 optional CCL ID (which will default to disabled - can be enabled for interoperability with REMUS vehicles on the WHOI Micro-Modem rate 0) [1 byte = 8 bits].
 DCCL ID of 1 byte (if 0-127) or 2 bytes (up to 32768) using a single bit flag to self-delimit this field.
