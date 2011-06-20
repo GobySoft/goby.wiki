@@ -28,8 +28,7 @@ I've split this into two sections as they are treated slightly different:
 In this case, the transmission cycle (CCCYC + CCTXD) is split between two nodes (the example above has both tasks on a single node). We will call the node initiating the $CCCYC the '''master''' and the node sending the data the '''sender'''. The added value is here is the ease of controlling (and changing) the TDMA cycle from a ship-based master; the drawback is that the master has no knowledge of the data available for sending.
 
 Thus, '''on the master'''
- 1. Someone calls {{{virtual DriverBase::handle_initiate_transmission(protobuf::ModemMsgBase* base_msg) = 0}}}
-where {{{base_msg->src()}}} is the modem ID ($CCCFG,SRC) of the '''sender'''. This is ADR1 in the $CCCYC message. ({{{base_msg->dest()}}} is ADR2). Goby {{{MMDriver}}} initiates a $CCCYC with the correct values but does not cache any data (since the master isn't sending data).
+ 1. Someone calls {{{virtual DriverBase::handle_initiate_transmission(protobuf::ModemMsgBase* base_msg) = 0}}} where {{{base_msg->src()}}} is the modem ID ($CCCFG,SRC) of the '''sender'''. This is ADR1 in the $CCCYC message. ({{{base_msg->dest()}}} is ADR2). Goby {{{MMDriver}}} initiates a $CCCYC with the correct values but does not cache any data (since the master isn't sending data).
 
  1. The '''sender''' receives a $CACYC without having cached data ({{{local_cccyc_==false}}}) since it didn't send the $CCCYC. The sender caches data using the method {{{cache_outgoing_data}}} as described in 2. under the Local CCCYC section above.
 
