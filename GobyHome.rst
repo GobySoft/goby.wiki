@@ -19,6 +19,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 
 === Developer ===
  * BluePrints: details for blueprints registered at https://blueprints.launchpad.net/goby
+ * DeveloperNotes: Assorted informal notes and documentation (for developers).
  * ThirdParty: list of open source projects used in Goby.
 
 === Other Goby Sites ===
