@@ -110,6 +110,7 @@ Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivale
 
 === List of Broken things to fix + to do before release ===
  * DCCL
+  * Full support for repeated encoding
   * Delta encoding out of the box
   * Rework header to include C. Murphy's ideas
  * Queue
