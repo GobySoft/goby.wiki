@@ -4,7 +4,12 @@ The goal of this blueprint is to rewrite DCCL to use Google Protocol Buffers as 
 
 === New Message Structure ===
 
-As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header (CCL ID: 8 bits, always 0x20 and DCCL ID: 9 bits, identifies the message type) + configurable header + configurable body. The user is now responsible for making the configurable header a [[http://en.wikipedia.org/wiki/Cryptographic_nonce|nonce]] if using encryption (adding time somewhere is a good way to do this). As before (DCCL1), the header is unencrypted and viewable by all, the body is encrypted. The header can be used for data that need to be examined without access to the cryptographic key. As with DCCL1, all fields are encoded to the bit (byte boundaries are dissolved).
+As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header. The final details of the header are still to be determined but it will likely include:
+
+optional CCL ID (which will default to disabled - can be enabled for interoperability with REMUS vehicles on the WHOI Micro-Modem rate 0) [1 byte = 8 bits].
+DCCL ID of 1 byte (if 0-127) or 2 bytes (up to 32768) using a single bit flag to self-delimit this field.
+
+The remainder of the message will be a configurable header + configurable body. The user is now responsible for making the configurable header a [[http://en.wikipedia.org/wiki/Cryptographic_nonce|nonce]] if using encryption (adding time somewhere is a good way to do this). As before (DCCL1), the header is unencrypted and viewable by all, the body is encrypted. The header can be used for data that need to be examined without access to the cryptographic key. As with DCCL1, all fields are encoded to the bit (byte boundaries are dissolved).
 
 Layout of the new DCCL2 message (as a byte string: each char in the string is a single byte == 8 bits)
 
@@ -18,7 +23,7 @@ string index
 [header][body]
 
 [header] is 
-[fixed header = 0x20, DCCL ID][zero padding to nearest full byte][variable header read MSB to LSB from left to right]
+[fixed header = (optional CCL ID) + 1 or 2 byte DCCL ID][variable header read MSB to LSB from left to right]
 
 [body] is 
 [variable body ''reversed'' to read LSB to MSB][zero padding to nearest full byte][any junk here will be ignored (above actual MSB)]
@@ -103,21 +108,19 @@ so min size = 1, max size = 1 + size of data field
 
 Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivalent. However if the field is omitted often, this is a much better choice.
 
-=== List of Broken things to fix ===
+=== List of Broken things to fix + to do before release ===
  * DCCL
-  * Delta encoding
+  * Delta encoding out of the box
+  * Rework header to include C. Murphy's ideas
  * Queue
   * On demand manipulators
-  * Manipulators in general
+  * Manipulators in general?
   * CCL
-
+ * pAcommsHandler
+  * Add new protobuf handling capabilities
+  * Fully test libtransitional DCCL1 XML compatibility
 === Backwards compatibility for pAcommsHandler ===
 
 Maintaining transitional backwards compatibility for pAcommsHandler is going to be necessary. We will need a module that allows conversion from the old XML files an equivalent protobuf message than be passed to DCCL v2. 
 
-i.e.
-{{{#!highlight cpp
-void goby::acomms::DCCLMessage::write_schema_to_dccl2(std::ofstream* proto_file);
-void goby::acomms::DCCLMessage::write_data_to_dccl2(google::protobuf::Message*);
-void goby::acomms::DCCLMessage::read_data_from_dccl2(const google::protobuf::Message&);
-}}}
+This library is most of the internals of DCCL1 renamed to "libgoby_transitional" and compiled along with the rest of the Goby MOOS modules. Thus, the Xerces dependency is removed for non-pAcommsHandler users
