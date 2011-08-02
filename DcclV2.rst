@@ -113,6 +113,7 @@ Of course, the tradeoff is overhead of 1 bit compared to the fixed size equivale
   * Full support for repeated encoding
   * Delta encoding out of the box
   * Rework header to include C. Murphy's ideas
+  * Make DCCLCodec::validate() throw instead of bool
  * Queue
   * On demand manipulators
   * Manipulators in general?
