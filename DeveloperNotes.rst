@@ -2,3 +2,4 @@ This page is for various developer notes. For example, the explanation of some a
 
 Contents:
  * MicroModemDriverDataFlow
+ * ToDoBeforeV2Release
