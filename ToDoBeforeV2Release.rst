@@ -7,6 +7,7 @@
   * Merge {{{handle_initiate_transmission}}} and {{{handle_initiate_ranging}}} into a single method ({{{handle_initiate_transmission}}}). Use goby::acomms::ModemTransmissionInit instead of goby::acomms::ModemDataInit and goby::acomms::ModemRangingRequest.
   * Pull all WHOI Micro-Modem specifics (mostly LBL) into extensions of ModemTransmissionInit, etc.
   * Switch to goby::glog instead of passing a std::ostream to the constructor.
+  * Use CACST instead of TOA
  * AMAC
   * Rework to be simply a std::list<goby::acomms::ModemTransmissionInit> with a timer (instead of using a separate map of Slot objects)
   * Remove MAC_AUTO_DECENTRALIZED until we can demonstrate its robustness
