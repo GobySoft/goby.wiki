@@ -1,4 +1,8 @@
 === List of Broken things to fix + to do before release (Version 2.0) ===
+ * General
+  * Merge acomms libraries into single {{{libgoby_acomms.so}}}
+  * Merge util libraries into single {{{libgoby_util.so}}}
+  * Move .proto files to live with their proper library (and do away with goby/src/protobuf and {{{libgoby_protobuf.so}}}).
  * DCCL
   * Full support for custom repeated encoding (right now repeated fields get N calls of the single codec)
   * Make DCCLCodec::validate() throw instead of return a bool on failure
@@ -17,3 +21,6 @@
  * pAcommsHandler
   * Add new protobuf handling capabilities
   * Fully test libtransitional DCCL1 XML compatibility
+ * goby::glog 
+  * add support for redirecting groups to a different stream (not just verbosity)
+  * make groups conventional for all goby modules.
