@@ -23,4 +23,4 @@
   * Fully test libtransitional DCCL1 XML compatibility
  * goby::glog 
   * add support for redirecting groups to a different stream (not just verbosity)
-  * make groups conventional for all goby modules.
+  * make groups use same convention for all goby modules ("goby.acomms.dccl", etc.).
