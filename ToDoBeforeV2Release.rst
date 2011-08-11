@@ -3,6 +3,7 @@
   * Merge acomms libraries into single {{{libgoby_acomms.so}}}
   * Merge util libraries into single {{{libgoby_util.so}}}
   * Move .proto files to live with their proper library (and do away with goby/src/protobuf and {{{libgoby_protobuf.so}}}).
+  * Switch from Boost Signals to Signals2 (header file only)
  * DCCL
   * Full support for custom repeated encoding (right now repeated fields get N calls of the single codec)
   * Make DCCLCodec::validate() throw instead of return a bool on failure
