@@ -1,6 +1,6 @@
 == Post CAPTURE 2011 changes merge request (mostly all goby-acomms) ==
 
-This is a rather long merge request with the changes warranted after the CAPTURE 2011 cruise. Since 2.0 is in pre-release stage, hopefully the many breaking API changes will be forgiven. 
+This is a rather long merge request with the changes warranted after the CAPTURE 2011 cruise. Since 2.0 is in pre-release stage, hopefully the many breaking API changes will be forgiven. The various acomms APIs are getting close to what I'd like to see for release, so please get your feedback to be soon.
 
 I have tried to summarize the salient points at the beginning with detail below.
 
