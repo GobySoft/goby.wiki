@@ -14,7 +14,7 @@ I have tried to summarize the salient points at the beginning with detail below.
   * All Protobuf messages prefixed by the Goby module to which they belong. For example, modem_message.proto => acomms_modem_message.proto.
   * Unit tests moved into a separate parallel tree (goby/src/test) instead of embedded with libraries (e.g. goby/src/acomms/dccl/test/dccl1 => goby/src/test/acomms/dccl1)
   * Tools / applications moved into a separate parallel tree (goby/src/apps) instead of embedded with libraries (e.g. goby/src/util/tools/serial2tcp_server => goby/src/apps/util/serial2tcp_server). Tests will not be built unless enabled ({{{cmake . -Denabled_testing=ON}}})
- * Modemdriver: see [[attachment:new_mm_driver_test_log.txt]] for a run log of the new unit test (test/mm_driver1) that gives a nice overview of the major functionality and changes.
+ * Modemdriver: see [[attachment:new_mm_driver_test_log1.txt]] and [[attachment:new_mm_driver_test_log2.txt]] for a run log of the new unit test (test/mm_driver1) that gives a nice overview of the major functionality and changes.
   * Protobuf messages heavily reworked. Basically there is just one message now (!ModemTransmission) that takes the place of the old !ModemDataTransmission, !ModemRangingRequest, !ModemRangingReply, !ModemDataInit, and !ModemDataRequest. The message can be extended by various drivers (e.g. MMDriver) to add driver specific functionality (such as LBL pings, diagnostics information, etc.).
   * Support for Narrowband LBL ranging ($CCPNT)
   * Support for User mini-packet ($CCMUC)
