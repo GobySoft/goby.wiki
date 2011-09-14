@@ -16,4 +16,4 @@
   * make groups use same convention for all goby modules ("goby.acomms.dccl", etc.).
  * Documentation
   * Add binary encoding information for Default algorithms
-  * Add 
+  * Update large UML models
