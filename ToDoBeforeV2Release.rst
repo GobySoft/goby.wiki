@@ -16,3 +16,4 @@
  * Documentation
   * Add binary encoding information for Default algorithms
   * Update large UML models
+https://bugs.launchpad.net/goby/+bug/787896
