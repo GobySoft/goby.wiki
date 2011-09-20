@@ -8,12 +8,11 @@
  * AMAC
  * Queue
   * Promiscuous mode
- * pAcommsHandler
+ * pAcommsHandler (broken)
   * Add new protobuf handling capabilities
   * Fully test libtransitional DCCL1 XML compatibility
  * goby::glog 
-  * add support for redirecting groups to a different stream (not just verbosity)
-  * make groups use same convention for all goby modules ("goby.acomms.dccl", etc.).
+  * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
   * Add binary encoding information for Default algorithms
   * Update large UML models
