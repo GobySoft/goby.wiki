@@ -1,6 +1,6 @@
-== Post CAPTURE 2011 changes merge request (mostly all goby-acomms) ==
+== Post CAPTURE 2011 changes merge (mostly all goby-acomms) ==
 
-This is a rather long merge request with the changes warranted after the CAPTURE 2011 cruise. Since 2.0 is in pre-release stage, hopefully the many breaking API changes will be forgiven. The various acomms APIs are getting close to what I'd like to see for release, so please get your feedback to be soon.
+This is a rather long merge with the changes warranted after the CAPTURE 2011 cruise. Since 2.0 is in pre-release stage, hopefully the many breaking API changes will be forgiven. The various acomms APIs are getting close to what I'd like to see for release, so please get your feedback to be soon.
 
 I have tried to summarize the salient points at the beginning with detail below.
 
@@ -19,11 +19,12 @@ I have tried to summarize the salient points at the beginning with detail below.
   * Support for Narrowband LBL ranging ($CCPNT)
   * Support for User mini-packet ($CCMUC)
   * Support for CST statistics message in place of $CATOA (plus much more information). CACST is set on by default unless the user explicitly requests CST,0. The MMDriver send / receive logic has been reworked to flush messages upon receipt of $CACST (unless disabled), causing a signal_receive for all acoustic events. This is especially useful for folks doing OWTT with synchronous clocks.
+  * Support for XST Transmit statistic message via a new signal (signal_transmit_result)
   * Added unit test for MMDriver (src/test/mmdriver1) that runs two modem tests (requires modem test box or two modems in a bucket) for all 5 major modem transmission types.
  * AMAC
   * More or less completely rewritten to be a subclass of a std::list<!ModemTransmission>. If you think about what a TDMA cycle is, it's a bunch of Transmissions plus a timer (thanks for this insight Chris).
   * New custom option extension of !ModemTransmission (the new "Slot") allowing for a unique id to be assigned to a given slot. This lets various slots be identified for specific data payload purposes. The extension is goby.acomms.protobuf.unique_id defined in acomms_amac.proto.
-  * Removed MAC_AUTO_DECENTRALIZED mode until I can further test it's proper functioning. 
+  * Removed MAC_AUTO_DECENTRALIZED mode until I can further test its proper functioning. 
  * Queue
   * Modified to work properly with changes to modemdriver
  * DCCL
@@ -33,8 +34,8 @@ I have tried to summarize the salient points at the beginning with detail below.
   * string.h renamed as.h
   * {{{as}}} specialized to work correctly with enumerations.
  * Time
-  * All Protobuf messages using uint64 microseconds since UNIX as the time format.
-  * goby_time() has a template form now that understands: goby_time<uint64>() (microseconds since UNIX), goby_time<double>() (seconds and fractional seconds since UNIX), goby_time<boost::posix_time::ptime>().
+  * All Protobuf messages using uint64 ''microseconds since UNIX'' as the time format.
+  * goby_time() has a template form now that understands: goby_time<uint64>() (microseconds since UNIX), goby_time<double>() (seconds and fractional seconds since UNIX), goby_time<boost::posix_time::ptime>(). It also still has the non-template form goby_time() that returns boost::posix_time::ptime as before.
   * goby::util::as<boost::posix_time::ptime>() understands how to convert from uint64 (assuming microseconds since UNIX) and double (assuming seconds since UNIX). Similarly, goby::util::as<double> and goby::util::as<uint64> work as expected for a boost::posix_time::ptime.
 
 === Details / motivation of specific changes ===
