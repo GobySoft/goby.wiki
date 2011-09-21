@@ -19,6 +19,10 @@ sudo apt-get install goby1-moos
 
 For a full listing of available packages, see https://launchpad.net/~goby-dev/+archive/ppa
 
+=== Beta Series ===
+
+Please see InstallFromSource
+
 === Install from source ===
 
 For other ways to access Goby (via version control software, from source, etc.) see InstallFromSource
