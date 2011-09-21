@@ -21,10 +21,14 @@ If you are a Goby developer or want the cutting edge version of Goby, use these 
 Please note that this code is likely to contain bugs.
 
  * Install bazaar (bzr) version control system: http://wiki.bazaar.canonical.com/Download
- * Check out a branch of the goby project ({{{lp:goby}}} is the current stable series, see https://code.launchpad.net/goby for other branches):
+ * Check out a branch of the goby project ({{{lp:goby/1.0}}} is the current stable series, {{{lp:goby/2.0}}} is in beta, see https://code.launchpad.net/goby for other branches):
   * Read-only:
   {{{
-bzr checkout lp:goby
+bzr checkout lp:goby/1.0
+  }}}
+  or 
+  {{{
+bzr checkout lp:goby/2.0
   }}}
   (Please note that the following message that is displayed by bzr is ''not'' an error, as you are only attempting to gain read access to goby (not write): {{{You have not informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".}}} )
   * Read / write (developers of goby):
