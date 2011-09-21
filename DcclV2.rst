@@ -4,9 +4,7 @@ The goal of this blueprint is to rewrite DCCL to use Google Protocol Buffers as 
 
 === New Message Structure ===
 
-As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header. The final details of the header are still to be determined but it will likely be minimum 1 byte to maximum 3 bytes:
-
-optional CCL ID (which will default to disabled - can be enabled for interoperability with REMUS vehicles on the WHOI Micro-Modem rate 0) [1 byte = 8 bits].
+As opposed to a fixed header (6 bytes) + configurable body for prior DCCL, the new DCCL2 will have a minimal fixed header of 1 or 2 bytes:
 DCCL ID of 1 byte (if 0-127) or 2 bytes (up to 32768) using a single bit flag to self-delimit this field.
 
 The remainder of the message will be a configurable header + configurable body. The user is now responsible for making the configurable header a [[http://en.wikipedia.org/wiki/Cryptographic_nonce|nonce]] if using encryption (adding time somewhere is a good way to do this). As before (DCCL1), the header is unencrypted and viewable by all, the body is encrypted. The header can be used for data that need to be examined without access to the cryptographic key. As with DCCL1, all fields are encoded to the bit (byte boundaries are dissolved).
