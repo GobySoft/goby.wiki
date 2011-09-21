@@ -21,7 +21,14 @@ For a full listing of available packages, see https://launchpad.net/~goby-dev/+a
 
 === Beta Series ===
 
-Please see InstallFromSource
+Developer libraries:
+{{{
+sudo add-apt-repository ppa:goby-dev/ppa
+sudo apt-get update
+sudo apt-get install libgoby2-dev
+}}}
+
+MOOS modules are not yet available for Goby 2.
 
 === Install from source ===
 
