@@ -46,15 +46,15 @@ bzr checkout lp:goby
 === Configure, Compile, and Install ===
 
  * Satisfy third-party library dependences (boost, etc.):
-  * Ubuntu (Goby Version 2.0):
+  * Ubuntu (Goby Version 2):
   {{{
 cd goby; sudo make -f DEPENDENCIES ubuntu-suggested
   }}}
-  * Debian (Goby Version 2.0):
+  * Debian (Goby Version 2):
   {{{
 cd goby; sudo make -f DEPENDENCIES debian-suggested
   }}}
-  * Ubuntu/Debian (Goby Version 1.0):
+  * Ubuntu/Debian (Goby Version 1):
   {{{
 cd goby; sudo ./DEPENDENCIES 
   }}}
