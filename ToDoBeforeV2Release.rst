@@ -1,5 +1,6 @@
 === List of Broken things to fix + to do before release (Version 2.0) ===
  * General
+  * Provide more binary encoding / decoding functions (for bit-strings "101010110", etc.)
  * DCCL
   * Full support for custom repeated encoding (right now repeated fields get N calls of the single codec)
   * Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.
