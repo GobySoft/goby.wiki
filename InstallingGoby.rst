@@ -1,4 +1,4 @@
-=== Platforms ===
+=== Distributions ===
 
  * {{attachment:GobyHome/ubuntu.png|Ubuntu Logo}} Ubuntu (>= 10.04): UbuntuLinuxInstall.
  * {{attachment:GobyHome/debian.png|Debian Logo}} Debian (>= 6): InstallFromSource.
@@ -6,3 +6,5 @@
  * {{attachment:GobyHome/linux.png|Linux Logo}} Other Linux / Unix: InstallFromSource.
 
 Non-UNIX systems are not supported at this time.
+
+=== Hardware ===
