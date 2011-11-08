@@ -27,7 +27,7 @@ ls *
 
 === Hardware you need ===
 
- * A computer, the ''host'', capable of running Debian (virtual machine is fine).
+ * A computer, the ''host'', capable of running Debian. Using a virtual machine is discouraged, especially if this is your first time.
  * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
  * A micro-SD card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
 
@@ -38,16 +38,16 @@ ls *
 
 === Setup: Host ===
 
-I'm using Xubuntu 11.10 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. This can be a virtual machine for most of the setup.
+I'm using Xubuntu 11.10 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. 
 
 Required packages:
 
 {{{
-sudo apt-get install 
+sudo apt-get install multistrap qemu-user-static picocom
+}}}
+
 
 === Partition the SD Card ===
-
-You may need to perform this step on a non-virtual Linux computer to get direct access to the SD card (though USB SD card readers may work in a virtual machine).
 
 I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: http://www.gumstix.org/create-a-bootable-microsd-card.html.
 
@@ -124,4 +124,129 @@ picocom /dev/ttyUSB0 -b 115200
 }}}
 === Create a Emdebian root filesystem on the host ===
 
- * Pick a folder to work from, e.g. {{{~/gumstix/emdebian}}}.
+We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a bootable Debian root ''armel'' filesystem on the host that we can later copy to the Gumstix.
+
+ 1. Pick a folder to work from, e.g. {{{~/gumstix}}}.
+ 1. Make a directory to hold the root fileystem: 
+ {{{
+cd ~/gumstix
+mkdir rootfs
+}}} 
+ 1. Create a file called {{{emdebian.conf}}} in {{{~/gumstix}}} and put in the following:
+ {{{
+[General]
+arch=armel
+directory=~/gumstix/rootfs
+noauth=true
+unpack=true
+debootstrap=Grip Networking Debian Misc
+aptsources=Debian
+
+[Grip]
+packages=udev adduser sudo nano build-essential
+source=http://www.emdebian.org/grip
+keyring=emdebian-archive-keyring
+components=main dev
+suite=stable
+
+[Misc]
+packages=wget openssh-server
+source=http://www.emdebian.org/grip
+keyring=emdebian-archive-keyring
+components=main dev
+suite=stable
+
+[Networking]
+packages=netbase ifupdown iproute net-tools iputils-ping ntp 
+source=http://www.emdebian.org/grip
+keyring=emdebian-archive-keyring
+suite=stable
+
+[Debian]
+packages=zile
+source=http://mirrors.mit.edu/debian
+keyring=debian-archive-keyring
+suite=stable
+}}}
+ Feel free to add/remove packages to suit your needs. You can always use {{{apt-get}}} later to add/remove the packages listed here.
+
+ 1. {{{
+sudo multistrap -f emdebian.conf 
+}}}
+
+ 1. {{{
+sudo cp /usr/bin/qemu-arm-static usr/bin/
+}}}
+
+ 1. {{{
+sudo chroot ~/gumstix/rootfs
+}}}
+ 1. {{{
+dpkg --configure -a
+}}}
+ 1. {{{
+adduser mituser
+printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
+}}}
+
+ 1. {{{
+dpkg-reconfigure locales
+}}}
+ (136 is en_US.UTF-8, set this to default)
+
+ 1. {{{
+printf "nameserver 8.8.8.8" > /etc/resolv.conf
+}}}
+
+ {{{
+zile /etc/network/interfaces
+}}}
+
+ {{{
+auto eth0
+iface eth0 inet static
+address 192.168.0.20
+netmask 255.255.255.0
+gateway 192.168.0.1
+}}}
+ 
+ 1.
+ {{{
+printf "gambero" > /etc/hostname
+printf "127.0.0.1   gambero\n" >> /etc/hosts
+}}}
+
+  1. {{{ 
+printf "T0:2345:respawn:/sbin/getty -L 115200 ttyO2 vt102\n" >> /etc/inittab
+}}}
+
+ 1. {{{ 
+zile /etc/fstab
+}}}
+
+ {{{
+# /etc/fstab: static file system information.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+proc            /proc           proc    defaults        0       0
+}}}
+
+ 1. Ctrl-C
+ 1. {{{ 
+sudo rsync -aP . /media/rootfs/
+}}}
+
+ 
+
+
+ 1. {{{ 
+sudo umount /media/boot
+sudo umount /media/rootfs
+}}}
+ 1. Remove the SD card from the host and insert into the Gumstix.
+ 1. Attach the mini USB-B to USB-A cable from the Console port on the Tobi board to the host. A USB serial device (e.g. {{{/dev/ttyUSB0}}}) will be created on the host.
+ 1. Start a serial console on the host 
+ {{{
+picocom /dev/ttyUSB0 -b 115200
+}}}
+ 1. Power on the Gumstix.
