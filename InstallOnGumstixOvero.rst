@@ -324,7 +324,7 @@ The following packages have unmet dependencies:
 apt-get install libcrypto++8=5.6.0-6
 }}}
 
- * Problem
+ * Problem (gumstix-chroot has no hardware entropy for ssh, etc.)
  {{{
 Fatal: no entropy gathering module detected
 }}}
