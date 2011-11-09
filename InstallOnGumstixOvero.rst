@@ -10,7 +10,7 @@ This wiki entry uses a few conventions:
 pwd
 ls *
 }}}
- * Commands intended to be typed into the ''gumstix'' will be formatted as such: 
+ * Commands intended to be typed into the ''gumstix'' over serial console (picocom) or SSH will be formatted as such: 
  {{{
 # gumstix 
 pwd
