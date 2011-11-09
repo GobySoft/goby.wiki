@@ -153,7 +153,7 @@ debootstrap=Grip Networking Debian Misc
 aptsources=Grip Debian
 
 [Grip]
-packages=locales dash udev adduser sudo nano build-essential less
+packages=locales udev adduser sudo nano build-essential less
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
 components=main dev
@@ -202,6 +202,7 @@ sudo chroot ~/gumstix/rootfs /bin/bash
 # gumstix-chroot
 dpkg --configure -a
 }}}
+ * Answer "no" when asked if you want to use "dash" as "/bin/sh".
  1. Add a user and give it sudo permissions
  {{{
 # gumstix-chroot
@@ -306,8 +307,8 @@ apt-get install openssh-server
 
 == Troubleshooting ==
 
-Problem (library package in Emdebian (-em1) but dev package only in Debian): 
-{{{
+ * Problem (library package in Emdebian (-em1) but dev package only in Debian): 
+ {{{
 Some packages could not be installed. This may mean that you have
 requested an impossible situation or if you are using the unstable
 distribution that some required packages have not yet been created
@@ -318,7 +319,23 @@ The following packages have unmet dependencies:
  libcrypto++-dev : Depends: libcrypto++8 (= 5.6.0-6) but 5.6.0-6em1 is to be installed
 }}}
 
-Solution (force Debian version to be installed):
-{{{ 
+ Solution (force Debian version to be installed):
+ {{{ 
 apt-get install libcrypto++8=5.6.0-6
+}}}
+
+ * Problem
+ {{{
+Fatal: no entropy gathering module detected
+}}}
+
+ Solution 
+ {{{
+apt-get install makedev
+rm -f /dev/urandom
+rm -f /dev/random
+/sbin/MAKEDEV urandom
+/sbin/MAKEDEV random
+chmod 777 /dev/urandom
+chmod 777 /dev/random
 }}}
