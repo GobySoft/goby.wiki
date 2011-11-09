@@ -144,17 +144,17 @@ directory=~/gumstix/rootfs
 noauth=true
 unpack=true
 debootstrap=Grip Networking Debian Misc
-aptsources=Debian
+aptsources=Grip Debian
 
 [Grip]
-packages=udev adduser sudo nano build-essential
+packages=locales dash udev adduser sudo nano build-essential less
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
 components=main dev
 suite=stable
 
 [Misc]
-packages=wget openssh-server
+packages=wget 
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
 components=main dev
@@ -292,3 +292,22 @@ picocom /dev/ttyUSB0 -b 115200
 }}}
  1. Power on the Gumstix.
  1. Login using "mituser" and the password you gave when creating that user.
+
+== Troubleshooting ==
+
+Problem (library package in Emdebian (-em1) but dev package only in Debian): 
+{{{
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ libcrypto++-dev : Depends: libcrypto++8 (= 5.6.0-6) but 5.6.0-6em1 is to be installed
+}}}
+
+Solution (force Debian version to be installed):
+{{{ 
+apt-get install libcrypto++8=5.6.0-6
+}}}
