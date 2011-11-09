@@ -189,7 +189,7 @@ sudo cp /usr/bin/qemu-arm-static ~/gumstix/emdebian/usr/bin/
  1. Run bash in the root {{{~/gumstix/emdebian}}} as it will be seen by the Gumstix when we're all done:
  {{{
 # host
-sudo chroot ~/gumstix/rootfs
+sudo chroot ~/gumstix/rootfs /bin/bash
 }}}
  1. Finish setting up packages:
  {{{
