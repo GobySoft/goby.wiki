@@ -1,8 +1,8 @@
 This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource.
 
-=== Formatting conventions ===
+=== Conventions ===
 
-This wiki entry uses a few conventions to prevent confusion.
+This wiki entry uses a few conventions:
 
  * Commands intended to be typed into the ''host'' will be formatted as such:
  {{{
@@ -17,6 +17,9 @@ pwd
 ls *
 }}}
  * Where no {{{# host}}} or {{{# gumstix}}} is given, {{{# host}}} is assumed.
+
+ * Sometimes, I'm using {{{zile}}} instead of {{{emacs}}} as the basic commands are the same and {{{zile}}} is much smaller. You can always use {{{nano}}}, {{{vi}}}, etc. instead wherever I have {{{zile}}}. 
+ * I like {{{picocom}}} for connecting to the serial console terminal, as it's very easy to configure (one line). You are, of course, welcome to use {{{minicom}}} or {{{kermit}}} if you prefer.
 
 === Other useful websites ===
 
@@ -38,7 +41,7 @@ ls *
 
 === Setup: Host ===
 
-I'm using Xubuntu 11.10 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. 
+I'm using Xubuntu 11.10 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. Older versions of multistrap seem to broken, such as the one packaged with Ubuntu 10.04. If necessary, you can safely manually install a newer multistrap (e.g. http://packages.ubuntu.com/oneiric/multistrap) because it has minimal dependencies.
 
 Required packages:
 
@@ -168,37 +171,45 @@ source=http://mirrors.mit.edu/debian
 keyring=debian-archive-keyring
 suite=stable
 }}}
- Feel free to add/remove packages to suit your needs. You can always use {{{apt-get}}} later to add/remove the packages listed here.
+ These packages will be installed on the new root filesystem that we will later copy to the SD card. Feel free to add/remove packages to suit your needs; however, you can always use {{{apt-get}}} later to add/remove the packages listed here. Emdebian packages are listed here: http://www.emdebian.org/grip/search.php?arch=armel&distro=stable and Debian packages are listed here: http://www.debian.org/distrib/packages. When present, prefer Emdebian packages to Debian packages as they are supposed to be smaller.
 
- 1. {{{
+ 1. Create the root filesystem in the directory given in {{{emdebian.conf}}}:
+ {{{
 sudo multistrap -f emdebian.conf 
 }}}
 
- 1. {{{
-sudo cp /usr/bin/qemu-arm-static usr/bin/
+ 1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/gumstix/emdebian}}}:
+ {{{
+sudo cp /usr/bin/qemu-arm-static ~/gumstix/emdebian/usr/bin/
 }}}
 
- 1. {{{
+ 1. Run bash in the root {{{~/gumstix/emdebian}}} as it will be seen by the Gumstix when we're all done:
+ {{{
 sudo chroot ~/gumstix/rootfs
 }}}
- 1. {{{
+ 1. Finish setting up packages:
+ {{{
 dpkg --configure -a
 }}}
- 1. {{{
+ 1. Add a user and give it sudo permissions
+ {{{
 adduser mituser
 printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
 }}}
 
- 1. {{{
+ 1. Configure locales for your language(s). I'm assuming you're US English (en_US.UTF-8); if not, choose other locales.
+ {{{
 dpkg-reconfigure locales
 }}}
- (136 is en_US.UTF-8, set this to default)
+ (136 is en_US.UTF-8, probably set this to default)
 
- 1. {{{
+ 1. Add a DNS server (Google is good)
+ {{{
 printf "nameserver 8.8.8.8" > /etc/resolv.conf
 }}}
 
- {{{
+ 1. Add a sane static network (if you need DHCP install the {{{isc-dhcp-client}}} package using {{{apt-get}}}))
+  {{{
 zile /etc/network/interfaces
 }}}
 
@@ -210,17 +221,19 @@ netmask 255.255.255.0
 gateway 192.168.0.1
 }}}
  
- 1.
+ 1. Give the computer a name (I'm using Italian for ''shrimp'')
  {{{
 printf "gambero" > /etc/hostname
 printf "127.0.0.1   gambero\n" >> /etc/hosts
 }}}
 
-  1. {{{ 
+ 1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2)
+ {{{ 
 printf "T0:2345:respawn:/sbin/getty -L 115200 ttyO2 vt102\n" >> /etc/inittab
 }}}
 
- 1. {{{ 
+ 1. Add a proc filesystem (http://en.wikipedia.org/wiki/Procfs) to fstab 
+ {{{ 
 zile /etc/fstab
 }}}
 
@@ -231,15 +244,16 @@ zile /etc/fstab
 proc            /proc           proc    defaults        0       0
 }}}
 
- 1. Ctrl-C
- 1. {{{ 
+ 1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
+ 1. Type "exit" or Ctrl-C from the chroot'd bash.
+ 1. Copy over the files to the SD card (recursive, preserving permissions and showing progress):
+ {{{ 
 sudo rsync -aP . /media/rootfs/
 }}}
+  In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
 
- 
-
-
- 1. {{{ 
+ 1. Unmount the SD card partitions:
+ {{{ 
 sudo umount /media/boot
 sudo umount /media/rootfs
 }}}
@@ -250,3 +264,4 @@ sudo umount /media/rootfs
 picocom /dev/ttyUSB0 -b 115200
 }}}
  1. Power on the Gumstix.
+ 1. Login using "mituser" and the password you gave when creating that user.
