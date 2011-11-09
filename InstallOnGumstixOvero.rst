@@ -1,4 +1,4 @@
-This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource.
+This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
 
 === Conventions ===
 
@@ -209,7 +209,7 @@ printf "nameserver 8.8.8.8" > /etc/resolv.conf
 }}}
 
  1. Add a sane static network (if you need DHCP install the {{{isc-dhcp-client}}} package using {{{apt-get}}}))
-  {{{
+ {{{
 zile /etc/network/interfaces
 }}}
 
@@ -219,6 +219,16 @@ iface eth0 inet static
 address 192.168.0.20
 netmask 255.255.255.0
 gateway 192.168.0.1
+}}}
+
+ 1. Restart networking to apply the new interface {{{eth0}}}
+ {{{
+/etc/init.d/networking restart
+}}}
+ 
+ 1. Update the apt repositories
+ {{{
+apt-get update
 }}}
  
  1. Give the computer a name (I'm using Italian for ''shrimp'')
@@ -250,7 +260,7 @@ proc            /proc           proc    defaults        0       0
  {{{ 
 sudo rsync -aP . /media/rootfs/
 }}}
-  In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
+ In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
 
  1. Unmount the SD card partitions:
  {{{ 
