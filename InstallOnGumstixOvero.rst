@@ -10,7 +10,7 @@ This wiki entry uses a few conventions:
 pwd
 ls *
 }}}
- * Commands intended to be typed into the ''gumstix'' will be formatted as such: 
+ * Commands intended to be typed into the ''gumstix'' (or the chroot equivalent on the host) will be formatted as such: 
  {{{
 # gumstix 
 pwd
@@ -132,6 +132,7 @@ We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a boo
  1. Pick a folder to work from, e.g. {{{~/gumstix}}}.
  1. Make a directory to hold the root fileystem: 
  {{{
+# host
 cd ~/gumstix
 mkdir rootfs
 }}} 
@@ -175,41 +176,49 @@ suite=stable
 
  1. Create the root filesystem in the directory given in {{{emdebian.conf}}}:
  {{{
+# host
 sudo multistrap -f emdebian.conf 
 }}}
 
  1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/gumstix/emdebian}}}:
  {{{
+# host
 sudo cp /usr/bin/qemu-arm-static ~/gumstix/emdebian/usr/bin/
 }}}
 
  1. Run bash in the root {{{~/gumstix/emdebian}}} as it will be seen by the Gumstix when we're all done:
  {{{
+# host
 sudo chroot ~/gumstix/rootfs
 }}}
  1. Finish setting up packages:
  {{{
+# gumstix
 dpkg --configure -a
 }}}
  1. Add a user and give it sudo permissions
  {{{
+# gumstix
 adduser mituser
 printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
 }}}
 
  1. Configure locales for your language(s). I'm assuming you're US English (en_US.UTF-8); if not, choose other locales.
  {{{
+# gumstix
 dpkg-reconfigure locales
 }}}
  (136 is en_US.UTF-8, probably set this to default)
 
  1. Add a DNS server (Google is good)
  {{{
+# gumstix
 printf "nameserver 8.8.8.8" > /etc/resolv.conf
 }}}
 
  1. Add a sane static network (if you need DHCP install the {{{isc-dhcp-client}}} package using {{{apt-get}}}))
  {{{
+# gumstix
 zile /etc/network/interfaces
 }}}
 
@@ -223,27 +232,32 @@ gateway 192.168.0.1
 
  1. Restart networking to apply the new interface {{{eth0}}}
  {{{
+# gumstix
 /etc/init.d/networking restart
 }}}
  
  1. Update the apt repositories
  {{{
+# gumstix
 apt-get update
 }}}
  
  1. Give the computer a name (I'm using Italian for ''shrimp'')
  {{{
+# gumstix
 printf "gambero" > /etc/hostname
 printf "127.0.0.1   gambero\n" >> /etc/hosts
 }}}
 
  1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2)
  {{{ 
+# gumstix
 printf "T0:2345:respawn:/sbin/getty -L 115200 ttyO2 vt102\n" >> /etc/inittab
 }}}
 
  1. Add a proc filesystem (http://en.wikipedia.org/wiki/Procfs) to fstab 
  {{{ 
+# gumstix
 zile /etc/fstab
 }}}
 
@@ -258,12 +272,14 @@ proc            /proc           proc    defaults        0       0
  1. Type "exit" or Ctrl-C from the chroot'd bash.
  1. Copy over the files to the SD card (recursive, preserving permissions and showing progress):
  {{{ 
+# host
 sudo rsync -aP . /media/rootfs/
 }}}
  In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
 
  1. Unmount the SD card partitions:
  {{{ 
+# host
 sudo umount /media/boot
 sudo umount /media/rootfs
 }}}
@@ -271,6 +287,7 @@ sudo umount /media/rootfs
  1. Attach the mini USB-B to USB-A cable from the Console port on the Tobi board to the host. A USB serial device (e.g. {{{/dev/ttyUSB0}}}) will be created on the host.
  1. Start a serial console on the host 
  {{{
+# host
 picocom /dev/ttyUSB0 -b 115200
 }}}
  1. Power on the Gumstix.
