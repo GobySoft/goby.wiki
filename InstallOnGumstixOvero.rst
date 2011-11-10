@@ -205,6 +205,11 @@ sudo chroot ~/gumstix/rootfs /bin/bash
 dpkg --configure -a
 }}}
  * Answer "no" when asked if you want to use "dash" as "/bin/sh".
+ * {{{ifupdown}}} may fail to configure. Just run {{{dpkg}}} again:
+ {{{
+dpkg --configure -a
+}}}
+
  1. Add a user and give it sudo permissions
  {{{
 # gumstix-chroot
@@ -244,7 +249,13 @@ gateway 192.168.0.1
 # gumstix-chroot
 /etc/init.d/networking restart
 }}}
- 
+ You might get an error here depending on the status of eth0 on the host. Try pinging something to see if that works anyway: 
+ {{{
+# gumstix-chroot
+ping 8.8.8.8
+}}}
+ If it doesn't, make sure the host's networking is working.
+
  1. Update the apt repositories
  {{{
 # gumstix-chroot
