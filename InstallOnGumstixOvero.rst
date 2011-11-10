@@ -37,7 +37,7 @@ ls *
 === Hardware you need ===
 
  * A computer, the ''host'', capable of running Debian. Using a virtual machine is discouraged, especially if this is your first time.
- * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
+ * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is sold separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
  * A micro-SD card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
 
 === Software we will install ===
@@ -60,7 +60,7 @@ sudo apt-get install multistrap qemu-user-static picocom
 
 I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: http://www.gumstix.org/create-a-bootable-microsd-card.html.
 
-You will need two partitions (you can probably have more if you want): 
+You will need two primary partitions (you can probably have more if you want): 
 
  1. a 64 MB fat32 (vfat) partition for the bootloaders and kernel. (I'm calling this "boot", as does Gumstix). 
  2. an ext3 partition for the filesystem ("/") that uses the remaining space on the card. (I'm calling this "rootfs", as does Gumstix).
