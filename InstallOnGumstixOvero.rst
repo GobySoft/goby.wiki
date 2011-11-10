@@ -316,7 +316,7 @@ picocom /dev/ttyUSB0 -b 115200
  1. Install SSH
  {{{
 # gumstix
-apt-get install openssh-server
+sudo apt-get install openssh-server
 }}}
 
 == Troubleshooting ==
