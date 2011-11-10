@@ -84,6 +84,8 @@ When you're done, the SD card should look something like this:
 
 {{attachment:gparted.png}}
 
+When you're done, close gparted and let the SD card partitions automount by removing the card and reinserting it. Alternatively you can mount on the command line with {{{mount}}}.
+
 
 === Copy the Gumstix Bootloader and Kernel ===
 
