@@ -38,8 +38,8 @@ ls *
 
  * A computer, the ''host'', capable of running Debian. Using a virtual machine is discouraged, especially if this is your first time.
  * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is sold separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
- * A micro-SD card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
-
+ * A micro-SDHC card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
+ * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
  * Official Gumstix bootloaders and kernel (2.6.39) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]].
