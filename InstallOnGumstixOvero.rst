@@ -24,7 +24,7 @@ ls *
 }}}
  * Where no directive is given, {{{# host}}} is assumed.
 
- * Sometimes, I'm using {{{zile}}} instead of {{{emacs}}} as the basic commands are the same and {{{zile}}} is much smaller. You can always use {{{nano}}}, {{{vi}}}, etc. instead wherever I have {{{zile}}}. 
+ * Sometimes, I'll use {{{zile}}} instead of {{{emacs}}} since the basic commands are the same and {{{zile}}} is much smaller. You can always use {{{nano}}}, {{{vi}}}, etc. instead wherever I have {{{zile}}}. 
  * I like {{{picocom}}} for connecting to the serial console terminal, as it's very easy to configure (one line). You are, of course, welcome to use {{{minicom}}} or {{{kermit}}} if you prefer.
 
 === Other useful websites ===
