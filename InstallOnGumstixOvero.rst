@@ -134,9 +134,29 @@ picocom /dev/ttyUSB0 -b 115200
  sudo rm -rf /media/rootfs/*
 }}}
 
-=== Create a Emdebian root filesystem on the host ===
+=== Obtain a root filesystem ===
 
-If you want to save time, you can simply download a root filesystem that I have already prepared and skip to [[#CopyOverRootFs|Copying over the Root Filesystem]].
+==== Download a pre-prepared Emdebian root filesystem ====
+
+If you want to save time, you can simply download a root filesystem that I have already prepared and skip to [[#CopyOverRootFs|Copying over the Root Filesystem]]:
+
+ * Basic filesystem created by following the instructions in this section: 
+ * Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: 
+
+Whichever you choose, untar them to a folder on your machine (e.g. ~/gumstix/rootfs):
+
+{{{
+# host
+mkdir -p ~/gumstix/rootfs
+cd ~/gumstix/rootfs
+sudo tar xfvz basic_emdebian_grip_armel_rootfs.tar.gz .
+}}}
+
+If you use these in a chroot on your computer, replace the /usr/bin/qemu-arm-static in the downloaded filesystem with the one from your system or the version mismatch can cause problems.
+
+Otherwise, this section will teach you how to make your own root filesystem from scratch.
+
+==== Create a Emdebian root filesystem on the host ====
 
 We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a bootable Debian root ''armel'' filesystem on the host that we can later copy to the Gumstix.
 
