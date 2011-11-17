@@ -376,8 +376,8 @@ Fatal: no entropy gathering module detected
 apt-get install makedev
 rm -f /dev/urandom
 rm -f /dev/random
-/sbin/MAKEDEV urandom
-/sbin/MAKEDEV random
+/sbin/MAKEDEV /dev/urandom
+/sbin/MAKEDEV /dev/random
 chmod 777 /dev/urandom
 chmod 777 /dev/random
 }}}
