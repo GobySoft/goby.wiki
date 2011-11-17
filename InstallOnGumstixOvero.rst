@@ -133,7 +133,10 @@ picocom /dev/ttyUSB0 -b 115200
  {{{
  sudo rm -rf /media/rootfs/*
 }}}
+
 === Create a Emdebian root filesystem on the host ===
+
+If you want to save time, you can simply download a root filesystem that I have already prepared and skip to [[#CopyOverRootFs|Copying over the Root Filesystem]].
 
 We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a bootable Debian root ''armel'' filesystem on the host that we can later copy to the Gumstix.
 
@@ -291,9 +294,14 @@ proc            /proc           proc    defaults        0       0
 
  1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
  1. Type "exit" or Ctrl-C from the chroot'd bash.
+
+<<Anchor(CopyOverRootFs)>>
+=== Copy over the root filesystem and boot the Gumstix ===
+
  1. Copy over the files to the SD card (recursive, preserving permissions and showing progress):
  {{{ 
 # host
+cd ~/gumstix/rootfs
 sudo rsync -aP . /media/rootfs/
 }}}
  In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
