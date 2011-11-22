@@ -141,7 +141,7 @@ picocom /dev/ttyUSB0 -b 115200
 If you want to save time, you can simply download one of the root filesystems that I have already prepared and skip to [[#CopyOverRootFs|Copying over the Root Filesystem]]:
 
  * Basic filesystem created by following the instructions in this section:  [[attachment:basic_emdebian_grip_armel_rootfs.tar.gz]]
- * Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: [[attachment:goby_emdebian_grip_armel_rootfs.tar.gz]]
+ * Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: Forthcoming soon.
 
 Whichever you choose, untar them to a folder on your machine (e.g. ~/gumstix/rootfs):
 
