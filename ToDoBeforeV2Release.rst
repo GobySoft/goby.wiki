@@ -12,9 +12,11 @@
  * pAcommsHandler (broken)
   * Add new protobuf handling capabilities
   * Fully test libtransitional DCCL1 XML compatibility
+  * Faster than realtime Modem simulator
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
   * Add binary encoding information for Default algorithms
   * Update large UML models
 https://bugs.launchpad.net/goby/+bug/787896
+ 
