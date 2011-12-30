@@ -13,6 +13,8 @@
   * Add new protobuf handling capabilities
   * Fully test libtransitional DCCL1 XML compatibility
   * Faster than realtime Modem simulator
+ * Liaison 
+  * Check for Wt package
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
