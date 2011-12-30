@@ -1,10 +1,41 @@
-[[http://www.pandoracharmsuksale.net/|pandora uk]] is synonymous with fashion. [[http://www.pandoracharmsuksale.net/|pandora charms]] give you want that feeling. 
+## page was renamed from GobyStartingPage
+== Goby Wiki ==
 
-[[http://www.pandoracharmsuksale.net/|pandora charms sale uk]] online store is your best choice! [[http://www.pandoracharmsuksale.net/|pandora charms uk]] provides all 
+This is the wiki for the '''Goby Underwater Autonomy Project'''. You are welcome to contribute your knowledge here ([[GobyHome|please create an account|&action=newaccount]] to edit).
 
-you can think of all the pandora products. .Discount everyday !
-PANDORA [[http://www.pandoracharmsuksale.net/|pandora uk sale]] jewelry made them -- you can according to their own ideas to create any combination or appearance.  
+The Goby Underwater Autonomy Project aims to create a unified framework for multiple scientific autonomous marine vehicle collaboration, seamlessly incorporating acoustic, ethernet, wifi, and serial communications. Presently the main thrust of the project is developing a set of robust acoustic networking libraries.
 
-[[http://www.pandoracharmsuksale.net/|pandora charms sale uk]] It is the customer's own design bracelet. Therefore, whether you choose is a simple heart, 
+''Il semble que la perfection soit atteinte non quand il n'y a plus rien à ajouter, mais quand il n'y a plus rien à retrancher.''
+(''Perfection is achieved, not when there is nothing more to add, but rather when there is nothing more to take away.'')
 
-[[http://www.pandoracharmsuksale.net/|pandora charms sale]] beautiful stones, chubby tactic bear or other markers, always have distinctive personality mix effect.
+ -- Antoine de Saint-Exupéry, ''Terre des Hommes'' (1939)
+
+=== Contents ===
+ * WhatIsGoby: a brief description of what the Goby project contains.
+ * QuickStart: get started using Goby now.
+ * InstallingGoby: steps for installing Goby on various platforms.
+ * [[Examples]]: simple snippets of code showing how to use Goby.
+ * AboutTheWiki: information to help you use this wiki.
+
+=== Developer ===
+ * BluePrints: details for blueprints registered at https://blueprints.launchpad.net/goby
+ * DeveloperNotes: Assorted informal notes and documentation (for developers).
+ * ThirdParty: list of open source projects used in Goby.
+
+=== Other Goby Sites ===
+ * {{attachment:launchpad.png|Launchpad Logo}} Home page (download or checkout code, bug tracking, answers)
+   . https://launchpad.net/goby
+ * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
+   . http://gobysoft.org/doc
+ * {{attachment:moin.png|MoinMoin Logo}} Wiki
+   . http://gobysoft.org/wiki
+ * {{attachment:mailman.png|Mailman Logo}} Mailing list
+   . goby@mit.edu; Join: http://mailman.mit.edu/mailman/listinfo/goby
+ * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages
+   . https://launchpad.net/~goby-dev/+archive/ppa
+ * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
+   . http://gobysoft.org/CDash
+
+=== Who we are ===
+
+Goby is developed by the Goby Developers group (https://launchpad.net/~goby-dev). The lead developer is Toby Schneider (http://gobysoft.org)
