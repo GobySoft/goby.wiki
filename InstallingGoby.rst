@@ -9,5 +9,3 @@ Non-UNIX systems are not supported at this time.
 
 === Hardware ===
  * {{attachment:GobyHome/gumstix.png|Gumstix Logo}} Gumstix Overo OMAP3503-based computer-on-module: InstallOnGumstixOvero.
-
-Test
