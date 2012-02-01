@@ -10,11 +10,8 @@
  * Queue
   * Promiscuous mode
  * pAcommsHandler (broken)
-  * Add new protobuf handling capabilities
-  * Fully test libtransitional DCCL1 XML compatibility
   * Faster than realtime Modem simulator
  * Liaison 
-  * Check for Wt package
   * Right click menu for copy from Liaison scope
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
