@@ -10,6 +10,7 @@
  * Queue
   * Promiscuous mode
  * pAcommsHandler (broken)
+  * Manipulators
   * Faster than realtime Modem simulator
  * Liaison 
   * Right click menu for copy from Liaison scope
