@@ -9,7 +9,7 @@
  * AMAC
  * Queue
   * Promiscuous mode
- * pAcommsHandler (broken)
+ * pAcommsHandler
   * Manipulators
   * Faster than realtime Modem simulator
  * Liaison 
