@@ -6,6 +6,7 @@
   * Full support for custom repeated encoding (right now repeated fields get N calls of the single codec)
   * Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.
   * Basic CCL support via custom ID encoder to replace pREMUSCodec
+  * Support for Protobuf message extensions
  * Modem Driver
  * AMAC
  * Queue
