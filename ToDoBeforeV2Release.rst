@@ -23,5 +23,7 @@
  * Documentation
   * Add binary encoding information for Default algorithms
   * Update large UML models
+ * MOOS v1 backwards compatibility
+  * Add in proper recognition for <array_length> fields in publish
 https://bugs.launchpad.net/goby/+bug/787896
  
