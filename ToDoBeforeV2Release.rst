@@ -10,11 +10,7 @@
  * Modem Driver
  * AMAC
  * Queue
-  * Promiscuous mode
  * pAcommsHandler
-  * Manipulators
-  * Faster than realtime Modem simulator
-  * On demand
  * Liaison 
   * Right click menu for copy from Liaison scope
   * Split out liaison into modules to dynamically load
@@ -24,6 +20,5 @@
   * Add binary encoding information for Default algorithms
   * Update large UML models
  * MOOS v1 backwards compatibility
-  * Add in proper recognition for <array_length> fields in publish
 https://bugs.launchpad.net/goby/+bug/787896
  
