@@ -63,29 +63,73 @@ cd goby; sudo ./DEPENDENCIES
   {{{
 cd goby; less DEPENDENCIES 
   }}}
+
+---- /!\ '''Edit conflict - other version:''' ----
  * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
 cd goby; ./build.sh 
+
+---- /!\ '''Edit conflict - your version:''' ----
+ * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
+  {{{
+cd goby; ./build.sh 
+
+---- /!\ '''End of edit conflict''' ----
   }}}
  * To install to {{{/usr/local}}} (optional):
   {{{
+
+---- /!\ '''Edit conflict - other version:''' ----
 sudo ./build.sh install
+
+---- /!\ '''Edit conflict - your version:''' ----
+sudo ./build.sh install
+
+---- /!\ '''End of edit conflict''' ----
   }}}
  * To install to some other location (e.g. /home/me/test/usr)
   {{{
+
+---- /!\ '''Edit conflict - other version:''' ----
 GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
+
+---- /!\ '''Edit conflict - your version:''' ----
+GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
+
+---- /!\ '''End of edit conflict''' ----
   }}}
  * To compile with four jobs (make -j4)
   {{{
+
+---- /!\ '''Edit conflict - other version:''' ----
 ./build.sh -j4
+
+---- /!\ '''Edit conflict - your version:''' ----
+./build.sh -j4
+
+---- /!\ '''End of edit conflict''' ----
   }}}
    or 
   {{{
+
+---- /!\ '''Edit conflict - other version:''' ----
 GOBY_MAKE_FLAGS="-j4" ./build.sh
+
+---- /!\ '''Edit conflict - your version:''' ----
+GOBY_MAKE_FLAGS="-j4" ./build.sh
+
+---- /!\ '''End of edit conflict''' ----
   }}}
  * To compile with debug symbols 
   {{{
+
+---- /!\ '''Edit conflict - other version:''' ----
 GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./build.sh
+
+---- /!\ '''Edit conflict - your version:''' ----
+GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./build.sh
+
+---- /!\ '''End of edit conflict''' ----
   }}}
  * Display all available CMake flags (to be set with GOBY_CMAKE_FLAGS="-DSOME_FLAG=ON")
   {{{
@@ -97,4 +141,4 @@ sudo apt-get install cmake-gui
 cmake-gui goby/build 
   }}}
 
-* On older versions of Goby, {{{build.sh}}} was named {{{BUILD}}}. This was renamed to avoid name conflicts with the directory {{{build}}} on case-insensitive filesystems.
+* In some versions of Goby, {{{build.sh}}} is named {{{BUILD}}}. This was renamed in later revisions to avoid name conflicts with the directory {{{build}}} on case-insensitive filesystems.
