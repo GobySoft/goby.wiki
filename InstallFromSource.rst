@@ -63,29 +63,29 @@ cd goby; sudo ./DEPENDENCIES
   {{{
 cd goby; less DEPENDENCIES 
   }}}
- * Compile to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
+ * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
-cd goby; ./BUILD 
+cd goby; ./build.sh 
   }}}
  * To install to {{{/usr/local}}} (optional):
   {{{
-sudo ./BUILD install
+sudo ./build.sh install
   }}}
  * To install to some other location (e.g. /home/me/test/usr)
   {{{
-GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./BUILD
+GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
   }}}
  * To compile with four jobs (make -j4)
   {{{
-./BUILD -j4
+./build.sh -j4
   }}}
    or 
   {{{
-GOBY_MAKE_FLAGS="-j4" ./BUILD
+GOBY_MAKE_FLAGS="-j4" ./build.sh
   }}}
  * To compile with debug symbols 
   {{{
-GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./BUILD
+GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./build.sh
   }}}
  * Display all available CMake flags (to be set with GOBY_CMAKE_FLAGS="-DSOME_FLAG=ON")
   {{{
@@ -96,3 +96,5 @@ cmake -LAH goby/build
 sudo apt-get install cmake-gui 
 cmake-gui goby/build 
   }}}
+
+* On older versions of Goby, {{{build.sh}}} was named {{{BUILD}}}. This was renamed to avoid name conflicts with the directory {{{build}}} on case-insensitive filesystems.
