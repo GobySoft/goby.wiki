@@ -44,7 +44,7 @@ bzr checkout lp:goby
    }}}
 
 === Configure, Compile, and Install ===
-Goby uses CMake to configure its build environment. If you are comfortable using cmake, go ahead and use it as normal. If you have never used CMake, you can build Goby using the provided scripts as explained in this section:
+Goby uses [[http://www.cmake.org/|CMake]] to configure its build environment. If you are comfortable using {{{cmake}}}, go ahead and use it as normal. If you have never used CMake, you can build Goby using the provided scripts as explained in this section:
 
  * Satisfy third-party library dependences (boost, etc.):
   * Ubuntu (Goby Version 2):
@@ -75,7 +75,7 @@ sudo ./build.sh install
   }}}
  * To install to some other location (e.g. /home/me/test/usr)
   {{{
-GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
+GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh install
   }}}
  * To compile with four jobs (make -j4)
   {{{
