@@ -47,23 +47,15 @@ bzr checkout lp:goby
 Goby uses [[http://www.cmake.org/|CMake]] to configure its build environment. If you are comfortable using {{{cmake}}}, go ahead and use it as normal. If you have never used CMake, you can build Goby using the provided scripts as explained in this section:
 
  * Satisfy third-party library dependences (boost, etc.):
-  * Ubuntu (Goby Version 2):
+  * Ubuntu: 
   {{{
-cd goby; sudo make -f DEPENDENCIES ubuntu-suggested
-  }}}
-  * Debian (Goby Version 2):
+cd goby; sudo ./DEPENDENCIES ubuntu
+  }}}  
+  * Debian: 
   {{{
-cd goby; sudo make -f DEPENDENCIES debian-suggested
-  }}}
-  * Ubuntu/Debian (Goby Version 1):
-  {{{
-cd goby; sudo ./DEPENDENCIES 
-  }}}
-
-  * Everyone else:
-  {{{
-cd goby; less DEPENDENCIES 
-  }}}
+cd goby; sudo ./DEPENDENCIES debian
+  }}}  
+  * Everyone else: install [[http://www.boost.org/|Boost]] and [[http://code.google.com/p/protobuf/|Google Protocol Buffers]]. If you need more functionality read the {{{DEPENDENCIES}}} to see what packages to install on your system.
 
  * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
