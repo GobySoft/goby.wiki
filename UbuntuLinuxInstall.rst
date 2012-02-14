@@ -1,4 +1,4 @@
-=== Stable Series ===
+=== Stable Series (Version 1.1) ===
 
 ==== Using the package manager (recommended) ====
 
@@ -8,7 +8,7 @@ Developer libraries:
 {{{
 sudo add-apt-repository ppa:goby-dev/ppa
 sudo apt-get update
-sudo apt-get install libgoby1-dev
+sudo apt-get install libgoby1-dev libgoby1
 }}}
 
 Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
@@ -19,16 +19,26 @@ sudo apt-get install goby1-moos
 
 For a full listing of available packages, see https://launchpad.net/~goby-dev/+archive/ppa
 
-=== Beta Series ===
+=== Beta Series (Version 2.0) ===
 
 Developer libraries:
 {{{
 sudo add-apt-repository ppa:goby-dev/ppa
 sudo apt-get update
-sudo apt-get install libgoby2-dev
+sudo apt-get install libgoby2-dev libgoby2
 }}}
 
-MOOS modules are not yet available for Goby 2.
+Optional applications (goby_liaison, etc.)
+
+{{{
+sudo apt-get install goby2-apps
+}}}
+
+Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
+
+{{{
+sudo apt-get install goby2-moos
+}}}
 
 === Install from source ===
 
