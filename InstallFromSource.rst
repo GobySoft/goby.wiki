@@ -44,6 +44,7 @@ bzr checkout lp:goby
    }}}
 
 === Configure, Compile, and Install ===
+Goby uses CMake to configure its build environment. If you are comfortable using cmake, go ahead and use it as normal. If you have never used CMake, you can build Goby using the provided scripts as explained in this section:
 
  * Satisfy third-party library dependences (boost, etc.):
   * Ubuntu (Goby Version 2):
@@ -64,72 +65,29 @@ cd goby; sudo ./DEPENDENCIES
 cd goby; less DEPENDENCIES 
   }}}
 
----- /!\ '''Edit conflict - other version:''' ----
  * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
   {{{
 cd goby; ./build.sh 
-
----- /!\ '''Edit conflict - your version:''' ----
- * Compile* to {{{goby/bin}}}, {{{goby/lib}}}, and {{{goby/include}}}:
-  {{{
-cd goby; ./build.sh 
-
----- /!\ '''End of edit conflict''' ----
   }}}
  * To install to {{{/usr/local}}} (optional):
   {{{
-
----- /!\ '''Edit conflict - other version:''' ----
 sudo ./build.sh install
-
----- /!\ '''Edit conflict - your version:''' ----
-sudo ./build.sh install
-
----- /!\ '''End of edit conflict''' ----
   }}}
  * To install to some other location (e.g. /home/me/test/usr)
   {{{
-
----- /!\ '''Edit conflict - other version:''' ----
 GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
-
----- /!\ '''Edit conflict - your version:''' ----
-GOBY_CMAKE_FLAGS="-DCMAKE_INSTALL_PREFIX=/home/me/test/usr" ./build.sh
-
----- /!\ '''End of edit conflict''' ----
   }}}
  * To compile with four jobs (make -j4)
   {{{
-
----- /!\ '''Edit conflict - other version:''' ----
 ./build.sh -j4
-
----- /!\ '''Edit conflict - your version:''' ----
-./build.sh -j4
-
----- /!\ '''End of edit conflict''' ----
   }}}
    or 
   {{{
-
----- /!\ '''Edit conflict - other version:''' ----
 GOBY_MAKE_FLAGS="-j4" ./build.sh
-
----- /!\ '''Edit conflict - your version:''' ----
-GOBY_MAKE_FLAGS="-j4" ./build.sh
-
----- /!\ '''End of edit conflict''' ----
   }}}
  * To compile with debug symbols 
   {{{
-
----- /!\ '''Edit conflict - other version:''' ----
 GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./build.sh
-
----- /!\ '''Edit conflict - your version:''' ----
-GOBY_CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Debug" ./build.sh
-
----- /!\ '''End of edit conflict''' ----
   }}}
  * Display all available CMake flags (to be set with GOBY_CMAKE_FLAGS="-DSOME_FLAG=ON")
   {{{
