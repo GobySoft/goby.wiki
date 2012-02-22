@@ -17,6 +17,7 @@
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
+  * User manual!
   * Add binary encoding information for Default algorithms
   * Update large UML models
  * MOOS v1 backwards compatibility
