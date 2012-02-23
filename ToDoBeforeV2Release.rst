@@ -14,6 +14,7 @@
  * Liaison 
   * Right click menu for copy from Liaison scope
   * Split out liaison into modules to dynamically load
+  * Scope needs to discard unneeded mail when paused or not in view
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
