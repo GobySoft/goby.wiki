@@ -34,7 +34,6 @@ sudo apt-get build-dep goby2
 
 Go to the [[#All|All]] below and finish the steps described there.
 
-
 === Linux (Other) ===
 
 You will need to install
