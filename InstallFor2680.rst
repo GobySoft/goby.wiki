@@ -23,12 +23,12 @@ sudo make install
 
 Go to the [[#All|All]] below and finish the steps described there.
 
-=== Linux (Ubuntu/Debian) ===
+=== Linux (Ubuntu) ===
 
 Install the packages required to build Goby
 {{{
-add-apt-repository ppa:goby-dev/ppa
-apt-get update -qq
+sudo add-apt-repository ppa:goby-dev/ppa
+sudo apt-get update -qq
 sudo apt-get build-dep goby2
 }}}
 
