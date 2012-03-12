@@ -32,12 +32,12 @@ sudo make install
 sudo add-apt-repository ppa:goby-dev/ppa
  }}}
 
- 1. '''Lucid (10.04) only''': Edit (as root, e.g. {{{sudo emacs}}}) the file {{{/etc/apt/sources.list.d}}} to add the {{{deb-src}}} line:
+ 1. '''Lucid (10.04) only''': Edit (as root, e.g. {{{sudo emacs}}}) the file {{{/etc/apt/sources.list.d/goby-dev-ppa-lucid.list}}} to add the {{{deb-src}}} line:
  {{{
 deb-src http://ppa.launchpad.net/goby-dev/ppa/ubuntu lucid main
  }}}
 
- .1
+ 1.
  {{{
 sudo apt-get update -qq
 sudo apt-get build-dep goby2
