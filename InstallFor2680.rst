@@ -63,7 +63,7 @@ sudo apt-get build-dep goby2
  1.#1 Checkout (using {{{bzr}}} which has nearly the same commands as {{{svn}}}):
  {{{
 cd ~   (or wherever your moos-ivp, etc. code is)
-bzr co lp:~tes/goby/2.0-2.S998 goby-2.0
+bzr co lp:~tes/goby/2.0-2.S998 goby
  }}}
  1. Ignore this warning, as you don't need to commit to the Goby repository:
  {{{
@@ -73,11 +73,11 @@ write to Launchpad or access private data.  See "bzr help launchpad-login".
 
  1. Compile 
  {{{
-cd goby-2.0
+cd goby
 ./build.sh
  }}}
 
- 1. Add {{{~/goby-2.0/bin}}} to your path.
+ 1. Add {{{~/goby/bin}}} to your path.
 
  1. Check that you have these applications:
  {{{
@@ -85,7 +85,7 @@ which pAcommsHandler goby_liaison moos_gateway_g
  }}}
  should give you something like:
  {{{
-/Users/tes/goby-2.0/bin/pAcommsHandler
-/Users/tes/goby-2.0/bin/goby_liaison
-/Users/tes/goby-2.0/bin/moos_gateway_g
+/Users/tes/goby/bin/pAcommsHandler
+/Users/tes/goby/bin/goby_liaison
+/Users/tes/goby/bin/moos_gateway_g
  }}}
