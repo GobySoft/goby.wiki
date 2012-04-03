@@ -42,7 +42,7 @@ ls *
  * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
- * Official Gumstix bootloaders and kernel (2.6.39) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]].
+ * Official Gumstix bootloaders and kernel (2.6.39) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]]. If you prefer to compile your own kernel (e.g. to use the power management features described in [[http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html|Sakoman's blog]], see CompileGumstixKernel.
  * Debian 6 ''squeeze'' which was the ''stable'' release at the time of this writing. The architecture is ''[[http://wiki.debian.org/ArmEabiPort|armel]]''. We'll be making use of the [[http://www.emdebian.org/|Emdebian]] ''grip'' distribution which provides some tools and a subset of packages adapted from ''squeeze'' to use less disk space. We'll also be getting some packages from the main ''squeeze'' repository as well.
 
 === Setup: Host ===
