@@ -1,6 +1,6 @@
 === Compiling the Gumstix kernel ===
 
-This is a walk-through for compiling the Gumstix 2.6.39 power management kernel ({{{uImage}}}), using the Emdebian/Debian tools (instead of using OpenEmbedded/Bitbake). The steps should be similar for newer kernels. Thanks to A. Beal from http://acomms.whoi.edu/ for assistance.
+This is a walk-through for compiling the Gumstix 2.6.39 power management kernel ({{{uImage}}}), using the Emdebian/Debian tools (instead of using OpenEmbedded/Bitbake). The steps should be similar for newer kernels. Thanks to A. Beal from http://acomms.whoi.edu/ for assistance. The kernel image (2.6.39 power management and USB Gadget for ethernet-over-usb) I made for this walkthrough can be downloaded here: [[attachment:uImage]].
 
 I created this walk-through on Ubuntu 12.04; any recent Debian or derivative should suffice. 
 
@@ -45,5 +45,4 @@ make modules
 sudo make modules_install INSTALL_MOD_PATH=/media/rootfs
 sudo cp arch/arm/boot/uImage /media/boot
  }}}
-
- 1. Change {{{/media/rootfs}}} and {{{/media/boot}}} to correspond to your root filesystem and boot partitions. See InstallOnGumstixOvero for details on partitioning your SD card and creating a filesystem.
+ Change {{{/media/rootfs}}} and {{{/media/boot}}} to correspond to your root filesystem and boot partitions. See InstallOnGumstixOvero for details on partitioning your SD card and creating a filesystem.
