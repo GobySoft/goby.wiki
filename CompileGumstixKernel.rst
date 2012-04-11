@@ -6,10 +6,12 @@ I created this walk-through on Ubuntu 12.04; any recent Debian or derivative sho
 
  1. Prepare your system (gcc-4.3 cross-toolchain from Emdebian, for more details, see http://wiki.debian.org/EmdebianToolchain#Get_the_binaries):
  {{{
-sudo apt-get install git emdebian-archive-keyring
-sudo echo "deb http://www.emdebian.org/debian squeeze main" >> /etc/apt/sources.list
-sudo apt-get update
-sudo apt-get install gcc-4.3-arm-linux-gnueabi
+sudo bash
+apt-get install git emdebian-archive-keyring
+echo "deb http://www.emdebian.org/debian squeeze main" >> /etc/apt/sources.list
+apt-get update
+apt-get install gcc-4.3-arm-linux-gnueabi
+exit
  }}}
 
  1. Use git to fetch the kernel source:
