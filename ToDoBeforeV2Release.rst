@@ -22,5 +22,7 @@
   * Add binary encoding information for Default algorithms
   * Update large UML models
  * MOOS v1 backwards compatibility
+ * ApplicationBase
+  * Split AppBaseConfig into separate messages comprising the C++ classes they belong to
 https://bugs.launchpad.net/goby/+bug/787896
  
