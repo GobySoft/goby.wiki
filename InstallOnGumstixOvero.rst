@@ -55,7 +55,7 @@ Required packages:
 sudo apt-get install multistrap qemu-user-static picocom
 }}}
 
-
+<<Anchor(Partition)>>
 === Partition the SD Card ===
 
 I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: http://www.gumstix.org/create-a-bootable-microsd-card.html.
