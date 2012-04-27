@@ -11,8 +11,8 @@ The remainder of the message will be a configurable header + configurable body. 
 
 Layout of the new DCCL2 message (as a byte string: each char in the string is a single byte == 8 bits)
 
- * MSB = most significant byte/bit (2^0)
- * LSB = least significant byte/bit (2^n)
+ * LSB = most significant byte/bit (2^0)
+ * MSB = least significant byte/bit (2^n)
 
 
 {{{
@@ -21,14 +21,14 @@ string index
 [header][body]
 
 [header] is 
-[fixed header = (optional CCL ID) + 1 or 2 byte DCCL ID][variable header read MSB to LSB from left to right]
+[fixed header = (optional CCL ID) + 1 or 2 byte DCCL ID][variable header read LSB to MSB from left to right]
 
 [body] is 
-[variable body ''reversed'' to read LSB to MSB][zero padding to nearest full byte][any junk here will be ignored (above actual MSB)]
+[variable body reads LSB to MSB][zero padding to nearest full byte][any junk here will be ignored (above actual MSB)]
 
 }}}
 
-The rationale for reversing the body bits / bytes is such that any padding / junk bits that are added to the higher indices of the byte string will be ignored in decoding as decoding starts from the LSB and moves up until the message schema is satisfied.
+The rationale for putting the header in the LSB, followed by the body is such that any padding / junk bits that are added to the higher indices of the byte string will be ignored in decoding as decoding starts from the LSB and moves up until the message schema is satisfied.
 
 === Extensions to Google Protobuf Message and Field Options ===
 
