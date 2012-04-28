@@ -3,10 +3,11 @@
   * Provide more binary encoding / decoding functions (for bit-strings "101010110", etc.)
   * Provide assignment instructions for DCCL IDs
  * DCCL
-  * Full support for custom repeated encoding (right now repeated fields get N calls of the single codec)
+  * --(Full support for custom repeated encoding (right now repeated fields get N calls of the single codec))--
   * Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.
   * Basic CCL support via custom ID encoder to replace pREMUSCodec
-  * Support for Protobuf message extensions? (doing this may be nasty)
+  * --(Support for Protobuf message extensions? (doing this may be nasty))-- will not add.
+  * Why does size() use FieldType? (should use WireType)
  * Modem Driver
  * AMAC
  * Queue
