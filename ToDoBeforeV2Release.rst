@@ -5,9 +5,9 @@
  * DCCL
   * --(Full support for custom repeated encoding (right now repeated fields get N calls of the single codec))--
   * Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.
-  * Basic CCL support via custom ID encoder to replace pREMUSCodec
+  * --(Basic CCL support via custom ID encoder to replace pREMUSCodec)--
   * --(Support for Protobuf message extensions? (doing this may be nasty))-- will not add.
-  * Why does size() use FieldType? (should use WireType)
+  * --(Why does size() use FieldType? (should use WireType))--
  * Modem Driver
  * AMAC
  * Queue
@@ -15,7 +15,7 @@
  * Liaison 
   * Right click menu for copy from Liaison scope
   * Split out liaison into modules to dynamically load
-  * Scope needs to discard unneeded mail when paused or not in view
+  * --(Scope needs to discard unneeded mail when paused or not in view)--
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
