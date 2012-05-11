@@ -1,5 +1,11 @@
-Change Soekris 
+Change Soekris to 57600 baud
 
+{{{
+Ctrl-P
+> set ConSpeed=57600
+}}}
+
+Create Debian image
 {{{
 multistrap -f squeeze.conf -d 0
 cd 0
