@@ -16,6 +16,41 @@ mount proc/
 dpkg --configure -a
 }}}
 
+squeeze.conf
+{{{
+# Example multistrap configuration file for the squeeze shortcut.
+
+[General]
+arch=i386
+directory=
+# same as --tidy-up option if set to true
+cleanup=false
+# same as --no-auth option if set to true
+# keyring packages listed in each debootstrap will
+# still be installed.
+noauth=true
+# whether to add the /suite to be explicit about where apt
+# needs to look for packages. Default is false.
+explicitsuite=false
+# extract all downloaded archives (default is true)
+unpack=true
+# the order of sections is not important.
+# the debootstrap option determines which repository
+# is used to calculate the list of Priority: required packages.
+debootstrap=Debian Lamss
+aptsources=Debian Lamss
+
+[Debian]
+packages=apt grub linux-image-2.6-686 zile adduser makedev less isc-dhcp-client netbase ifupdown iproute net-tools iputils-ping ntp 
+source=http://mirrors.mit.edu/debian
+keyring=debian-archive-keyring
+suite=squeeze
+
+[Lamss]
+packages=moos-ivp-apps lamss-apps lamss-shared-apps lamss-internal-apps lamss-dsop-apps
+source=copy:///home/toby/archive squeeze/
+}}}
+
 /etc/default/grub
 {{{
 # If you change this file, run 'update-grub' afterwards to update
