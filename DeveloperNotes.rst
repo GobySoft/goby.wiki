@@ -6,3 +6,4 @@ Contents:
  * ToDoBeforeV2Release
  * PostCaptureMerge
  * DcclIdTable
+ * MicroModemRates
