@@ -8,7 +8,10 @@
 || 6 || Goby || goby.acomms.protobuf.!NetworkAck ||
 || 7-15 || Goby || Reserved ||
 || 16-19 || Unassigned || ||
-|| 20-23 || MIT LAMSS || ||
+|| 20 || MIT LAMSS || LamssStatus ||
+|| 21 || MIT LAMSS || MinimalStatus ||
+|| 22 || MIT LAMSS || ||
+|| 23 || MIT LAMSS || ||
 || 24-27 || Unassigned || ||
 || 28-31 || Bluefin Robotics || ||
 || 32-35 || Unassigned || ||
@@ -23,6 +26,8 @@
 || 124-127 || Private / Testing || ||
 || 128-5119 || Unassigned || ||
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
+|| 5120 || MIT LAMSS ||  MSTiffPiece  ||
+|| 5121 || MIT LAMSS ||  MSTiffImageRequest ||
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
 || 7424-16383 || Unassigned || ||
