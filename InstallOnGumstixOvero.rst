@@ -233,6 +233,12 @@ dpkg --configure -a
 dpkg --configure -a
 }}}
 
+ 1. Set the root user password
+ {{{
+# gumstix-chroot
+passwd
+}}}
+
  1. Add a user and give it sudo permissions
  {{{
 # gumstix-chroot
