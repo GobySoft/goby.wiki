@@ -28,14 +28,6 @@
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
 || 5120 || MIT LAMSS ||  MSTiffPiece  ||
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
-
----- /!\ '''Edit conflict - other version:''' ----
-|| 5120 || MIT LAMSS ||  MSTiffPiece  ||
-|| 5121 || MIT LAMSS ||  MSTiffImageRequest ||
-
----- /!\ '''Edit conflict - your version:''' ----
-
----- /!\ '''End of edit conflict''' ----
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
 || 7424-16383 || Unassigned || ||
