@@ -1,23 +1,24 @@
-Change Soekris to 57600 baud
+These instructions are rather terse and assume you have some familiarity building Debian filesystems from scratch. InstallOnGumstixOvero has more detail, some of which will be relevant here.
 
-{{{
+ 1. Change Soekris to 57600 baud
+ {{{
 Ctrl-P
 > set ConSpeed=57600
 }}}
 
-Create Debian image
-{{{
-multistrap -f squeeze.conf -d 0
-cd 0
-(copy 0/ to flash drive)
+ 1. Create Debian image
+ {{{
+mkdir rootfs
+multistrap -f squeeze.conf -d rootfs
+(copy rootfs/ to USB drive or mSATA / SATA hard drive (e.g. /media/be0c7e46-8652-4e13-b6e5-b9eff62ac4a2)
 sudo mount -o bind /dev /media/be0c7e46-8652-4e13-b6e5-b9eff62ac4a2/dev
 sudo chroot . /bin/bash
 mount proc/
 dpkg --configure -a
 }}}
 
-squeeze.conf
-{{{
+ The above referenced squeeze.conf (omit references to LAMSS unless you have those packages available locally):
+ {{{
 # Example multistrap configuration file for the squeeze shortcut.
 
 [General]
@@ -51,8 +52,8 @@ packages=moos-ivp-apps lamss-apps lamss-shared-apps lamss-internal-apps lamss-ds
 source=copy:///home/toby/archive squeeze/
 }}}
 
-/etc/default/grub
-{{{
+ 1. Change {{{/etc/default/grub}}} to this and run {{{update-grub}}}
+ {{{
 # If you change this file, run 'update-grub' afterwards to update
 # /boot/grub/grub.cfg.
 
@@ -89,7 +90,9 @@ GRUB_SERIAL_COMMAND="serial --speed=57600 --unit=0 --word=8 --parity=no --stop=1
 #GRUB_INIT_TUNE="480 440 1"
 }}}
 
-/etc/inittab
-{{{
+ 1. Add this to {{{/etc/inittab}}}
+ {{{
 T0:2345:respawn:/sbin/getty -L 57600 ttyS0 vt102
 }}}
+
+ 1. Insert mSATA drive or USB drive and boot from it (boot 80 for first mSATA drive, boot 81 or 82 for USB drive depending on number of mSATA drives installed).
