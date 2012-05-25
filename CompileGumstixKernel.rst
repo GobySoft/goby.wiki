@@ -7,7 +7,7 @@ I created this walk-through on Ubuntu 12.04; any recent Debian or derivative sho
  1. Prepare your system (gcc-4.3 cross-toolchain from Emdebian, for more details, see http://wiki.debian.org/EmdebianToolchain#Get_the_binaries):
  {{{
 sudo bash
-apt-get install git emdebian-archive-keyring
+apt-get install git u-boot-tools emdebian-archive-keyring
 echo "deb http://www.emdebian.org/debian squeeze main" >> /etc/apt/sources.list
 apt-get update
 apt-get install gcc-4.3-arm-linux-gnueabi
