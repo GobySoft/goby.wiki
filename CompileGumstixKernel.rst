@@ -44,7 +44,7 @@ make modules
 
  1. To install them:
  {{{
-sudo make modules_install INSTALL_MOD_PATH=/media/rootfs
-sudo cp arch/arm/boot/uImage /media/boot
+make modules_install INSTALL_MOD_PATH=/media/rootfs
+cp arch/arm/boot/uImage /media/boot
  }}}
  Change {{{/media/rootfs}}} and {{{/media/boot}}} to correspond to your root filesystem and boot partitions. See InstallOnGumstixOvero for details on partitioning your SD card and creating a filesystem.
