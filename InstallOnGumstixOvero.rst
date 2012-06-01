@@ -366,8 +366,10 @@ The following information may help to resolve the situation:
 The following packages have unmet dependencies:
  libcrypto++-dev : Depends: libcrypto++8 (= 5.6.0-6) but 5.6.0-6em1 is to be installed
 }}}
+ 
+ Solution: Use {{{aptitude}}} instead of {{{apt-get}}}. Usually the second solution will properly "downgrade" the lib package to the Debian version so the Debian dev package can be installed.
 
- Solution (force Debian version to be installed):
+ Alternative solution (force Debian version to be installed):
  {{{ 
 apt-get install libcrypto++8=5.6.0-6
 }}}
@@ -385,9 +387,9 @@ Fatal: no entropy gathering module detected
 sudo mount -o bind /dev /media/rootfs/dev
 }}}
 
-When you're done, remember to 
+ When you're done, remember to 
  {{{
 # host
 sudo umount /media/rootfs/dev
 }}}
-before removing the SD card.
+ before removing the SD card.
