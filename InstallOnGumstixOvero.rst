@@ -379,13 +379,15 @@ Using aptitude install of apt-get will also probably make your life easier for d
 Fatal: no entropy gathering module detected
 }}}
 
- Solution 
+ Solution (bind your real /dev to the chroot /dev so the chroot can see the real /dev/random, etc)
  {{{
-apt-get install makedev
-rm -f /dev/urandom
-rm -f /dev/random
-/sbin/MAKEDEV /dev/urandom
-/sbin/MAKEDEV /dev/random
-chmod 777 /dev/urandom
-chmod 777 /dev/random
+# host
+sudo mount -o bind /dev /media/rootfs/dev
 }}}
+
+When you're done, remember to 
+ {{{
+# host
+sudo umount /media/rootfs/dev
+}}}
+before removing the SD card.
