@@ -366,15 +366,23 @@ The following information may help to resolve the situation:
 The following packages have unmet dependencies:
  libcrypto++-dev : Depends: libcrypto++8 (= 5.6.0-6) but 5.6.0-6em1 is to be installed
 }}}
+
+---- /!\ '''Edit conflict - other version:''' ----
  
  Solution: Use {{{aptitude}}} instead of {{{apt-get}}}. Usually the second solution will properly "downgrade" the lib package to the Debian version so the Debian dev package can be installed.
 
  Alternative solution (force Debian version to be installed):
+
+---- /!\ '''Edit conflict - your version:''' ----
+ 
+ Solution: Use {{{aptitude}}} instead of {{{apt-get}}}. Usually the second solution will properly "downgrade" the lib package to the Debian version so the Debian dev package can be installed.
+
+ Alternative solution (force Debian version to be installed):
+
+---- /!\ '''End of edit conflict''' ----
  {{{ 
 apt-get install libcrypto++8=5.6.0-6
 }}}
-
-Using aptitude install of apt-get will also probably make your life easier for dependency resolution.
 
  * Problem (gumstix-chroot has no hardware entropy for ssh, etc.)
  {{{
@@ -387,9 +395,23 @@ Fatal: no entropy gathering module detected
 sudo mount -o bind /dev /media/rootfs/dev
 }}}
 
+
+---- /!\ '''Edit conflict - other version:''' ----
  When you're done, remember to 
+
+---- /!\ '''Edit conflict - your version:''' ----
+ When you're done, remember to 
+
+---- /!\ '''End of edit conflict''' ----
  {{{
 # host
 sudo umount /media/rootfs/dev
 }}}
+
+---- /!\ '''Edit conflict - other version:''' ----
  before removing the SD card.
+
+---- /!\ '''Edit conflict - your version:''' ----
+ before removing the SD card.
+
+---- /!\ '''End of edit conflict''' ----
