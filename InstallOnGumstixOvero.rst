@@ -369,6 +369,7 @@ The following packages have unmet dependencies:
  
  Solution: Use {{{aptitude}}} instead of {{{apt-get}}}. Usually the second solution will properly "downgrade" the lib package to the Debian version so the Debian dev package can be installed.
  {{{
+apt-get install aptitude
 aptitude install libcrypto++-dev
 }}}
 
