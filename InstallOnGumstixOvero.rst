@@ -353,6 +353,30 @@ picocom /dev/ttyUSB0 -b 115200
 sudo apt-get install openssh-server
 }}}
 
+== Cross Compiling ==
+
+Native compilation of c++ code on the gumstix can be quite slow, but it's not difficult to setup cross compilation.  
+
+=== Install the Cross Compiler ===
+
+On your development machine, or wherever you would like the cross compiler to run, add the emdebian squeeze main repository to your apt sources list (something like /etc/apt/sources.list):
+ {{{ 
+deb http://www.emdebian.org/debian squeeze main
+}}}
+
+Install aptitude if you don't already have it.  Update your package list and install the emdebian version of g++-4.4-arm-linux-gnueabi (currently 4.4.5-8).  The ubuntu version may have some issues, so we download the emdebian version just to be safe.  
+
+ {{{ 
+aptitude update
+sudo aptitude install g++-4.4-arm-linux-gnueabi=4.4.5-8
+}}}
+
+Aptitude will probably list a number of unresolved dependencies such as gcc-4.4-arm-linux-gnueabi=4.4.5-8.  Accept the solution that installs the emdebian version of these packages (this was the second solution in my case).  
+
+=== Setting up DistCC ===
+
+[[http://code.google.com/p/distcc/|Distcc]] let's us cross compile without having to worry about any differences between the gumstix and your host machine.  
+
 == Troubleshooting ==
 
  * Problem (library package in Emdebian (-em1) but dev package only in Debian): 
