@@ -371,11 +371,49 @@ aptitude update
 sudo aptitude install g++-4.4-arm-linux-gnueabi=4.4.5-8
 }}}
 
-Aptitude will probably list a number of unresolved dependencies such as gcc-4.4-arm-linux-gnueabi=4.4.5-8.  Accept the solution that installs the emdebian version of these packages (this was the second solution in my case).  
+Aptitude will probably list a number of unresolved dependencies such as gcc-4.4-arm-linux-gnueabi=4.4.5-8.  Accept the solution that installs the emdebian version of these packages (this was the second solution in my case).  You should be able to use synaptic package manager or similar to do this as well.  
 
 === Setting up DistCC ===
 
-[[http://code.google.com/p/distcc/|Distcc]] let's us cross compile without having to worry about any differences between the gumstix and your host machine.  
+[[http://code.google.com/p/distcc/|Distcc]] let's us cross compile without having to worry about any differences between the gumstix and your host machine.  Distcc can operate in two modes - standard and pump.  In its standard mode distcc only does compilation remotely while preprocessing and linking is performed locally.  In pump mode, header files are also distributed so that preprocessing can be done remotely as well.  
+
+We'll need to install distcc on both the client (the gumstix) and the host (the computer you want running the cross compiler).  On your host computer this should be as easy as installing the distcc package.  
+
+{{{
+sudo apt-get install distcc
+}}}
+
+Once you've done this add the following two symlinks:
+
+{{{
+cd /usr/lib/distcc
+sudo ln -s 'which distcc' arm-linux-gnueabi-gcc-4.4
+sudo ln -s 'which distcc' arm-linux-gnueabi-g++-4.4
+}}}
+
+Now to install on the gumstix.  If only using standard mode then you can just install the distcc package here as well.  The distcc-pump package seems to have a python dependency issue though so you'll need to build from source to be able to use it.  Just download the most recent tarball from the distcc website and following their instructions for building and installing.  After it's done you should have a bunch of symlinks in /usr/lib/distcc including arm-linux-gnueabi-g++-4.4 -> distcc and arm-linux-gnueabi-gcc-4.4 -> distcc.  
+
+To use distcc in a cmake project such as goby or moos you'll need to tell cmake to use distcc.  One way to do this is using cmake-curses-gui.  Use advanced mode to set the c and c++ compilers to /usr/lib/distcc/arm-linux-gnueabi-gcc-4.4 and /usr/lib/distcc/arm-linux-gnueabi-g++-4.4.  
+
+Start the distcc daemon on your host machine with appropriate allows.  The following will allow any machine with a 192.168.1.x ip address to connect.  
+
+{{{
+distccd --daemon --allow '192.168.1.0/24'
+}}}
+
+On the gumstix start distcc in standard mode after providing it the host machine's ip address.  
+
+{{{
+DISTCC_HOSTS=192.168.1.100 make -j4
+}}}
+
+Or to use pump mode: (pump may also be named distcc-pump)
+
+{{{
+DISTCC_POTENTIAL_HOSTS=192.168.1.100 pump make -j4
+}}}
+
+Since linking is still performed locally on the gumstix you probably won't get much benefit past 4 jobs.  Distcc-pump will be faster than plain distcc, but sometimes has trouble finding all the necessary includes for certain projects (including Goby).  
 
 == Troubleshooting ==
 
