@@ -33,8 +33,11 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
    . goby@mit.edu; Join: http://mailman.mit.edu/mailman/listinfo/goby
  * {{attachment:ubuntu.png|Ubuntu Logo}} Ubuntu packages
    . https://launchpad.net/~goby-dev/+archive/ppa
+
+{{{#!wiki comment
  * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
    . http://gobysoft.org/CDash
+}}}
 
 === Who we are ===
 
