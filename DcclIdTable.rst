@@ -3,7 +3,8 @@
 
 || ID || Owner || Message Name ||
 || 0  || Goby || Not-a-valid-ID ||
-|| 1-4 || Goby || Reserved ||
+|| 1  || Goby || Multiple packed message ||
+|| 2-4 || Goby || Reserved ||
 || 5 || Goby || goby.acomms.protobuf.MACUpdate ||
 || 6 || Goby || goby.acomms.protobuf.!NetworkAck ||
 || 7-15 || Goby || Reserved ||
