@@ -415,6 +415,19 @@ DISTCC_POTENTIAL_HOSTS=192.168.1.100 pump make -j4
 
 Since linking is still performed locally on the gumstix you probably won't get much benefit past 4 jobs.  Distcc-pump will be faster than plain distcc, but sometimes has trouble finding all the necessary includes for certain projects (including Goby).  
 
+If you're using Ubuntu 12.04 to compile for Debian squeeze, you'll need to "apt-pin" the arm packages for Debian squeeze. Use {{{/etc/apt/preferences}}}:
+{{{
+Package: *-4.4-arm-linux-gnueabi* *-4.4-dev-armel-cross
+Pin: release a=stable
+Pin-Priority: 1100
+}}}
+
+And add {{{/etc/apt/sources.list.d/emdebian.list}}}:
+{{{
+deb http://www.emdebian.org/debian/ squeeze main
+}}}
+
+
 == Troubleshooting ==
 
  * Problem (library package in Emdebian (-em1) but dev package only in Debian): 
