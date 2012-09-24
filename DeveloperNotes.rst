@@ -7,3 +7,4 @@ Contents:
  * PostCaptureMerge
  * DcclIdTable
  * MicroModemRates
+ * MoosTranslation
