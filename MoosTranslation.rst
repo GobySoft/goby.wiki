@@ -100,7 +100,7 @@ Each translator_entry has three parts:
 
 A translator_entry needs to be defined for each protobuf message you want to use. Multiple translator_entries can be created for a given Protobuf Message if they are all TRIGGER_PUBLISH.
 
-All this verbiage is useless without an example. See attached test.moos (change library paths and then "pAntler test.moos").
+All this verbiage is useless without an example. See [[attachment:test.moos]] (change library paths and then "pAntler test.moos").
 
  - pTranslator_MOOS2PB converts a bunch of NAV* MOOS junk into a single TECHNIQUE_PREFIXED_PROTOBUF_TEXT_FORMAT encoded message and writes it to NODE_REPORT_LOCAL_PB.
  - pTranslator_PB2MOOS does the opposite, taking the nice NODE_REPORT_LOCAL_PB and writing VEHNAME_NAV_X and VEHNAME_NAV_Y (shows use of TECHNIQUE_FORMAT and how it works in `moos_var` too).
