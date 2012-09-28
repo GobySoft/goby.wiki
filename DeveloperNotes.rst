@@ -8,3 +8,4 @@ Contents:
  * DcclIdTable
  * MicroModemRates
  * MoosTranslation
+ * StandaloneDCCL
