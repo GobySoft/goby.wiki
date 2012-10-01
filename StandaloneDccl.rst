@@ -1,3 +1,5 @@
+discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-breakout-api
+
 === Notes for making DCCL separate library from Goby and having Goby use it as a dependency ===
 
  1. split and rename projects to 3.0
