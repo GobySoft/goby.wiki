@@ -16,7 +16,7 @@
 || 24-27 || Unassigned || ||
 || 28-31 || Bluefin Robotics || ||
 || 32-35 || Unassigned || ||
-|| 36-39 || Unassigned || ||
+|| 36-39 || Scientific Systems Company, Inc. (SSCI) || ||
 || 40-43 || Unassigned || ||
 || 44-47 || Unassigned || ||
 || 48-51 || Unassigned || ||
@@ -31,5 +31,7 @@
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
-|| 7424-16383 || Unassigned || ||
+|| 7424-9215 || Unassigned || ||
+|| 9216-9471 (0x24FF) || Scientific Systems Company, Inc. (SSCI) || ||
+|| 9472-16384 || Unassigned || ||
 || 16384-32767 || Private / Testing || ||
