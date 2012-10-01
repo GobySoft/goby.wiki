@@ -2,9 +2,13 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
 
 === Notes for making DCCL separate library from Goby and having Goby use it as a dependency ===
 
- 1. split and rename projects to 3.0
- 1. logging?
- 1. Run hooks stuff?
+ 1. --(split and rename projects to 3.0.)-- done: see https://launchpad.net/dccl
+ 1. logging
+ 1. Run hooks stuff
+ 1. singleton / normal class for DCCLCodec
+ 1. wiki (still part of Goby wiki?)
+ 1. webpage (gobysoft.org/dccl?)
+ 1. documentation (doxygen and/or other?)
 
 === Ugly API Draft 0 ===
 
