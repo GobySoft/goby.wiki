@@ -3,7 +3,10 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
 === Notes for making DCCL separate library from Goby and having Goby use it as a dependency ===
 
  1. --(split and rename projects to 3.0.)-- done: see https://launchpad.net/dccl
- 1. logging
+ 1. logging. Requirements:
+   1. Looks like or is a std::ostream
+   1. Can pass in custom class for where output goes
+   1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
  1. Run hooks stuff
  1. singleton / normal class for DCCLCodec
  1. wiki (still part of Goby wiki?)
