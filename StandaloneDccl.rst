@@ -86,3 +86,50 @@ std::string decode(const std::string& bytes, google::protobuf::Message* msg); //
 // or
 void decode(std::string* bytes, google::protobuf::Message* msg); // "eats" the part of `bytes` used to decode
  }}}
+
+
+CAM (10/5/12)
+ * Pointers v. non-const reference is fine - I'll probably forget, but I will try to conform (and have no problem with it). I just try to be good about const vs. non-const references to indicate mutability.
+ * I think we need an encode/decode repeated on further reflection, though I'd love to just use a std::list<Message*> rather than the templating stuff.  I understand why you're doing it (smart pointers) so we can talk about this.
+ * I like the idea of a simplified set of API calls for loading messages/codecs, but I don't know if it's practical.  If you have two MessageCodec's, how do they share the set of field codecs?  Are they static?  Do you register once per instance?  Neither of those seemed palatable based on our previous discussions, but I'm all ears if you have an idea.
+ * I took another stab at a "two-registry" solution - ProtobufRegistry may just be DPM and that's fine.  I'm not stuck on names at all.
+
+{{{#!highlight cpp
+ class FieldCodecRegistry {
+ public:
+     FieldCodecRegistry(Logger& logger);
+     ~FieldCodecRegistry();
+
+     void load_shared_library(const std::string &shared_lib_path);
+
+     template<typename FieldCodecType>
+     void register_codec(const std::string& name);
+ };
+ 
+ class ProtobufRegistry {
+ public:
+     ProtobufRegistry() { }
+     ~ProtobufRegistry() { }
+
+     gp::Descriptor* find_descriptor(const std::string &protobuf_type_name);
+
+     Message* new_message(const std::string &protobuf_type_name);
+     Message* new_message(const google::protobuf::Descriptor *desc);
+
+     void load_file(const std::string &file_path);
+     void load_path(const std::string &path);
+     void load_shared_library(const std::string &shared_lib_path);
+
+     void register_message(const google::protobuf::Descriptor& desc);
+     template<typename ProtobufMessage> void register_message() {
+         register_message(ProtobufMessage::descriptor());
+     }
+
+     void info_all(std::ostream& os) const;
+     void info(const std::string& name, std::ostream& os) const;
+     void info(const gp::Descriptor& desc, std::ostream& os) const;
+     template<typename ProtobufMessage> void info(std::ostream& os) const {
+         info(ProtobufMessage::descriptor(log));
+     }
+ };
+}}}
