@@ -7,6 +7,7 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
    1. Looks like or is a std::ostream
    1. Can pass in custom class for where output goes
    1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
+   1. Optional thread safety with minimal overhead
  1. Run hooks stuff
  1. singleton / normal class for DCCLCodec
  1. wiki (still part of Goby wiki?)
