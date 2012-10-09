@@ -1,7 +1,7 @@
 ## page was renamed from GobyStartingPage
 == Goby Wiki ==
 
-This is the wiki for the '''Goby Underwater Autonomy Project'''. You are welcome to contribute your knowledge here ([[GobyHome|please create an account|&action=newaccount]] to edit).
+This is the wiki for the '''Goby Underwater Autonomy Project'''.
 
 The Goby Underwater Autonomy Project aims to create a unified framework for multiple scientific autonomous marine vehicle collaboration, seamlessly incorporating acoustic, ethernet, wifi, and serial communications. Presently the main thrust of the project is developing a set of robust acoustic networking libraries.
 
@@ -9,6 +9,10 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 (''Perfection is achieved, not when there is nothing more to add, but rather when there is nothing more to take away.'')
 
  -- Antoine de Saint-Exupéry, ''Terre des Hommes'' (1939)
+
+You are welcome to contribute your knowledge here. To avoid spammers, we must ask you to:
+ 1. [[GobyHome|please create an account|&action=newaccount]].
+ 1. email gobysoft@gmail.com to be added to the EditorsGroup).
 
 === Contents ===
  * WhatIsGoby: a brief description of what the Goby project contains.
