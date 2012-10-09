@@ -133,3 +133,109 @@ CAM (10/5/12)
      }
  };
 }}}
+
+=== Logging ===
+
+
+I think we can make this pretty simple by defining just our own custom streambuf, and doing away with FlexOstream and the various manipulators/color stuff completely:
+
+{{{#!highlight cpp
+namespace dccl {
+
+extern FlexOStreamBuf dlogbuf;
+extern std::ostream dlog;
+
+bool log_is(Verbosity verbosity)
+{
+    if(!dlogbuf.contains(verbosity))
+    {        
+       return false;
+    }
+    else
+    {     
+       dlogbuf.set_verbosity(verbosity);    
+       return true;
+    }
+}
+
+}
+}}}
+
+{{{#!highlight cpp
+std::ostream goby::glog(&glog_buffer);
+}}}
+
+{{{#!highlight cpp
+     enum Verbosity {
+           WARN = 0x01,
+           INFO = 0x02,
+           DEBUG1 = 0x04,
+           DEBUG2 = 0x08,
+           DEBUG3 = 0x10,
+           ALL = WARN | INFO | DEBUG1 | DEBUG2 | DEBUG3
+     };
+
+     class FlexOStreamBuf : public std::streambuf
+     {
+          public:
+            FlexOStreamBuf();
+            ~FlexOStreamBuf();
+
+            /// virtual inherited from std::streambuf.
+            /// Called when std::endl or std::flush is inserted into the stream
+            int sync();
+
+            /// virtual inherited from std::streambuf. Called when something is inserted into the stream
+            /// Called when std::endl or std::flush is inserted into the stream
+            int overflow(int c = EOF);
+
+            /// connect a signal to a slot (function pointer or similar)
+            template<typename Slot>
+               void connect(int verbosity_mask, Slot slot)
+            {
+               if(verbosity_mask & WARN)
+                    warn_signal.connect(slot);
+               if(verbosity_mask & INFO)
+                    info_signal.connect(slot);
+               // ...
+            }
+
+            /// connect a signal to a member function
+            template<typename Obj, typename A1, typename A2> 
+                void connect(int verbosity_mask, Obj* obj, void(Obj::*mem_func)(A1, A2))
+            { connect(verbosity_mask, boost::bind(mem_func, obj, _1, _2)); }
+ 
+            /// sets the verbosity level until the next sync()
+            void set_verbosity(Verbosity verbosity)
+            { current_verbosity_ = verbosity; }
+  
+          private:
+            void display(const std::string& s);
+           
+          private:
+            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> warn_signal;
+            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> info_signal;
+            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug1_signal;
+            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug2_signal;
+            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug3_signal;
+     };     
+
+
+}}}
+
+{{{#!highlight cpp
+// sync() and overflow() same as before
+
+// display becomes
+void display(const std:string& s)
+{
+   switch(current_verbosity_)
+   {
+       case WARN:
+         warn_signal(current_verbosity_, s);
+       case INFO:
+         info_signal(current_verbosity_, s);
+     .......
+   }
+
+}
