@@ -138,13 +138,12 @@ CAM (10/5/12)
 === Logging ===
 
 
-I think we can make this pretty simple by defining just our own custom streambuf, and doing away with FlexOstream and the various manipulators/color stuff completely:
+I think we can make this pretty simple by defining just our own custom streambuf, and doing away with FlexOstream and the various manipulators/color stuff completely. I left the name FlexOstreamBuf in there so you know what I'm talking about but I think we do away with that name too (maybe alternatively use DCCLLogBuffer?):
 
 
-{{{#!highlight cpp
-}}}
 
 {{{#!highlight cpp
+// .h
 
 namespace dccl {
 
@@ -164,7 +163,8 @@ namespace dccl {
     }
   }
   
-
+  namespace logger
+  {
      enum Verbosity {
            WARN = 0x01,
            INFO = 0x02,
@@ -173,9 +173,10 @@ namespace dccl {
            DEBUG3 = 0x10,
            ALL = WARN | INFO | DEBUG1 | DEBUG2 | DEBUG3
      };
+  }
 
-     class FlexOStreamBuf : public std::streambuf
-     {
+  class FlexOStreamBuf : public std::streambuf
+  {
           public:
             FlexOStreamBuf();
             ~FlexOStreamBuf();
@@ -218,17 +219,18 @@ namespace dccl {
           private:
             int enabled_verbosities_; // mask of verbosity settings enabled
 
-            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> warn_signal;
-            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> info_signal;
-            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug1_signal;
-            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug2_signal;
-            boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug3_signal;
+            boost::signals2::signal<void(const std::string& log_string, Verbosity verbosity)> warn_signal;
+            boost::signals2::signal<void(const std::string& log_string, Verbosity verbosity)> info_signal;
+            boost::signals2::signal<void(const std::string& log_string, Verbosity verbosity)> debug1_signal;
+            boost::signals2::signal<void(const std::string& log_string, Verbosity verbosity)> debug2_signal;
+            boost::signals2::signal<void(const std::string& log_string, Verbosity verbosity)> debug3_signal;
      };     
 }
 
 }}}
 
 {{{#!highlight cpp
+// .cpp
 
 dccl::FlexOStreamBuf dccl::dlogbuf;
 std::ostream dccl::dlog(&dccl::dlogbuf);
@@ -242,10 +244,35 @@ void dccl::FlexOStreamBuf::display(const std:string& s)
    switch(current_verbosity_)
    {
        case WARN:
-         warn_signal(current_verbosity_, s);
+         warn_signal(s, current_verbosity_);
        case INFO:
-         info_signal(current_verbosity_, s);
+         info_signal(s, current_verbosity_);
      .......
    }
 
 }
+}}}
+
+{{{#!highlight cpp
+// DCCL library internal usage
+using dccl::log_is;
+using dccl::dlog;
+using namespace dccl::logger; 
+
+log_is(WARN) && dlog << "some warning" << std::endl;
+
+}}}
+
+
+{{{#!highlight cpp
+// DCCL library user usage
+void log_warnings(dccl::logger::Verbosity verbosity, const std::string& s)
+{
+
+}
+
+
+dlogbuf.connect(dccl::logger::WARN, &log_warnings);
+}}}
+
+I'd probably also like to add convenience functions for also logging straight to standard ostreams (std::cout, std::cerr, etc.)
