@@ -259,6 +259,8 @@ using dccl::log_is;
 using dccl::dlog;
 using namespace dccl::logger; 
 
+// this works because dlog inherits from std::ios which defines operator void*() which allows implicit bool cast
+// and C++ is short-circuiting on the &&
 log_is(WARN) && dlog << "some warning" << std::endl;
 
 }}}
