@@ -26,7 +26,8 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * {{attachment:launchpad.png|Launchpad Logo}} Home page (download or checkout code, bug tracking, answers)
    . https://launchpad.net/goby
  * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
-   . http://gobysoft.org/doc
+   . http://gobysoft.org/doc/2.0
+   . http://gobysoft.org/doc/1.1
  * {{attachment:moin.png|MoinMoin Logo}} Wiki
    . http://gobysoft.org/wiki
  * {{attachment:mailman.png|Mailman Logo}} Mailing list
