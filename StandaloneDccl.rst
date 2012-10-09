@@ -3,7 +3,7 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
 === Notes for making DCCL separate library from Goby and having Goby use it as a dependency ===
 
  1. --(split and rename projects to 3.0.)-- done: see https://launchpad.net/dccl
- 1. logging. Requirements:
+ 1. [[#logging|logging]] Requirements:
    1. Looks like or is a std::ostream
    1. Can pass in custom class for where output goes
    1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
@@ -134,19 +134,25 @@ CAM (10/5/12)
  };
 }}}
 
+<<Anchor(logging)>> 
 === Logging ===
 
 
 I think we can make this pretty simple by defining just our own custom streambuf, and doing away with FlexOstream and the various manipulators/color stuff completely:
 
+
 {{{#!highlight cpp
+}}}
+
+{{{#!highlight cpp
+
 namespace dccl {
 
-extern FlexOStreamBuf dlogbuf;
-extern std::ostream dlog;
+  extern FlexOStreamBuf dlogbuf;
+  extern std::ostream dlog;
 
-bool log_is(Verbosity verbosity)
-{
+  bool log_is(Verbosity verbosity)
+  {
     if(!dlogbuf.contains(verbosity))
     {        
        return false;
@@ -156,16 +162,9 @@ bool log_is(Verbosity verbosity)
        dlogbuf.set_verbosity(verbosity);    
        return true;
     }
-}
+  }
+  
 
-}
-}}}
-
-{{{#!highlight cpp
-std::ostream goby::glog(&glog_buffer);
-}}}
-
-{{{#!highlight cpp
      enum Verbosity {
            WARN = 0x01,
            INFO = 0x02,
@@ -193,6 +192,7 @@ std::ostream goby::glog(&glog_buffer);
             template<typename Slot>
                void connect(int verbosity_mask, Slot slot)
             {
+               enabled_verbosities_ |= verbosity_mask;
                if(verbosity_mask & WARN)
                     warn_signal.connect(slot);
                if(verbosity_mask & INFO)
@@ -209,25 +209,35 @@ std::ostream goby::glog(&glog_buffer);
             void set_verbosity(Verbosity verbosity)
             { current_verbosity_ = verbosity; }
   
+            bool contains(Verbosity verbosity)
+            { return verbosity & enabled_verbosities_; }
+
           private:
             void display(const std::string& s);
-           
+            
           private:
+            int enabled_verbosities_; // mask of verbosity settings enabled
+
             boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> warn_signal;
             boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> info_signal;
             boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug1_signal;
             boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug2_signal;
             boost::signals2::signal<void(Verbosity verbosity, std::string log_string)> debug3_signal;
      };     
-
+}
 
 }}}
 
 {{{#!highlight cpp
+
+dccl::FlexOStreamBuf dccl::dlogbuf;
+std::ostream dccl::dlog(&dccl::dlogbuf);
+
+
 // sync() and overflow() same as before
 
 // display becomes
-void display(const std:string& s)
+void dccl::FlexOStreamBuf::display(const std:string& s)
 {
    switch(current_verbosity_)
    {
