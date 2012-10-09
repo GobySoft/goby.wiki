@@ -8,8 +8,12 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
    1. Can pass in custom class for where output goes
    1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
    1. Optional thread safety with minimal overhead
- 1. Run hooks stuff
- 1. singleton / normal class for DCCLCodec
+ 1. Run hooks stuff: Useful set of hooks:
+   1. no-op: Certain field has a given option extension (used by Goby Queue)
+   1. encode: encoded field (bits) 
+   1. decode: field decoded (bits)
+   1. size: field size (in bits)
+ 1. --(singleton / normal class for DCCLCodec)--: use normal class.
  1. wiki (still part of Goby wiki?)
  1. webpage (gobysoft.org/dccl?)
  1. documentation (doxygen and/or other?)
@@ -133,6 +137,20 @@ CAM (10/5/12)
      }
  };
 }}}
+
+
+TES (10/8/12)
+  * On the subject of templates and pointers: perhaps we make two API classes, a basic API (e.g. MessageBasicCodec) that inherits from the advanced API (e.g. MessageCodec). The advanced API can have calls like
+ {{{#!highlight cpp
+            template<typename GoogleProtobufMessagePointer>
+                void encode_repeated(std::string* encoded, const std::list<GoogleProtobufMessagePointer>& msgs)
+}}}
+ whereas the basic API uses
+ {{{#!highlight cpp
+            void encode_repeated(std::string* encoded, const std::list<google::protobuf::Message*>& msgs)
+            { MessageCodec::encode_repeated(encoded, msgs); }
+}}}
+ * I think we should think of the reasons one would use more than one MessageCodec. The one I can think of is using one for Micro-Modem mini-packets and one for normal data (using different ID codecs). In this case I don't think they would share any of the same messages, and thus each MessageCodec could have its own FieldCodecRegistry and ProtobufRegistry.
 
 <<Anchor(logging)>> 
 === Logging ===
