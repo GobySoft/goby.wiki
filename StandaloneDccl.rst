@@ -272,9 +272,14 @@ void log_warnings(const std::string& log_message, dccl::logger::Verbosity verbos
 {
    std::cerr << log_message << std::endl;
 }
-
+void log_info(const std::string& log_message, dccl::logger::Verbosity verbosity)
+{
+   printf("%s", log_message.c_str());
+}
 
 dlogbuf.connect(dccl::logger::WARN, &log_warnings);
+dlogbuf.connect(dccl::logger::INFO | dccl::logger::DEBUG1, &log_info);
+
 }}}
 
 I'd probably also like to add convenience functions for also logging straight to standard ostreams (std::cout, std::cerr, etc.)
