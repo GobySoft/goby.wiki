@@ -268,7 +268,7 @@ log_is(WARN) && dlog << "some warning" << std::endl;
 
 {{{#!highlight cpp
 // DCCL library user usage
-void log_warnings(dccl::logger::Verbosity verbosity, const std::string& s)
+void log_warnings(const std::string& log_message, dccl::logger::Verbosity verbosity)
 {
 
 }
