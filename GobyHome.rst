@@ -12,7 +12,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 
 You are welcome to contribute your knowledge here. To avoid spammers, we must ask you to:
  1. [[GobyHome|please create an account|&action=newaccount]].
- 1. email gobysoft@gmail.com to be added to the EditorsGroup).
+ 1. email gobysoft@gmail.com to be added to the EditorsGroup.
 
 === Contents ===
  * WhatIsGoby: a brief description of what the Goby project contains.
