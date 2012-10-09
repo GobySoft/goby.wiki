@@ -1,5 +1,5 @@
 === List of Broken things to fix + to do before release (Version 2.0) ===
- * General
+ * General 
   * Provide more binary encoding / decoding functions (for bit-strings "101010110", etc.)
   * Provide assignment instructions for DCCL IDs
  * DCCL
