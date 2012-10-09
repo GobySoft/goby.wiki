@@ -184,6 +184,7 @@ namespace dccl {
   namespace logger
   {
      enum Verbosity {
+           NONE = 0,
            WARN = 0x01,
            INFO = 0x02,
            DEBUG1 = 0x04,
@@ -259,15 +260,11 @@ std::ostream dccl::dlog(&dccl::dlogbuf);
 // display becomes
 void dccl::FlexOStreamBuf::display(const std:string& s)
 {
-   switch(current_verbosity_)
-   {
-       case WARN:
-         warn_signal(s, current_verbosity_);
-       case INFO:
-         info_signal(s, current_verbosity_);
-     .......
-   }
-
+  if(current_verbosity_ & WARN)
+    warn_signal.connect(slot);
+  if(current_verbosity_ & INFO)
+    info_signal.connect(slot);
+  // ...
 }
 }}}
 
