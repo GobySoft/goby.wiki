@@ -3,7 +3,7 @@
 1 byte IDs (0-127) are reserved in blocks of 4 (currently skipping one block for future allocation)
 2 byte IDS (128-32767) are reserved in blocks of 256 (matches first assigned 1 byte value << 8)
 
-||<colspan=3> One Byte Messages ||
+||<colspan=3> '''One Byte Messages''' ||
 || ID || Owner || Message Name ||
 || 0  || Goby / DCCL || Not-a-valid-ID ||
 || 1  || Goby || Multiple packed message ||
@@ -28,7 +28,7 @@
 || 60-63 || Unassigned || ||
 || 64-123 || Unassigned || ||
 || 124-127 || Private / Testing || ||
-||<colspan=3> Two Byte Messages ||
+||<colspan=3> '''Two Byte Messages''' ||
 || 128-255 || Private / Testing || ||
 || 256-511 || Goby/DCCL || CCL Backwards Compatibility Mapping ||
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
