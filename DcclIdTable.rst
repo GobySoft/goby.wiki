@@ -30,7 +30,7 @@
 || 124-127 || Private / Testing || ||
 ||<colspan=3> '''Two Byte Messages''' ||
 || 128-255 || Private / Testing || ||
-|| 256-511 || Goby/DCCL || CCL Backwards Compatibility Mapping ||
+|| 256-511 || Goby/DCCL || CCL Backwards Compatibility Mapping (0x01XX where XX is the CCL ID)||
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
 || 5120 || MIT LAMSS ||  MSTiffPiece  ||
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
