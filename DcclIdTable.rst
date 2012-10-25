@@ -39,4 +39,4 @@
 || 7424-9215 || Unassigned || ||
 || 9216-9471 (0x24FF) || Scientific Systems Company, Inc. (SSCI) || ||
 || 9472-16384 || Unassigned || ||
-|| 16384-32767 || Private / Testing || ||
+|| 16384-32767 || Unassigned || ||
