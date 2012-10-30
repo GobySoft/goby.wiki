@@ -10,7 +10,7 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
    1. Optional thread safety with minimal overhead
  1. --(Run hooks stuff: Useful set of hooks:)-- no hooks
  1. --(singleton / normal class for DCCLCodec)--: use normal class.
- 1. wiki (--(still part of Goby wiki?)-- http://libdccl.org)
+ 1. wiki (--(still part of Goby wiki?)-- http://libdccl.org/wiki)
  1. webpage (--(gobysoft.org/dccl?)-- http://libdccl.org):
  1. documentation (doxygen and/or other?)
 
