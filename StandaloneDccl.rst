@@ -8,14 +8,10 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
    1. Can pass in custom class for where output goes
    1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
    1. Optional thread safety with minimal overhead
- 1. Run hooks stuff: Useful set of hooks:
-   1. no-op: Certain field has a given option extension (used by Goby Queue)
-   1. encode: encoded field (bits) 
-   1. decode: field decoded (bits)
-   1. size: field size (in bits)
+ 1. --(Run hooks stuff: Useful set of hooks:)-- no hooks
  1. --(singleton / normal class for DCCLCodec)--: use normal class.
- 1. wiki (still part of Goby wiki?)
- 1. webpage (gobysoft.org/dccl?)
+ 1. wiki (--(still part of Goby wiki?)-- http://libdccl.org)
+ 1. webpage (--(gobysoft.org/dccl?)-- http://libdccl.org):
  1. documentation (doxygen and/or other?)
 
 === Ugly API Draft 0 ===
