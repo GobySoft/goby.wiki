@@ -4,9 +4,9 @@ discussion for the blueprint https://blueprints.launchpad.net/goby/+spec/dccl-br
 
  1. --(split and rename projects to 3.0.)-- done: see https://launchpad.net/dccl
  1. [[#logging|logging]] Requirements:
-   1. Looks like or is a std::ostream
-   1. Can pass in custom class for where output goes
-   1. Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).
+   1. --(Looks like or is a std::ostream)-- done, is a std::ostream
+   1. --(Can pass in custom class for where output goes)-- can pass function object for various verbosities
+   1. --(Supports "low cost" switch (no recompilation) between lots of debug and no debug output (minimal runtime overhead).)-- {{{is()}}} function with short-circuiting operator {{{&&}}}.
    1. Optional thread safety with minimal overhead
  1. --(Run hooks stuff: Useful set of hooks:)-- no hooks
  1. --(singleton / normal class for DCCLCodec)--: use normal class.
