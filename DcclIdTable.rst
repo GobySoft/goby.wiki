@@ -13,8 +13,8 @@
 || 7-15 || Goby / DCCL || Reserved ||
 || 16-19 || Unassigned || ||
 || 20 || MIT LAMSS || !LamssStatus ||
-|| 21 || MIT LAMSS || !MinimalStatus ||
-|| 22 || MIT LAMSS || ||
+|| 21 || MIT LAMSS || !MinimalNodeStatus ||
+|| 22 || MIT LAMSS || !MinimalNodeStatusDifference ||
 || 23 || MIT LAMSS || ||
 || 24-27 || Unassigned || ||
 || 28-31 || Bluefin Robotics || ||
