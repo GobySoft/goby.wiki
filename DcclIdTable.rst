@@ -36,6 +36,8 @@
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
+|| 0x1C10 || Bluefin Robotics || Private Project-Specific Status Message ||
+|| 0x1C11 || Bluefin Robotics || Private Project-Specific Status Message ||
 || 7424-9215 || Unassigned || ||
 || 9216-9471 (0x24FF) || Scientific Systems Company, Inc. (SSCI) || ||
 || 9472-16384 || Unassigned || ||
