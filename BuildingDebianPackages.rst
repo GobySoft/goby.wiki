@@ -4,7 +4,7 @@ I'm using Ubuntu 12.04. Newer versions of Ubuntu should work fine as well. Older
 
  1. Install the required packages:
  {{{
-sudo apt-get install ubuntu-dev-tools
+sudo apt-get install ubuntu-dev-tools mini-dinstall
  }}}
 
  1. Grab the config files and hooks posted here:
@@ -45,6 +45,11 @@ ln -s $HOME/deb/dot/.mini-dinstall.conf .
 ln -s $HOME/deb/dot/.dput.cf .
  }}}
 
+ 1. Create a basic local Debian package archive in {{{/var/cache/archive}}} so we can use this later to build packages that depend on our locally built packages
+ {{{
+sudo mini-dinstall -b
+ }}}
+ Poke around {{{/var/cache/archive}}} to see what was created.
 === Create a chroot ===
 
 {{{
