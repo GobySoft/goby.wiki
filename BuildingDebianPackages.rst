@@ -2,41 +2,48 @@
 
 I'm using Ubuntu 12.04. Newer versions of Ubuntu should work fine as well. Older versions of {{{pbuilder}}} and the {{{ubuntu-dev-tools}}} may not have the same functionality, so make sure you're using a fairly new version of all of these. You can usually safely install {{{ubuntu-dev-tools}}} for a newer distribution (e.g. 12.10) into 12.04. Here we will build packages for a Debian Squeeze (6) i386 machine.
 
-Install the required packages:
-{{{
+ 1. Install the required packages:
+ {{{
 sudo apt-get install ubuntu-dev-tools
-}}}
+ }}}
 
-Grab the config files and hooks posted here:
-{{{
+ 1. Grab the config files and hooks posted here:
+ {{{
 bzr branch lp:~tes/junk/deb ~/deb
-}}}
+ }}}
 
-I'm assuming you have the {{{deb}}} folder in {{{$HOME}}} ({{{~}}}). If you put it elsewhere, it's up to you to change all the configuration files and scripts appropriately.
+ I'm assuming you have the {{{deb}}} folder in {{{$HOME}}} ({{{~}}}). If you put it elsewhere, it's up to you to change all the configuration files and scripts appropriately.
 
-Let's examine the folders included in this package:
- * {{{dot}}} - contains various configuration files ("." files). Use {{{ls -a}}} to see them all.
- * {{{hook.d}}} - pbuilder hooks. These are extra scripts that are invoked during parts of the pbuilder build process. See [[http://manpages.ubuntu.com/manpages/lucid/man8/pbuilder.8.html|man pbuilder]] for more information.
- * {{{pbuilder}}} - contains the generated root filesystems ({{{.tgz}}}) and built packages ({{{.deb}}}).
- * {{{scripts}}} - various miscellaneous scripts
- * {{{src}}} - folder to put your source code to build.
+ Let's examine the folders included in this package:
+  * {{{dot}}} - contains various configuration files ("." files). Use {{{ls -a}}} to see them all.
+  * {{{hook.d}}} - pbuilder hooks. These are extra scripts that are invoked during parts of the pbuilder build process. See [[http://manpages.ubuntu.com/manpages/lucid/man8/pbuilder.8.html|man pbuilder]] for more information.
+  * {{{pbuilder}}} - contains the generated root filesystems ({{{.tgz}}}) and built packages ({{{.deb}}}).
+  * {{{scripts}}} - various miscellaneous scripts
+  * {{{src}}} - folder to put your source code to build.
 
-Add to your environmental variables (e.g. .bashrc), obviously changing to your name and email:
-{{{
+ 1. Add to your environmental variables (e.g. .bashrc), obviously changing to your name and email:
+ {{{
 export PBUILDFOLDER=$HOME/deb/pbuilder
 export DEBFULLNAME="Toby Schneider"
 export DEBEMAIL="tes.aubergine@gmail.com"
-}}}
+ }}}
 
-Link configuration files to the relevant versions in the repository:
-{{{
+ 1. Create a secret key matching your name/email for signing packages:
+
+ {{{
+gpg --gen-key
+ }}}
+
+
+ 1. Link configuration files to the relevant versions in the repository:
+ {{{
 cd /etc
 rm pbuilderrc
 ln -s $HOME/deb/dot/pbuilderrc .
 cd ~/
 ln -s $HOME/deb/dot/.mini-dinstall.conf .
 ln -s $HOME/deb/dot/.dput.cf .
-}}}
+ }}}
 
 === Create a chroot ===
 
