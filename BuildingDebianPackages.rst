@@ -25,7 +25,7 @@ Add to your environmental variables (e.g. .bashrc), obviously changing to your n
 {{{
 export PBUILDFOLDER=$HOME/deb/pbuilder
 export DEBFULLNAME="Toby Schneider"
-export DEBEMAIL="tes.aubergine@gmail.com
+export DEBEMAIL="tes.aubergine@gmail.com"
 }}}
 
 Link configuration files to the relevant versions in the repository:
