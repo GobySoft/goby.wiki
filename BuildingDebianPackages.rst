@@ -1,6 +1,11 @@
 === General setup ===
 
-I'm using Ubuntu 12.04. Newer versions of Ubuntu should work fine as well. Older versions of {{{pbuilder}}} and the {{{ubuntu-dev-tools}}} may not have the same functionality, so make sure you're using a fairly new version of all of these. You can usually safely install {{{ubuntu-dev-tools}}} for a newer distribution (e.g. 12.10) into 12.04.
+I'm using Ubuntu 12.04. Newer versions of Ubuntu should work fine as well. Older versions of {{{pbuilder}}} and the {{{ubuntu-dev-tools}}} may not have the same functionality, so make sure you're using a fairly new version of all of these. You can usually safely install {{{ubuntu-dev-tools}}} for a newer distribution (e.g. 12.10) into 12.04. Here we will build packages for a Debian Squeeze (6) i386 machine.
+
+Install the required packages:
+{{{
+sudo apt-get install ubuntu-dev-tools
+}}}
 
 Grab the config files and hooks posted here:
 {{{
@@ -16,9 +21,11 @@ Let's examine the folders included in this package:
  * {{{scripts}}} - various miscellaneous scripts
  * {{{src}}} - folder to put your source code to build.
 
-Add to your environmental variables (e.g. .bashrc):
+Add to your environmental variables (e.g. .bashrc), obviously changing to your name and email:
 {{{
 export PBUILDFOLDER=$HOME/deb/pbuilder
+export DEBFULLNAME="Toby Schneider"
+export DEBEMAIL="tes.aubergine@gmail.com
 }}}
 
 Link configuration files to the relevant versions in the repository:
@@ -37,6 +44,8 @@ ln -s $HOME/deb/dot/.dput.cf .
 pbuilder-dist squeeze i386 create
 }}}
 
+You can use any of the Ubuntu (e.g. {{{precise}}}) or Debian (e.g. {{{wheezy}}}, see http://www.debian.org/releases/) codenames instead of {{{squeeze}}} or any of the architectures (e.g. {{{amd64, armel}}}, see http://www.debian.org/ports/) in place of {{{i386}}} to build additional chroots so you can build packages for those machines. Non-x86 processors (e.g. ARM) are emulated using [[http://wiki.qemu.org/Main_Page|qemu]].
+
 === Build a Package ===
 
 To build a source package that already has the {{{debian}}} configuration, do the following:
@@ -54,9 +63,9 @@ dch -i
  Add an entry something like this (it's important to understand how Debian version numbers work: see http://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Version. In generally, it's alphanumeric, but with {{{~}}} counting ''before'' anything else.):
 
  {{{
-hello (2.7-3) stable; urgency=low
+hello (2.7-3) squeeze; urgency=low
 
-  * Testing build for squeeze
+  * Testing build for wiki entry. No upstream changes.
 
  -- Toby Schneider <tes.aubergine@gmail.com>  Wed, 23 Jan 2013 16:20:08 -0500
  }}}
