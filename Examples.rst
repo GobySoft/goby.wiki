@@ -1,7 +1,7 @@
 Goby provides a number of examples that are stored in either
 
  * {{{goby/share/examples}}} (built from source locally)
- * {{{/usr/share/goby/examples}}} ({{{goby2-doc}}} Ubuntu/Debian package)
+ * {{{/usr/share/goby/examples}}} ({{{libgoby2-dev}}} Ubuntu/Debian package)
  * {{{/usr/local/share/goby/examples}}} ({{{make install}}})
 
 
