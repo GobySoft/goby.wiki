@@ -1,25 +1,6 @@
-=== Stable Series (Version 1.1) ===
+=== Stable Series (Version 2.0) ===
 
-==== Using the package manager (recommended) ====
-
-If you are using Ubuntu older than 10.04, please see InstallFromSource.
-
-Developer libraries:
-{{{
-sudo add-apt-repository ppa:goby-dev/ppa
-sudo apt-get update
-sudo apt-get install libgoby1-dev libgoby1
-}}}
-
-Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
-
-{{{
-sudo apt-get install goby1-moos
-}}}
-
-For a full listing of available packages, see https://launchpad.net/~goby-dev/+archive/ppa
-
-=== Beta Series (Version 2.0) ===
+Use this version for new projects.
 
 Developer libraries:
 {{{
@@ -39,6 +20,27 @@ Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applic
 {{{
 sudo apt-get install goby2-moos
 }}}
+
+=== Old Stable Series (Version 1.1) ===
+
+==== Using the package manager (recommended) ====
+
+If you are using Ubuntu older than 10.04, please see InstallFromSource.
+
+Developer libraries:
+{{{
+sudo add-apt-repository ppa:goby-dev/ppa
+sudo apt-get update
+sudo apt-get install libgoby1-dev libgoby1
+}}}
+
+Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
+
+{{{
+sudo apt-get install goby1-moos
+}}}
+
+For a full listing of available packages, see https://launchpad.net/~goby-dev/+archive/ppa
 
 === Install from source ===
 
