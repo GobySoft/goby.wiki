@@ -21,6 +21,13 @@ Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applic
 sudo apt-get install goby2-moos
 }}}
 
+Optional unit tests:
+
+{{{
+sudo apt-get install goby2-test
+}}}
+
+
 === Old Stable Series (Version 1.1) ===
 
 ==== Using the package manager (recommended) ====
