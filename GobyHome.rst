@@ -10,10 +10,6 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 
  -- Antoine de Saint-Exupéry, ''Terre des Hommes'' (1939)
 
-=== Contributing ===
-
-You are welcome to contribute your knowledge here. Unfortunately, we have a significant problem with spam. To avoid spammers, '''we ask you to please email gobysoft@gmail.com asking to have an account created''' and we will get back to you quickly with your credentials. Many apologies for the inconvenience.
-
 === Contents ===
  * WhatIsGoby: a brief description of what the Goby project contains.
  * QuickStart: get started using Goby now.
@@ -43,6 +39,11 @@ You are welcome to contribute your knowledge here. Unfortunately, we have a sign
  * {{attachment:cdash.png|CDash Logo}} Nightly build dashboard
    . http://gobysoft.org/CDash
 }}}
+
+=== Contributing to the Wiki ===
+
+You are welcome to contribute your knowledge here. Unfortunately, we have a significant problem with spam. To avoid spammers, '''we ask you to please email gobysoft@gmail.com asking to have an account created''' and we will get back to you quickly with your credentials. Many apologies for the inconvenience.
+
 
 === Who we are ===
 
