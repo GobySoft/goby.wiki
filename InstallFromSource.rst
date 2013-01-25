@@ -3,11 +3,11 @@ These instructions are for installing Goby from source code for developers, user
 
 === Get Code ===
 
-Please download or checkout the code using bazaar.
+Please download or checkout the code using bazaar. Currently, version 2.0 is the preferred stable series for new projects.
 
 ==== Download ====
 
- * Download the latest release from either version series 1.1 or 2.0: https://launchpad.net/goby/+download
+ * Download the latest release: https://launchpad.net/goby/+download
 
  * Uncompress the tar.gz file:
  {{{
@@ -21,12 +21,8 @@ If you are a Goby developer or want the cutting edge version of Goby, use these 
 Please note that this code is likely to contain bugs.
 
  * Install bazaar (bzr) version control system: http://wiki.bazaar.canonical.com/Download
- * Check out a branch of the goby project ({{{lp:goby/1.1}}} is the current stable series, {{{lp:goby/2.0}}} is in beta, see https://code.launchpad.net/goby for other branches):
+ * Check out a branch of the goby project:
   * Read-only:
-  {{{
-bzr checkout lp:goby/1.1
-  }}}
-  or 
   {{{
 bzr checkout lp:goby/2.0
   }}}
