@@ -1,5 +1,7 @@
 === Stable Series (Version 2.0) ===
 
+If you are using Ubuntu older than 10.04, please see InstallFromSource.
+
 Use this version for new projects.
 
 Developer libraries:
@@ -29,10 +31,6 @@ sudo apt-get install goby2-test
 
 
 === Old Stable Series (Version 1.1) ===
-
-==== Using the package manager (recommended) ====
-
-If you are using Ubuntu older than 10.04, please see InstallFromSource.
 
 Developer libraries:
 {{{
