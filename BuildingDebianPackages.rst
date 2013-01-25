@@ -33,6 +33,8 @@ export DEBEMAIL="tes.aubergine@gmail.com"
  {{{
 gpg --gen-key
  }}}
+ 
+ The name and email in the GPG key must be an exact match to DEBFULLNAME and DEBEMAIL.
 
 
  1. Link configuration files to the relevant versions in the repository:
