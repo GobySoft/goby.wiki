@@ -1,8 +1,8 @@
 === Stable Series (Version 2.0) ===
 
-If you are using Ubuntu older than 10.04, please see InstallFromSource.
+Use this version of Goby for new projects.
 
-Use this version for new projects.
+If you are using Ubuntu older than 10.04, please see InstallFromSource.
 
 Developer libraries:
 {{{
