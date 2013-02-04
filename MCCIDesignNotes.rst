@@ -98,7 +98,7 @@ We need a good system for monitoring the (standard) output of clients.
 We need a good system for launching and managing a set of clients.
 
 
-=== Troubleshooting and visualization === 
+=== Troubleshooting and visualization ===
 
 We need at least the following tools for a usable system:
  * Viewer (and editor) for the output of any variable
