@@ -1,18 +1,45 @@
-{{{#!GraphViz neato
-digraph deb {
+{{{#!GraphViz dot
+digraph deb3 {
+//    splines=false
+        graph [ fontsize=12];
+        node [ fontsize=10];
+         edge [ fontsize=10 ];
   subgraph cluster_upstream {
-     crate_code -> create_make_install -> tag_release
+     create_code -> create_make_install -> tag_release
+     tag_release-> edit_code->tag_release
+     create_code [label="Create Code" color=red];
+     create_make_install [label="Create 'make install'" color=red];
+     tag_release [label="Tag and provide release" color=blue];
+     edit_code [label="Bug fixes and \nnew features" color=blue];
     label = "Upstream author";
   }
+
   subgraph cluster_packager {
-      tag_release-> download_release -> create_debian_folder -> debuild -> pbuilder_build -> upload_package
+      tag_release-> download_release [constraint=false, style=dotted]
+     download_release -> update_changelog -> debuild -> pbuilder_build -> upload_package
+     create_debian_folder->update_changelog
+     create_debian_archive ->upload_package
+     update_changelog [label="Update changelog" color=blue]
+     create_debian_archive [label="Create debian archive" color=red]
+     download_release [label="Download Release" color=blue];
+     create_debian_folder [label="Create debian folder" color=red];
+     debuild [label="Create debian \nsource file (.dsc)" color=blue];
+     create_pbuilder_chroots [label="Create pbuilder chroot(s)" color=red];
+     create_pbuilder_chroots -> pbuilder_build   
+  pbuilder_build [label="Create debian binary \npackage(s) (.deb)" color=blue];
+     upload_package [label="Upload package(s)" color=blue];
      label = "Debian packager";
   }
+
   subgraph cluster_user {
-     upload_package -> apt_get_install
+     upload_package-> apt_get_install[constraint=false style=dotted]
+     configure_repos->apt_get_install 
+     apt_get_install [label="Install using 'apt-get'" color=blue];
+     configure_repos [label="Configure 'apt' repositories" color=red];
      label = "Debian user";
   }
 }
+
 
 }}}
 
