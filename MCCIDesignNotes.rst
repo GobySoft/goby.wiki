@@ -25,7 +25,7 @@ We seek to enable the following use cases for communication in unified manner:
  1. '''Best-path''': '''B''' requests information from '''D''', which is delivered via the radio link
  1. '''Heterogeneous networking''': '''B''' requests information from '''E''', which is delivered via a combination of acoustic and radio links
  1. '''Distributed caching''': '''A''' requests the same information from '''E''', but '''B''' delivers a cached copy of it without forwarding the request
- 1. '''[[http://en.wikipedia.org/wiki/Dead_drop|Dead drops]]''': '''B''' delivers information to '''D''' and disconnects.  Later, '''F''' connects to '''D''' and retrieves the cached information from '''B''' {{{#!GraphViz dot
+ 1. '''[[http://en.wikipedia.org/wiki/Dead_drop|Dead drops]]''': '''B''' delivers information to '''D''' and disconnects.  Later, '''F''' connects to '''D''' in order to retrieve the information that originated from '''B''' {{{#!GraphViz dot
  graph G11 {
     rankdir=LR
     F -- D [dir=both color=blue]
@@ -34,8 +34,7 @@ We seek to enable the following use cases for communication in unified manner:
     D -- E [dir=both color=red]
   }
 }}}
- 1. '''Communicative behavior''': '''A''' needs a high volume of data from '''E''', so both vehicles decide to surface and establish a radio link between themselves
-{{{#!GraphViz dot
+ 1. '''Communicative behavior''': '''A''' needs a high volume of data from '''E''', so both vehicles decide to surface and establish a radio link between themselves {{{#!GraphViz dot
  graph G11 {
     rankdir=LR
     A -- E [dir=both color=blue]
@@ -44,4 +43,14 @@ We seek to enable the following use cases for communication in unified manner:
 We require these cases to remain operable in situations where packet losses are at least 50%, and where single-hop delay is at least 5 seconds.  
 
 
-== Desired Features ==
+== Constraints and Relevance ==
+
+MCCI is meant to be a pragmatic extension of (and in some areas, a replacement for) existing AUV software systems that are industry-accepted as correct approaches to the problem of AUV autonomy.  There are several paradigms that MCCI must integrate with if it is to be useful.
+ 
+=== Middleware: MOOS, ROS, LCM, and (in general) Publish/Subscribe Architecture ===
+ 
+The star-topology concept of MOOS is at the core of the MCCI design.  A vehicle's autonomy suite might be split into several (if not dozens) of individual software processes, and these process may be spread out over several individual computers (possibly running different OSes).  However, these processes and machines are integrated by connecting to a single communications server, over a LAN if necessary.  The communications server provides a blackboard-style architecture, where a set of named variables are constantly updated via messages sent from the individual clients.  Clients are able to request to be notified of any updates to these variables, along with the new values.
+
+Although many clients might update the same variable, 
+
+== Design Goals ==
