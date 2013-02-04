@@ -66,7 +66,7 @@ MCCI will integrate with all communications technologies currently used by AUVs
 
 === Interoperability ===
 
-To avoid all conflicts between programming languages and OSes, MCCI is defined as a wire protocol.  The server will maintain "good behavior" on the part of its clients (in terms of proper handshaking and request/response), but there will be no compile-time nor run-time dependencies between the server and any of the clients.
+To avoid all conflicts between programming languages and OSes, MCCI is defined as a [[MCCIWireProtocol|wire protocol]].  The server will maintain "good behavior" on the part of its clients (in terms of proper handshaking and request/response), but there will be no compile-time nor run-time dependencies between the server and any of the clients.
 
 
 === Marshalling ===
@@ -78,7 +78,7 @@ MCCI will support structured data types, specifically employing Google Protocol 
 
 Parallel development of autonomy software components has many advantages, but also creates problems.  Between a given set of client applications, the variable names, data structure definitions, and the mappings between them may change -- different codebases and different AUV platforms may be involved.  
 
-Although it would be highly impractical (if not impossible) to prevent the errors or erratic behavior caused by these sorts of divergences, we can make inconsistencies in data structures easier to detect and easier to correct.
+Although it would be highly impractical (if not impossible) to prevent the errors or erratic behavior caused by these sorts of divergences, we can make inconsistencies in data structures easier to detect and easier to correct.  This is a byproduct of a bandwidth-saving technique called a [[MCCIDistributionSchema|distribution schema]].
 
 
 === Bootup Configuration ===
