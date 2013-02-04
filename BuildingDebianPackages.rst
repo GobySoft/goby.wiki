@@ -1,3 +1,20 @@
+{{{#!GraphViz neato
+digraph deb {
+subgraph cluster_upstream {
+     create_code -> create_make_install -> tag_release
+    label = "Upstream author";
+  }
+  subgraph cluster_packager {
+      tag_release-> download_release -> create_debian_folder -> debuild -> pbuilder_build -> upload_package
+     label = "Debian packager";
+  }
+  subgraph cluster_user {
+     upload_package -> apt_get_install
+     label = "Debian user";
+  }
+}
+}}}
+
 === General setup ===
 
 I'm using Ubuntu 12.04. Newer versions of Ubuntu should work fine as well. Older versions of {{{pbuilder}}} and the {{{ubuntu-dev-tools}}} may not have the same functionality, so make sure you're using a fairly new version of all of these. You can usually safely install {{{ubuntu-dev-tools}}} for a newer distribution (e.g. 12.10) into 12.04. Here we will build packages for a Debian Squeeze (6) i386 machine.
