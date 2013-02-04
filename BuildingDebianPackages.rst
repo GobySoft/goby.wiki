@@ -98,4 +98,20 @@ At this point, the binary package is created in {{{~/deb/pbuilder/squeeze-i386_r
 
 === Publishing a Package ===
 
-Coming soon!
+In order to build packages that depend on another package, the dependency needs to be built and available, either locally or in the main Debian repository. Our group has a set of projects (outside of the main Debian repository) with this dependency graph:
+
+{{{#!GraphViz dot
+digraph build {
+    rankdir=LR
+
+  {goby2 moos_ivp} -> moos 
+  {lamss} ->  {goby2 moos_ivp}
+  {lamss_shared lamss_dsop}-> {lamss} 
+
+  moos_ivp [label="moos-ivp"];
+  lamss_shared [label="lamss-shared"];
+  lamss_dsop [label="lamss-dsop"];
+}
+}}}
+
+Thus {{{moos}}} must be built first, then uploaded (locally), before building {{{goby2}}} or {{{moos-ivp}}}, which must both be built and uploaded before building {{{lamss}}} and so on.
