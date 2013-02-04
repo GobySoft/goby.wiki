@@ -1,7 +1,7 @@
 {{{#!GraphViz neato
 digraph deb {
-subgraph cluster_upstream {
-     create_code -> create_make_install -> tag_release
+  subgraph cluster_upstream {
+     crate_code -> create_make_install -> tag_release
     label = "Upstream author";
   }
   subgraph cluster_packager {
@@ -13,6 +13,7 @@ subgraph cluster_upstream {
      label = "Debian user";
   }
 }
+
 }}}
 
 === General setup ===
