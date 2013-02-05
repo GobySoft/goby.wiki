@@ -27,7 +27,7 @@ git checkout --track -b omap-2.6-pm origin/omap-2.6.39-pm
 source kernel-dev-deb.env
  }}}
 
- 1. The kernel configuration used here ([[attachment:config-2.6.39]]) is a slightly modified version of [[http://www.sakoman.com/cgi-bin/gitweb.cgi?p=openembedded.git;a=blob;f=recipes/linux/linux-sakoman-pm-2.6.39/omap3-multi/defconfig;h=133dca28994620af98dcc34f2dc520c16274abbe;hb=fb31183a29700cc9b61b92906085da73c6345db3|Steve Sakoman's PM configuration]] from the Open Embedded repository. See his [[http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html|blog post]] as well.
+ 1. The kernel configuration used here ([[attachment:config-2.6.39]]) is a slightly modified version of [[http://www2.sakoman.com/cgi-bin/gitweb.cgi?p=openembedded.git;a=blob;f=recipes/linux/linux-sakoman-pm-2.6.39/omap3-multi/defconfig;h=133dca28994620af98dcc34f2dc520c16274abbe;hb=fb31183a29700cc9b61b92906085da73c6345db3|Steve Sakoman's PM configuration]] from the Open Embedded repository. See his [[http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html|blog post]] as well.
 
  1. Copy the downloaded [[attachment:config-2.6.39]] to {{{linux-omap-2.6.git/.config}}} and (if desired)
  {{{ 
