@@ -16,7 +16,7 @@ exit
 
  1. Use git to fetch the kernel source:
  {{{
-git clone git://www.sakoman.com/git/linux-omap-2.6.git
+git clone git://www2.sakoman.com/git/linux-omap-2.6.git
 cd linux-omap-2.6
 git checkout --track -b omap-2.6-pm origin/omap-2.6.39-pm
  }}}
