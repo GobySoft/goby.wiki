@@ -1,5 +1,5 @@
 You will need to install version 2 of the Goby Underwater Autonomy Project for the Acoustic Communications & Network labs. 
-Please install and verify that this code runs ''before'' coming to lab.
+Please install and complete all the stops listed here ''before'' coming to lab.
 
 Pick the instructions that match your machine:
 
