@@ -1,7 +1,7 @@
 = MCCI: Mission-Centric Communications Infrastructure =
  (working title)
 
-A communications system for cooperative mobile autonomous agents (specifically, AUVs), whose communication is subject to uncontrollable loss, latency, and complete disconnection.  Beyond enabling reliable communication over unreliable links, this system enables autonomous balancing of communication needs with mission completion.
+A data distribution system for cooperative mobile autonomous agents (specifically, AUVs), whose point-to-point communication is subject to uncontrollable loss, up to 4 seconds of one-way latency, and complete disconnection of indeterminate duration.  Beyond enabling reliable networking over unreliable links, this system enables autonomous balancing of communication needs with mission completion.
 
 == Motivation ==
 Consider AUVs '''A''', '''B''', '''C''', '''D''', '''E''', and '''F''' with the following data links, red for underwater acoustic and blue for abovewater radio ethernet:
