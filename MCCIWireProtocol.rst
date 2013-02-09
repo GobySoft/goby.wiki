@@ -41,3 +41,29 @@ The server responds with an '''acceptance packet'''.
 
 
 === Requesting Existing Data ===
+
+All requests for data are sent to a client's own server.
+
+|| Timeout || unsigned integer ||
+|| Node Address || unsigned integer ||
+|| Variable ID || unsigned integer ||
+|| Revision || unsigned integer ||
+|| Quantity || unsigned integer ||
+|| Direction || bit ||
+
+ * The '''Timeout''' is the maximum number of (milli? deci?)seconds that the server should spend waiting for the request to be fulfilled.  (See: [[MCCIServerOperation|MCCI Server Operation]]).
+ * The '''Node Address''' and the '''Variable ID''' form is the name of the desired data
+ * The '''Revision''' specifies the desired revision, with 0 being a special case that means "the latest".  
+ * The '''Quantity''' specifies how many packets following the Revision should be returned.  (If Revision is 0, this will be the number of packets preceding the most recent revision.)  ''(IK: Quantity=0 is undefined, not sure what to do with it.)''
+ * The '''Direction''' specifies whether the '''Data Packet'''s should be returned in chronological (revision) or reverse-chronological order.  This might be implemented as the sign bit on Quantity.
+
+== Initial Operation ==
+
+=== Server Bootup ===
+
+The server's configuration contains: 
+ * The server's '''Node Address'''
+ * Other items TBD
+
+=== Client Connection ===
+TBD: the handshaking that happens between client and server to establish how many bytes might be used in each Variable ID and Node Address.  The server and client should also verify that they are using the same (SHA1-same) [[MCCIDistributionSchema|Distribution Schema]].  
