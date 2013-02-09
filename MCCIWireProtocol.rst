@@ -18,19 +18,26 @@ A '''data packet''' is organized as follows:
 || Revision || unsigned integer ||
 || Payload || byte array ||
 
+ * The '''Node Address''' is similar to an IP address.  It uniquely identifies the MCCI server -- each MCCI server in the system of autonomous vehicles must have a distinct address.  The value of 0 is a special case, indicating the "localhost" MCCI server.
+ * The '''Variable ID''' represents the name of the data (a string) according to its entry in the [[MCCIDistributionSchema|Distribution Schema]].
+ * The '''Payload''' is the value of the data.  ''Note that "who published the data" and "when the data was published" are not part of this structure; if they are desired, they must be included as part of the payload and are invisible to MCCI.''
 
-=== Publishing Data ===
+=== Publishing New Data ===
 
-==== New Data ====
-
-Data produced by a client is sent to the server as a '''production packet'''.
+Data produced by a client is sent to its server as a '''production packet'''.
 
 || Variable ID || unsigned integer ||
 || Response ID || unsigned integer ||
 || Payload || byte array ||
 
- * The '''Variable ID''' represents the name of the data (a string) according to its entry in the [[MCCIDistributionSchema|Distribution Schema]].
- * The '''Response ID''' will be used by the server in response to this request.  See '''acceptance packet'''.  
- * The '''Payload''' is the value of the data.
+ * The '''Response ID''' will be used by the server in response to this request; it can be any value the client wants, however a value of 0 indicates that the client does not want a response sent.
 
-* The '''Node Address''' is similar to an IP address.  It uniquely identifies the MCCI server -- each MCCI server in the system of autonomous vehicles must have a distinct address.  The value of 0 is a special case, indicating the "localhost" MCCI server.
+The server responds with an '''acceptance packet'''.  
+
+|| Response ID || unsigned integer ||
+|| Revision || unsigned integer ||
+
+ * The '''Response ID''' is copied from the production packet, and the server provides the revision of the '''data packet''' that resulted from the client's original '''production packet'''.
+
+
+=== Requesting Existing Data ===
