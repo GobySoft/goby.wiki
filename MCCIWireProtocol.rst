@@ -66,4 +66,4 @@ The server's configuration contains:
  * Other items TBD
 
 === Client Connection ===
-TBD: the handshaking that happens between client and server to establish how many bytes might be used in each Variable ID and Node Address.  The server and client should also verify that they are using the same (SHA1-same) [[MCCIDistributionSchema|Distribution Schema]].  
+TBD: the handshaking that happens between client and server to establish how many bytes might be used in each Variable ID and Node Address.  The server and client should also verify that they are using the same (SHA1-same) [[MCCIDistributionSchema|Distribution Schema]].  Alternatively, the schema could be read by the server only, and the client could query the server for the relevant mappings.  This alternate approach might be problematic because it would require the client to abort at runtime (rather than at startup) if any variable names are not available.
