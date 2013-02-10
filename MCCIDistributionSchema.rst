@@ -8,10 +8,14 @@ A "Distribution Schema" describes the data that will be shared over the MCCI net
 
 The single greatest reason for a distribution schema is to save bandwidth and processing time.  Rather than using variable-length strings, fixed-length integer IDs are sent in [[MCCIWireProtocol|messages]] and converted to their string equivalents when needed for logging or debugging.  
 
+Rather than compute variable names into integers on a per-host basis, we ensure the same name-to-ID mapping on all vehicles by specifying it in advance and placing that exact schema on all vehicles.  (It is reasonable to assume that the set of data names understood by a system of vehicles can be agreed upon before deployment.)
+
 
 === Collaboration ===
 
-The current trend in robotics development is increased collaboration -- separate components being designed by separate groups and later integrated to form a single system.  
+The current trend in robotics development is increased collaboration -- separate components being designed by separate groups and later integrated to form a single system.  An important part of this process is to ensure that all relevant interfaces are producing appropriately-named data, and in the proper units (recall the [[http://en.wikipedia.org/wiki/Mars_Climate_Orbiter#Cause_of_failure|Mars Climate Orbiter crash]]).  
+
+MCCI cannot (necessarily) validate that the proper units are being sent in messages from the clients.  However, reporting proper units in debugging tools provides developers with a "first line of defense" against false assumptions.
 
 
 == Implementation ==
@@ -23,12 +27,12 @@ The data distribution is implemented as an SQLite database with the following ta
 || name || string ||||
 || category_id || unsigned integer || category.category_id ||
 || protobuf || (identifier) || Pointer to protobuf definition ||
-|| datatype || (identifier) || OPTIONAL Pointer to ISO 19115 definition or equivalent ||
+|| unit || (identifier) || OPTIONAL Pointer to UnitsML (or equivalent) definition of units ||
 
-The Cariable table is the only table used by the server.  All fields except Datatype are necessary; datatype is provided to assist with exporting to other formats used by the oceanographic community.
+The Variable table is the only part of the distribution schema that is used by the MCCI server.  All fields except Datatype are necessary; datatype is provided to assist with exporting to other formats used by the oceanographic community.
 
 |||||| '''Category''' ||
-|| catgory_id || unsigned integer ||||
+|| category_id || unsigned integer ||||
 || name || string ||||
 || parent_category_id || unsigned integer || category.category_id ||
 
