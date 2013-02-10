@@ -52,7 +52,7 @@ All requests for data are sent to a client's own server.
 || Direction || bit ||
 
  * The '''Timeout''' is the maximum number of (milli? deci?)seconds that the server should spend waiting for the request to be fulfilled.  (See: [[MCCIServerOperation|MCCI Server Operation]]).
- * The '''Node Address''' and the '''Variable ID''' form is the name of the desired data
+ * The '''Node Address''' and the '''Variable ID''' form is the name of the desired data.  (If either are 0, they represent a wildcard.  These requests will not be forwarded under any circumstances.)
  * The '''Revision''' specifies the desired revision, with 0 being a special case that means "the latest".  
  * The '''Quantity''' specifies how many packets following the Revision should be returned.  (If Revision is 0, this will be the number of packets preceding the most recent revision.)  ''(IK: Quantity=0 is undefined, not sure what to do with it.)''
  * The '''Direction''' specifies whether the '''Data Packet'''s should be returned in chronological (revision) or reverse-chronological order.  This might be implemented as the sign bit on Quantity.
