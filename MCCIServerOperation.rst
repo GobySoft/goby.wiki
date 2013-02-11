@@ -37,10 +37,9 @@ def init():
     # self.already_forwarded is the set of request packets that have been forwarded
     # self.latest is a 2-dimensional array of revisions, keyed on node_address and variable_id
     # self.memory is an array of data packets, keyed on variable_id
-    # self.deliver_matching_packets()   is really handled by 0mq
-    # self.forward_request_to_clients() is handled by 0mq
-    # self.forward_data_to_clients()    is handled by 0mq
-    # self.respond_to_production()
+    # self.deliver_matching_packets()   is really handled by 0mq publish-subscribe
+    # self.forward_request_to_clients() is handled by 0mq request-response(?)
+    # self.respond_to_production()      is handled by 0mq request-response
 
 def accept_production_packet(production_packet):
     # convert into data packet, store in memory, and forward
@@ -55,14 +54,20 @@ def accept_production_packet(production_packet):
 
     self.memory[data_packet.variable_id] = data_packet
     self.latest[0][data_packet.variable_id] = new_revision
-    self.forward_data_to_clients(data_packet)
+    self.process_requests() 
 
 def accept_data_packet(data_packet):
     # just record the latest revision and pass it along
     local_rev = self.latest[data_packet.network_address][data_packet.variable_id]
     new_rev   = max(local_rev, data_packet.revision)
     self.latest[data_packet.network_address][data_packet.variable_id] = new_rev
-    self.forward_data_to_clients(data_packet)
+    self.process_requests()  # with the new packet, somehow 
+
+def accept_request_packet(request_packet):
+
+    # TBD: make sure request_packet.timeout is within allowable limits
+
+    self.unfulfilled_requests.append(request_packet)
 
 def process_requests():
     for request_packet in self.unfulfilled_requests:
@@ -86,6 +91,7 @@ def process_requests():
         elif 0 == request_packet.node_address and \
              (0 == request_packet.revision or \
               request_packet.revision == self.latest[0][request_packet.variable_id]):
+            # this means they requested the latest revision of locally-published data
             # the server has this data in memory. return to client that sent this request
             self.deliver_matching_packets(request_packet) 
             self.unfulfilled_requests.remove(request_packet) # done
