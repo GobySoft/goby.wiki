@@ -18,11 +18,8 @@ Consider AUVs '''A''', '''B''', '''C''', '''D''', '''E''', and '''F''' with the 
  graph G11 {
     rankdir=LR
     F [dir=both color=black]
-    A -- B [dir=both color=red]
-    B -- D [dir=both color=blue]
-    B -- C [dir=both color=red]
-    C -- D [dir=both color=red]
-    D -- E [dir=both color=red]
+    A -- B -- C -- D -- E [dir=both color=red ]
+    B -- D [dir=both color=blue constraint = false]
   }
 }}}
 
