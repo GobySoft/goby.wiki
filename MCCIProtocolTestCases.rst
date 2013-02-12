@@ -6,6 +6,7 @@ The cases will consider the following topology:
 
 {{{#!GraphViz dot
  graph G11 {
+    rankdir=LR
     Client1 -- Server1 -- Client2 [dir=both color=red ]
   }
 }}}
