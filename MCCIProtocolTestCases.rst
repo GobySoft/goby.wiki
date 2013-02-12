@@ -11,4 +11,62 @@ The cases will consider the following topology:
   }
 }}}
 
-These components will be abbreviated '''C1''', '''S1''', and '''C2'''.
+These components will be abbreviated '''C1''', '''S1''', and '''C2'''.  All cases assume a fresh launch of the server -- no order of test cases is implied.
+
+At this stage, packets have fairly contrived names.  
+
+<<TableOfContents()>>
+
+== Publishing Data ==
+
+Experimentally, we assume there is a special message that can be used to ask the server what the latest revision of a particular variable is.  This is different than requesting the latest of a given variable since the server only retains local data and we desire the freedom to ask about ANY variable known to the server, local or remote.
+
+=== Un-acked ===
+
+Response ID of zero is a special value indicating no response is desired.  
+
+Client1 to Server1: 
+|||| production packet ||
+|| Variable ID || 37 ||
+|| Response ID || 0 ||
+|| Payload || "blah blah" ||
+
+Server1:
+( No response )
+
+Client2 to Server1:
+"get me the latest revision of variable 37 from local server (0)"
+|||| revision query packet ||
+|| Network Address || 0 ||
+|| Variable ID || 37 ||
+
+Server1 to Client2:
+|||| revision answer packet ||
+|| Network Address || 0 ||
+|| Variable ID || 37 ||
+|| Revision || 1 ||
+
+=== Acked ===
+
+Client1 to Server1: 
+|||| production packet ||
+|| Variable ID || 33 ||
+|| Response ID || 47 ||
+|| Payload || "boinggg" ||
+
+Server1:
+|||| acceptance packet ||
+|| Response ID || 47 ||
+|| Revision || 1 ||
+
+Client2 to Server1:
+"get me the latest revision of variable 33 from local server (0)"
+|||| revision query packet ||
+|| Network Address || 0 ||
+|| Variable ID || 33 ||
+
+Server1 to Client2:
+|||| revision answer packet ||
+|| Network Address || 0 ||
+|| Variable ID || 33 ||
+|| Revision || 1 ||
