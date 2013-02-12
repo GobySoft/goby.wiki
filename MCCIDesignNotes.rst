@@ -3,6 +3,13 @@
 
 A data distribution system for cooperative mobile autonomous agents (specifically, AUVs), whose point-to-point communication is subject to uncontrollable loss, up to 4 seconds of one-way latency, and complete disconnection of indeterminate duration.  Beyond enabling reliable networking over unreliable links, this system enables autonomous balancing of communication needs with mission completion.
 
+== Related pages ==
+
+These pages are linked in-text, but also provided here for easy reference:
+ * [[MCCIWireProtocol|MCCIServerOperation]]
+ * [[MCCIDistributionSchema|MCCIServerOperation]]
+ * [[MCCIServerOperation|MCCIServerOperation]]
+
 == Motivation ==
 Consider AUVs '''A''', '''B''', '''C''', '''D''', '''E''', and '''F''' with the following data links, red for underwater acoustic and blue for abovewater radio ethernet:
  
