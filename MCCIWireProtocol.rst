@@ -51,7 +51,7 @@ All requests for data are sent to a client's own server.
 || Quantity || unsigned integer ||
 || Direction || bit ||
 
- * The '''Timeout''' is the maximum number of (milli? deci?)seconds that the server should spend waiting for the request to be fulfilled.  (See: [[MCCIServerOperation|MCCI Server Operation]]).
+ * The '''Timeout''' is the maximum number of (milli? deci? ''(TES: Use milliseconds like [[http://linux.die.net/man/2/poll|poll]]'')seconds that the server should spend waiting for the request to be fulfilled.  (See: [[MCCIServerOperation|MCCI Server Operation]]).
  * The '''Node Address''' specifies the origin of the desired data.  (If either are 0, it means "localhost".  If -1, it means "any host".  These requests will not be forwarded under any circumstances.)
  * The '''Variable ID''' specifies the name of the desired data.  (If 0, it means wildcard.  These requests will not be forwarded under any circumstances.)
  * The '''Revision''' specifies the desired revision, with 0 being a special case that means "the latest".  
