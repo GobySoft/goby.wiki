@@ -32,7 +32,7 @@ We seek to enable the following use cases for communication in unified manner:
  1. '''[[http://en.wikipedia.org/wiki/Dead_drop|Dead drops]]''': '''B''' delivers information to '''D''' and disconnects.  Later, '''F''' connects to '''D''' in order to retrieve the information that originated from '''B''' {{{#!GraphViz dot
  graph G11 {
     rankdir=LR
-    F -- D [dir=both color=blue]
+    F -- D [dir=both color=blue constraint=false]
     F -- C [dir=both color=red]
     C -- D [dir=both color=red]
     D -- E [dir=both color=red]
