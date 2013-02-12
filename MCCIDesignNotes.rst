@@ -6,8 +6,8 @@ A data distribution system for cooperative mobile autonomous agents (specificall
 == Related pages ==
 
 These pages are linked in-text, but also provided here for easy reference:
- * [[MCCIWireProtocol|MCCIServerOperation]]
- * [[MCCIDistributionSchema|MCCIServerOperation]]
+ * [[MCCIWireProtocol|MCCIWireProtocol]]
+ * [[MCCIDistributionSchema|MCCIDistributionSchema]]
  * [[MCCIServerOperation|MCCIServerOperation]]
 
 == Motivation ==
