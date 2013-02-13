@@ -35,7 +35,7 @@ Server1:
 ( No response )
 
 Client2 to Server1:
-"get me the latest revision of variable 37 from local server (0)"
+"get me the latest known revision number of variable 37 from local server (0)"
 |||| revision query packet ||
 || Network Address || 0 ||
 || Variable ID || 37 ||
@@ -60,7 +60,7 @@ Server1:
 || Revision || 1 ||
 
 Client2 to Server1:
-"get me the latest revision of variable 33 from local server (0)"
+"get me the latest known revision number of variable 33 from local server (0)"
 |||| revision query packet ||
 || Network Address || 0 ||
 || Variable ID || 33 ||
