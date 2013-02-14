@@ -10,7 +10,8 @@ Miscellaneous:
  * ToDoBeforeV2Release
  * PostCaptureMerge
  * BuildingDebianPackages
-
+ * FrontSeatInterface
+ 
 MOOS: 
  * MoosTranslation
 
