@@ -52,8 +52,8 @@
     {
      style = bold; color =blue;
      label = "command";
-     {queue_message receive_mail} -> { receive_mail}
-     receive_mail -> { queue_message }
+     {queue_message receive_moos_mail} -> { receive_moos_mail}
+     receive_moos_mail -> { queue_message }
      checking_queue -> {sending checking_queue}
      sending -> waiting_on_ack
      waiting_on_ack -> dequeuing [label="got ack"]
@@ -69,7 +69,7 @@
     {
      label = "error";
      fs_demerits -> fs [style = dotted color = red]
-     receive_mail -> {fs helm} [style = dotted color = red]
+     receive_moos_mail -> {fs helm} [style = dotted color = red]
     }   
  }
 }}}
