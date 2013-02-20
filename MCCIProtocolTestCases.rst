@@ -11,11 +11,15 @@ The cases will consider the following topology:
   }
 }}}
 
-These components will be abbreviated '''C1''', '''S1''', and '''C2'''.  All cases assume a fresh launch of the server -- no order of test cases is implied.
+These components will be abbreviated '''C1''', '''S1''', and '''C2'''.  All cases assume a fresh launch of the server -- no order of test cases is implied.  The server is configured to be at a Node Address of 5.
 
 At this stage, packets have fairly contrived names.  
 
 <<TableOfContents()>>
+
+== Connecting and Handshaking ==
+
+TBD
 
 == Publishing Data ==
 
@@ -37,12 +41,12 @@ Server1:
 Client2 to Server1:
 "get me the latest known revision number of variable 37 from local server (0)"
 |||| revision query packet ||
-|| Network Address || 0 ||
+|| Node Address || 0 ||
 || Variable ID || 37 ||
 
 Server1 to Client2:
 |||| revision answer packet ||
-|| Network Address || 0 ||
+|| Node Address || 0 ||
 || Variable ID || 37 ||
 || Revision || 1 ||
 
@@ -62,11 +66,62 @@ Server1:
 Client2 to Server1:
 "get me the latest known revision number of variable 33 from local server (0)"
 |||| revision query packet ||
-|| Network Address || 0 ||
+|| Node Address || 0 ||
 || Variable ID || 33 ||
 
 Server1 to Client2:
 |||| revision answer packet ||
-|| Network Address || 0 ||
+|| Node Address || 0 ||
 || Variable ID || 33 ||
 || Revision || 1 ||
+
+
+== Requesting Data ==
+
+=== Data Available, Request exact ===
+
+Client1 to Server1: 
+|||| production packet ||
+|| Variable ID || 37 ||
+|| Response ID || 0 ||
+|| Payload || "blah blah" ||
+
+Client2 to Server1:
+|||| request packet ||
+|| Timeout || 60000 (milliseconds) ||
+|| Node Address || 0 (localhost) ||
+|| Variable ID || 37 ||
+|| Revision || 1 ||
+|| Quantity || 1 ||
+|| Direction || - ||
+
+Server1 to Client2:
+|||| data packet ||
+|| Node Address || 5 ||
+|| Variable ID || 37 ||
+|| Revision || 1 ||
+|| Payload || "blah blah" ||
+
+=== Data Available, Request Latest ===
+
+Client1 to Server1: 
+|||| production packet ||
+|| Variable ID || 37 ||
+|| Response ID || 0 ||
+|| Payload || "blah blah" ||
+
+Client2 to Server1:
+|||| request packet ||
+|| Timeout || 60000 (milliseconds) ||
+|| Node Address || 0 (localhost) ||
+|| Variable ID || 37 ||
+|| Revision || 0 (latest)||
+|| Quantity || 1 ||
+|| Direction || - ||
+
+Server1 to Client2:
+|||| data packet ||
+|| Node Address || 5 ||
+|| Variable ID || 37 ||
+|| Revision || 1 ||
+|| Payload || "blah blah" ||
