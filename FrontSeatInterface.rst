@@ -37,6 +37,38 @@
 }}}
 
 
+
+== command substate FSM ==
+
+{{{#!GraphViz dot
+ digraph fs_substate {
+    graph [fontsize=10 fontname="Verdana" compound=true];
+    node [shape=record fontsize=10 fontname="Verdana"];
+    edge [fontsize=10 fontname="Verdana"];
+     
+
+    subgraph cluster_1
+    {
+     label = "command";
+     receive_mail -> { checking_queue}
+     checking_queue -> {sending receive_mail}
+     sending -> waiting_on_ack
+     waiting_on_ack -> dequeuing [label="got ack"]
+     dequeuing -> receive_mail
+     waiting_on_ack -> fs_demerits [label="timeout"]
+     fs_demerits -> receive_mail
+    }
+   
+    subgraph cluster_2
+    {
+     label = "error";
+     fs_demerits -> fs [style = dotted color = red]
+     receive_mail -> {fs helm} [style = dotted color = red]
+    }   
+ }
+}}}
+
+
 == Frontseat FSM ==
 
 {{{#!GraphViz dot
