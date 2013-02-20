@@ -1,6 +1,7 @@
 == GenericMate FSM ==
 
-{{{#!GraphViz dot
+ * Main 
+ {{{#!GraphViz dot
  digraph interface {
     graph [fontsize=10 fontname="Verdana" compound=true];
     node [shape=record fontsize=10 fontname="Verdana"];
@@ -12,6 +13,7 @@
      label = "running";
      listen -> command
      command -> listen
+     command [style = bold color = blue]
     }
     subgraph cluster_2
     {
@@ -25,6 +27,7 @@
      label = "error";
      {listen command} -> helm [style = dotted color = red]
      {listen command} -> fs [style = dotted color = red]
+     
     }
 
     standby -> helm [style = dotted color = red]
@@ -36,11 +39,9 @@
 }
 }}}
 
+ * command substate FSM 
 
-
-== command substate FSM ==
-
-{{{#!GraphViz dot
+ {{{#!GraphViz dot
  digraph fs_substate {
     graph [fontsize=10 fontname="Verdana" compound=true];
     node [shape=record fontsize=10 fontname="Verdana"];
@@ -49,14 +50,19 @@
 
     subgraph cluster_1
     {
+     style = bold; color =blue;
      label = "command";
-     receive_mail -> { checking_queue}
-     checking_queue -> {sending receive_mail}
+     {queue_message receive_mail} -> { receive_mail}
+     receive_mail -> { queue_message }
+     checking_queue -> {sending checking_queue}
      sending -> waiting_on_ack
      waiting_on_ack -> dequeuing [label="got ack"]
-     dequeuing -> receive_mail
+     dequeuing -> checking_queue
      waiting_on_ack -> fs_demerits [label="timeout"]
-     fs_demerits -> receive_mail
+     fs_demerits -> checking_queue
+     {publish_data receive_nmea} -> { receive_nmea}
+     receive_nmea -> { publish_data }
+ 
     }
    
     subgraph cluster_2
