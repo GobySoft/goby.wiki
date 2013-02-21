@@ -1,4 +1,4 @@
-== GenericMate FSM ==
+== iFrontSeat / FrontSeatInterfaceBase FSM ==
 
  * Main 
  {{{#!GraphViz dot
