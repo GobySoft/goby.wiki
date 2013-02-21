@@ -1,4 +1,4 @@
-== iFrontSeat / FrontSeatInterfaceBase FSM ==
+== iFrontSeat / FrontSeatInterfaceBase Finite State Machine (FSM) ==
 
  * Main 
  {{{#!GraphViz dot
