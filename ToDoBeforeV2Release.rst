@@ -15,8 +15,12 @@
   * --(Split out liaison into modules to dynamically load)--
   * --(Scope needs to discard unneeded mail when paused or not in view)--
  * --(goby::glog )--
- * --(Documentation)--
-  * --(User manual!)--
+ * Documentation
+  * User manual
+    * -
+  * Developer manual
+    * Fix information about Goby-Queue
+  * Provide assignment instructions for DCCL IDs
  * --(MOOS v1 backwards compatibility)--
 
 --(https://bugs.launchpad.net/goby/+bug/787896)--
@@ -26,12 +30,10 @@
   * Right click menu for copy from Liaison scope
  * goby::glog 
   * add support for redirecting ''groups'' to a different stream (not just verbosity)
-  * User manual
-    * 
-  * Developer manual
-    *
-  * Add binary encoding information for Default algorithms
-  * Update large UML models
-  * Provide assignment instructions for DCCL IDs
  * ApplicationBase
   * Split AppBaseConfig into separate messages comprising the C++ classes they belong to
+ * Documentation
+  * User manual
+    * Finish examples for using pAcommsHandler
+  * Add binary encoding information for Default algorithms
+  * Update large UML models
