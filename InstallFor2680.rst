@@ -64,7 +64,7 @@ sudo apt-get build-dep goby2
  1.#1 Checkout (using {{{bzr}}} which has nearly the same commands as {{{svn}}}):
  {{{
 cd ~   (or wherever your moos-ivp, etc. code is)
-bzr co lp:~tes/goby/2.0-2.S998 goby
+bzr co lp:~tes/goby/2.0-2.680 goby
  }}}
  1. Ignore this warning, as you don't need to commit to the Goby repository:
  {{{
