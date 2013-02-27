@@ -10,6 +10,6 @@ Non-UNIX systems are not supported at this time.
 === Hardware ===
  * {{attachment:GobyHome/gumstix.png|Gumstix Logo}} Gumstix Overo OMAP3503-based computer-on-module: InstallOnGumstixOvero.
  * {{attachment:GobyHome/soekris.png|Soekris Logo}} Soekris net6501: InstallOnSoekrisNet6501
-=== MIT 2.S998 Class ===
+=== MIT 2.680 Class ===
 
- * Installing Goby for the 2.S998 Marine Autonomy Class: InstallFor2S998
+ * Installing Goby for the 2.680 Marine Autonomy Class: InstallFor2680
