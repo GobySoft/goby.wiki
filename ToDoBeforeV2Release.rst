@@ -18,8 +18,7 @@
  * Documentation
   * --(User manual!)--
  * MOOS v1 backwards compatibility
- * ApplicationBase
-  * Split AppBaseConfig into separate messages comprising the C++ classes they belong to
+
 --(https://bugs.launchpad.net/goby/+bug/787896)--
  
 === List to do before release (Version 2.0.3) ===
@@ -34,3 +33,5 @@
   * Add binary encoding information for Default algorithms
   * Update large UML models
   * Provide assignment instructions for DCCL IDs
+ * ApplicationBase
+  * Split AppBaseConfig into separate messages comprising the C++ classes they belong to
