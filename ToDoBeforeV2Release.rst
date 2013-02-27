@@ -1,6 +1,4 @@
-=== List of Broken things to fix + to do before release (Version 2.0) ===
- * Doc 
-  * Provide assignment instructions for DCCL IDs
+=== List of Broken things to fix + to do before release (Version 2.0.2) ===
  * DCCL
   * --(Full support for custom repeated encoding (right now repeated fields get N calls of the single codec))--
   * --(Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.)--
@@ -14,17 +12,25 @@
   * --(Do check for Queue fields existing)--
  * pAcommsHandler
  * Liaison 
-  * Right click menu for copy from Liaison scope
-  * Split out liaison into modules to dynamically load
+  * --(Split out liaison into modules to dynamically load)--
   * --(Scope needs to discard unneeded mail when paused or not in view)--
  * goby::glog 
-  * add support for redirecting ''groups'' to a different stream (not just verbosity)
  * Documentation
-  * User manual!
-  * Add binary encoding information for Default algorithms
-  * Update large UML models
+  * --(User manual!)--
  * MOOS v1 backwards compatibility
  * ApplicationBase
   * Split AppBaseConfig into separate messages comprising the C++ classes they belong to
-https://bugs.launchpad.net/goby/+bug/787896
+--(https://bugs.launchpad.net/goby/+bug/787896)--
  
+=== List to do before release (Version 2.0.3) ===
+ * Liaison 
+  * Right click menu for copy from Liaison scope
+ * goby::glog 
+  * add support for redirecting ''groups'' to a different stream (not just verbosity)
+  * User manual
+    * 
+  * Developer manual
+    *
+  * Add binary encoding information for Default algorithms
+  * Update large UML models
+  * Provide assignment instructions for DCCL IDs
