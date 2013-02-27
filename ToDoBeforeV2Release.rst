@@ -1,23 +1,23 @@
 === List of Broken things to fix + to do before release (Version 2.0.2) ===
- * DCCL
+ * --(DCCL)--
   * --(Full support for custom repeated encoding (right now repeated fields get N calls of the single codec))--
   * --(Provide a basic delta-differencing codec like the DCCL v1 <max_delta> feature.)--
   * --(Basic CCL support via custom ID encoder to replace pREMUSCodec)--
   * --(Support for Protobuf message extensions? (doing this may be nasty))-- will not add.
   * --(Why does size() use FieldType? (should use WireType))--
   * --(Remove unused hook framework)--
- * Modem Driver
- * AMAC
- * Queue
+ * --(Modem Driver)--
+ * --(AMAC)--
+ * --(Queue)--
   * --(Do check for Queue fields existing)--
- * pAcommsHandler
- * Liaison 
+ * --(pAcommsHandler)--
+ * --(Liaison )--
   * --(Split out liaison into modules to dynamically load)--
   * --(Scope needs to discard unneeded mail when paused or not in view)--
- * goby::glog 
- * Documentation
+ * --(goby::glog )--
+ * --(Documentation)--
   * --(User manual!)--
- * MOOS v1 backwards compatibility
+ * --(MOOS v1 backwards compatibility)--
 
 --(https://bugs.launchpad.net/goby/+bug/787896)--
  
