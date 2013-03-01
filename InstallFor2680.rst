@@ -8,7 +8,7 @@ Pick the instructions that match your machine:
 
  1. You will probably already have some of these packages, but rerun this command to be sure:
  {{{
-sudo port install bzr boost fltk-devel protobuf-cpp zmq picocom
+sudo port install bzr boost fltk-devel protobuf-cpp zmq22 picocom
  }}}
 
  1. You will need to install the Wt Web Toolkit from source since {{{port}}} doesn't have a package:
