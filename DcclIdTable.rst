@@ -36,6 +36,7 @@
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
+|| 0x1C05 || Bluefin Robotics || USBL Update ||
 || 0x1C10 || Bluefin Robotics || Private Project-Specific Status Message ||
 || 0x1C11 || Bluefin Robotics || Private Project-Specific Status Message ||
 || 0x1C20 || Bluefin Robotics || Private Project-Specific Status Message ||
