@@ -41,6 +41,7 @@
 || 0x1C11 || Bluefin Robotics || Private Project-Specific Status Message ||
 || 0x1C20 || Bluefin Robotics || Private Project-Specific Status Message ||
 || 0x1C50-0x1C55 || Bluefin Robotics || Private Vehicle Command Messages ||
+|| 0x1CFF || Bluefin Robotics || DCCL Metadata (DCCL ID next bytes) followed by Binary until end-of-data (determined out of band) ||
 || 7424-9215 || Unassigned || ||
 || 9216-9471 (0x24FF) || Scientific Systems Company, Inc. (SSCI) || ||
 || 9472-16384 || Unassigned || ||
