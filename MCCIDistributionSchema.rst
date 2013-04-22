@@ -22,14 +22,15 @@ MCCI cannot (necessarily) validate that the proper units are being sent in messa
 
 The data distribution is implemented as an SQLite database with the following tables:
 
-|||||| '''Variable'''||
-|| variable_id || unsigned integer ||||
+|||||| '''Variable''' (implemented as 'var' due to reserved words)||
+|| var_id || unsigned integer ||||
 || name || string ||||
+|| enabled || boolean ||||
 || category_id || unsigned integer || category.category_id ||
 || protobuf || (identifier) || Pointer to protobuf definition ||
 || unit || (identifier) || OPTIONAL Pointer to UnitsML (or equivalent) definition of units ||
 
-The Variable table is the only part of the distribution schema that is used by the MCCI server.  All fields except Datatype are necessary; datatype is provided to assist with exporting to other formats used by the oceanographic community.
+The Variable table is the only part of the distribution schema that is used by the MCCI server.  Only the first 3 fields are used in server operation ("enable" being used to allow elements of a master schema to be turned on and off as desired).  Protobuf and unit need not be present in a MCCI schema, although they may be of inestimable value to other system components.
 
 |||||| '''Category''' ||
 || category_id || unsigned integer ||||
