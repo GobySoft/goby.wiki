@@ -43,8 +43,8 @@ The Category table is used to provide a hierarchy of organization for a given va
 || tag_id || unsigned integer ||
 || name || string ||
 
-|||||| '''Tag_Variable''' ||
-|| variable_id || unsigned_integer || variable.variable_id||
+|||||| '''Variable_Tag''' (implemented as var_tag for consistency) ||
+|| var_id || unsigned_integer || var.var_id||
 || tag_id || unsigned integer || tag.tag_id ||
 
-The Tag and Tag_Variable tables can also be used by debugging tools to name arbitrary collections of variables.  For example, all inputs and outputs in a chain of navigation-related processes.
+The Tag and Variable_Tag tables can also be used by debugging tools to name arbitrary collections of variables.  For example, all inputs and outputs in a chain of navigation-related processes.
