@@ -217,9 +217,10 @@ sudo multistrap -f emdebian.conf
 sudo cp /usr/bin/qemu-arm-static ~/gumstix/rootfs/usr/bin/
 }}}
 
- 1. Run bash in the root {{{~/gumstix/rootfs}}} as it will be seen by the Gumstix when we're all done:
+ 1. Mount the real /dev in the chroot to give it access to /dev/random, etc. Then, run bash in the root {{{~/gumstix/rootfs}}} as it will be seen by the Gumstix when we're all done:
  {{{
 # host
+sudo mount -o bind /dev ~/gumstix/rootfs/dev
 sudo chroot ~/gumstix/rootfs /bin/bash
 }}}
  1. Finish setting up packages:
@@ -230,6 +231,7 @@ dpkg --configure -a
  * Answer "no" when asked if you want to use "dash" as "/bin/sh".
  * {{{ifupdown}}} may fail to configure. Just run {{{dpkg}}} again:
  {{{
+# gumstix-chroot
 dpkg --configure -a
 }}}
 
@@ -239,7 +241,7 @@ dpkg --configure -a
 passwd
 }}}
 
- 1. Add a user and give it sudo permissions
+ 1. Add a user and (if desired) give it sudo permissions
  {{{
 # gumstix-chroot
 adduser mituser
