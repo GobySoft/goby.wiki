@@ -389,8 +389,8 @@ Once you've done this add the following two symlinks:
 
 {{{
 cd /usr/lib/distcc
-sudo ln -s 'which distcc' arm-linux-gnueabi-gcc-4.4
-sudo ln -s 'which distcc' arm-linux-gnueabi-g++-4.4
+sudo ln -s `which distcc` arm-linux-gnueabi-gcc-4.4
+sudo ln -s `which distcc` arm-linux-gnueabi-g++-4.4
 }}}
 
 Now to install on the gumstix.  If only using standard mode then you can just install the distcc package here as well.  The distcc-pump package seems to have a python dependency issue though so you'll need to build from source to be able to use it.  Just download the most recent tarball from the distcc website and following their instructions for building and installing.  After it's done you should have a bunch of symlinks in /usr/lib/distcc including arm-linux-gnueabi-g++-4.4 -> distcc and arm-linux-gnueabi-gcc-4.4 -> distcc.  
