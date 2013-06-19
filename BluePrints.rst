@@ -4,6 +4,7 @@ Blueprints are for feature changes to Goby. Blueprints should first be registere
 Contents:
  * [[DcclTool|dccl-tool]]
  * [[DcclCodecGroups|dccl-codec-groups]]
+ * [[DcclImproveDefaultCodecs||dccl-improve-default-codecs]]
 
 Old / Triaged: 
  * [[StandaloneDccl|dccl-breakout-api]]
