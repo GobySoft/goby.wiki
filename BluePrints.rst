@@ -2,6 +2,7 @@
 Blueprints are for feature changes to Goby. Blueprints should first be registered at https://blueprints.launchpad.net/goby and then linked here for detailed discussion.
 
 Contents:
+ * [[DcclTool|dccl-tool]]
 
 Old / Triaged: 
  * [[StandaloneDccl|dccl-breakout-api]]
