@@ -2,10 +2,10 @@
 Blueprints are for feature changes to Goby. Blueprints should first be registered at https://blueprints.launchpad.net/goby and then linked here for detailed discussion.
 
 Contents:
- * [[StandaloneDccl|dccl-breakout-api]]
- * [[DcclV2|dccl-protobuf-overhaul]]
 
 Old / Triaged: 
+ * [[StandaloneDccl|dccl-breakout-api]]
+ * [[DcclV2|dccl-protobuf-overhaul]]
  * [[LcmFrontend|lcm-frontend-for-goby-acomms]]
  * [[LuaForConfiguration]]
  * [[ImproveCatoaRanging|improve-catoa-ranging]]
