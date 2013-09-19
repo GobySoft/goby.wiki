@@ -11,7 +11,9 @@
 || 5 || Goby || goby.acomms.protobuf.MACUpdate ||
 || 6 || Goby || goby.acomms.protobuf.!NetworkAck ||
 || 7 || Goby || goby.acomms.protobuf.!FileFragment ||
-|| 8-15 || Goby / DCCL || Reserved ||
+|| 8 || Goby || goby.acomms.protobuf.!TransferRequest ||
+|| 9 || Goby || goby.acomms.protobuf.!TransferResponse ||
+|| 10-15 || Goby / DCCL || Reserved ||
 || 16-19 || Unassigned || ||
 || 20 || MIT LAMSS || !LamssStatus ||
 || 21 || MIT LAMSS || !MinimalNodeStatus ||
