@@ -10,7 +10,8 @@
 || 2-4 || Goby || Reserved ||
 || 5 || Goby || goby.acomms.protobuf.MACUpdate ||
 || 6 || Goby || goby.acomms.protobuf.!NetworkAck ||
-|| 7-15 || Goby / DCCL || Reserved ||
+|| 7 || Goby || goby.acomms.protobuf.!FileFragment ||
+|| 8-15 || Goby / DCCL || Reserved ||
 || 16-19 || Unassigned || ||
 || 20 || MIT LAMSS || !LamssStatus ||
 || 21 || MIT LAMSS || !MinimalNodeStatus ||
