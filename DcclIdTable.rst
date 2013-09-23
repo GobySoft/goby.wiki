@@ -37,6 +37,7 @@
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
 || 5120 || MIT LAMSS ||  MSTiffPiece  ||
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
+|| 5136-5167 (0x1410 - 0x142F) || MIT LAMSS || DSOP ||
 || 5376-7167 || Unassigned || ||
 || 7168-7423 (0x1CXX) || Bluefin Robotics || ||
 || 0x1C05 || Bluefin Robotics || USBL Update ||
@@ -46,6 +47,6 @@
 || 0x1C50-0x1C55 || Bluefin Robotics || Private Vehicle Command Messages ||
 || 0x1CFF || Bluefin Robotics || DCCL Metadata (DCCL ID next bytes) followed by Binary until end-of-data (determined out of band) ||
 || 7424-9215 || Unassigned || ||
-|| 9216-9471 (0x24FF) || Scientific Systems Company, Inc. (SSCI) || ||
+|| 9216-9471 (0x24XX) || Scientific Systems Company, Inc. (SSCI) || ||
 || 9472-16384 || Unassigned || ||
 || 16384-32767 || Unassigned || ||
