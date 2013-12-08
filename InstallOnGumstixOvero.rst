@@ -181,27 +181,27 @@ aptsources=Grip Debian
 packages=locales udev adduser sudo nano build-essential less
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
-components=main dev
-suite=stable
+components=main
+suite=wheezy-grip
 
 [Misc]
 packages=wget 
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
-components=main dev
-suite=stable
+components=main
+suite=wheezy-grip
 
 [Networking]
 packages=netbase ifupdown iproute net-tools iputils-ping ntp 
 source=http://www.emdebian.org/grip
 keyring=emdebian-archive-keyring
-suite=stable
+suite=wheezy-grip
 
 [Debian]
 packages=zile
 source=http://mirrors.mit.edu/debian
 keyring=debian-archive-keyring
-suite=stable
+suite=wheezy
 }}}
  These packages will be installed on the new root filesystem that we will later copy to the SD card. Feel free to add/remove packages to suit your needs; however, you can always use {{{apt-get}}} later to add/remove the packages listed here. Emdebian packages are listed here: http://www.emdebian.org/grip/search.php?arch=armel&distro=stable and Debian packages are listed here: http://www.debian.org/distrib/packages. When present, prefer Emdebian packages to Debian packages as they are supposed to be smaller.
 
