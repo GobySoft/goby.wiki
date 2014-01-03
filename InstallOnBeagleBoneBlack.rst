@@ -312,20 +312,24 @@ There are several approaches to compiling for the BBB:
   * Pros: Relatively easy to setup, probably faster than native, doesn't require access to the BBB.
   * Cons: Slower than full speed cross-compilation
   * How to use: chroot in the filesystem on the host, then {{{sudo apt-get install build-essential}}}. For building Debian packages, see http://gobysoft.org/wiki/BuildingDebianPackages (you'll be using {{{pbuilder-dist wheezy armhf ...}}}).
- 1. Cross-compiling on the host system
+ 1. Cross-compiling on the host system (which should probably be a Debian Wheezy machine to avoid dependency problems with Ubuntu versions of these packages).
   * Pros: Fast, doesn't require access to the BBB.
   * Cons: Can be cumbersome to setup for projects with significant dependencies.
   * How to use: Get the cross-compilers from http://emdebian.org/crosstools.html. Note that the crosstools for armhf are for i386 only, so if you're using amd64 you'll have to force the architecture to install them.
-    1. Add to {{{/etc/apt/sources.list}}}: 
+    1. Add to {{{/etc/apt/sources.list}}} (unstable is not a typo here, it appears that as of this writing that the Emdebian folks haven't switched to calling Wheezy stable): 
     {{{
-deb http://www.emdebian.org/debian/ wheezy main
+deb http://www.emdebian.org/debian/ unstable main
     }}}
     1. 
     {{{
 sudo apt-get update
     }}}
     1. {{{
-sudo apt-get install gcc-4.6-arm-linux-gnueabihf=4.6.3-14 g++-4.6-arm-linux-gnueabihf=4.6.3-14
+sudo apt-get install gcc-4.6-arm-linux-gnueabihf g++-4.6-arm-linux-gnueabihf xapt
+    }}}
+    1. Compile your code using the appropriate cross compiler, e.g. 
+    {{{ 
+/usr/bin/arm-linux-gnueabihf-g++-4.6 hello.cpp -o hello-cc
     }}}
 
 == Compile and install libvpx (VP8 video codec library) ==
