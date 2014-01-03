@@ -170,8 +170,8 @@ sudo chroot ~/bbb/rootfs /bin/bash
 # bbb-chroot
 dpkg --configure -a
 }}}
- * Answer "no" when asked if you want to use "dash" as "/bin/sh".
- * I choose UTC for the time zone (13, then 33). You can use what you want here, though.
+  * Answer "no" when asked if you want to use "dash" as "/bin/sh".
+  * I choose UTC for the time zone (13, then 33). You can use what you want here, though.
 
  1. Set the root user password
  {{{
@@ -182,8 +182,8 @@ passwd
  1. Add a user and (if desired) give it sudo permissions
  {{{
 # bbb-chroot
-adduser mituser
-printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
+adduser gobysoft
+printf "gobysoft       ALL=(ALL) ALL" >> /etc/sudoers
 }}}
 
  1. Configure locales for your language(s). I'm assuming you're US English (en_US.UTF-8); if not, choose other locales.
@@ -191,9 +191,29 @@ printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
 # bbb-chroot
 dpkg-reconfigure locales
 }}}
- (136 is en_US.UTF-8, probably set this to default)
+ (138 is en_US.UTF-8, probably set this to default)
 
- 1. Add a DNS server (Google is good)
+ 1. Add the filesystems (http://en.wikipedia.org/wiki/Procfs) to fstab 
+ {{{ 
+# bbb-chroot
+zile /etc/fstab
+}}}
+
+ {{{
+# /etc/fstab: static file system information.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+proc            /proc           proc    defaults        0       0
+/dev/mmcblk0p2   /           auto   errors=remount-ro   0       1
+/dev/mmcblk0p1   /boot/uboot auto   defaults            0       2
+
+}}}
+ Then for now, manually mount the proc filesystem:
+ {{{
+mount proc
+ }}}
+
+ 1. Add a DNS server (Google is a decent choice)
  {{{
 # bbb-chroot
 printf "nameserver 8.8.8.8" > /etc/resolv.conf
@@ -206,11 +226,11 @@ zile /etc/network/interfaces
 }}}
 
  {{{
+auto lo
+iface lo inet loopback
+ 
 auto eth0
-iface eth0 inet static
-address 192.168.0.20
-netmask 255.255.255.0
-gateway 192.168.0.1
+iface eth0 inet dhcp
 }}}
 
  1. Restart networking to apply the new interface {{{eth0}}}
@@ -231,32 +251,20 @@ ping 8.8.8.8
 apt-get update
 }}}
  
- 1. Give the computer a name (I'm using Italian for ''shrimp'')
+ 1. Give the computer a name
  {{{
 # bbb-chroot
-printf "gambero" > /etc/hostname
-printf "127.0.0.1   gambero\n" >> /etc/hosts
+printf "seapup" > /etc/hostname
+printf "127.0.0.1   seapup\n" >> /etc/hosts
 }}}
 
- 1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2)
+ 1. Add a tty (console) on the appropriate serial port 
  {{{ 
 # bbb-chroot
-printf "T0:2345:respawn:/sbin/getty -L 115200 ttyO2 vt102\n" >> /etc/inittab
+printf "T0:23:respawn:/sbin/getty -L ttyO0 115200 vt102\n" >> /etc/inittab
 }}}
 
- 1. Add a proc filesystem (http://en.wikipedia.org/wiki/Procfs) to fstab 
- {{{ 
-# bbb-chroot
-zile /etc/fstab
-}}}
 
- {{{
-# /etc/fstab: static file system information.
-#
-# <file system> <mount point>   <type>  <options>       <dump>  <pass>
-proc            /proc           proc    defaults        0       0
-
-}}}
 
  1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
  1. Type "exit" or Ctrl-C from the chroot'd bash.
@@ -286,7 +294,7 @@ sudo umount /media/rootfs
 picocom /dev/ttyUSB0 -b 115200
 }}}
  1. Power on the Gumstix.
- 1. Login using "mituser" and the password you gave when creating that user ("mitmit" for the downloaded filesystems).
+ 1. Login using "gobysoft" and the password you gave when creating that user.
  1. Install SSH
  {{{
 # bbb
