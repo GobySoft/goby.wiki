@@ -299,3 +299,18 @@ sudo umount /media/rootfs
  1. Remove the SD card from the host and insert into the BBB.
  1. Power on the BBB (either through the 5V supply or the supplied USB cable).
  1. SSH in or use the serial console and login using "gobysoft" and the password you gave when creating that user.
+
+=== Compiling code for the BBB ===
+
+There are several approaches to compiling for the BBB:
+
+ 1. Native compilation on the board itself:
+  * Pros: Easy to setup
+  * Cons: Slow, requires access to the BBB.
+ 1. ''Native'' compilation on the chroot using QEMU
+  * Pros: Relatively easy to setup, probably faster than native, doesn't require access to the BBB.
+  * Cons: Slower than full speed cross-compilation
+  Note, this can be used to compile Debian packages using pbuilder-dist, which makes dependency resolution a breeze.
+ 1. Cross-compiling on the host system
+  * Pros: Fast, doesn't require access to the BBB.
+  * Cons: Can be cumbersome to setup for projects with significant dependencies.
