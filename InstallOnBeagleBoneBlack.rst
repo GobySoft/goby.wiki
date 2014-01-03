@@ -305,8 +305,3 @@ picocom /dev/ttyUSB0 -b 115200
 }}}
  1. Power on the Gumstix.
  1. Login using "gobysoft" and the password you gave when creating that user.
- 1. Install SSH
- {{{
-# bbb
-sudo apt-get install openssh-server
-}}}
