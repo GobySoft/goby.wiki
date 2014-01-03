@@ -300,7 +300,7 @@ sudo umount /media/rootfs
  1. Power on the BBB (either through the 5V supply or the supplied USB cable).
  1. SSH in or use the serial console and login using "gobysoft" and the password you gave when creating that user.
 
-=== Compiling code for the BBB ===
+=== Compiling C and C++ code for the BBB ===
 
 There are several approaches to compiling for the BBB:
 
@@ -315,3 +315,23 @@ There are several approaches to compiling for the BBB:
  1. Cross-compiling on the host system
   * Pros: Fast, doesn't require access to the BBB.
   * Cons: Can be cumbersome to setup for projects with significant dependencies.
+  * How to use: Get the cross-compilers from http://emdebian.org/crosstools.html. Note that the crosstools for armhf are for i386 only, so if you're using amd64 you'll have to force the architecture to install them.
+    1. Add to {{{/etc/apt/sources.list}}}: 
+    {{{
+deb http://www.emdebian.org/debian/ wheezy main
+    }}}
+    1. 
+    {{{
+sudo apt-get update
+    }}}
+    1. {{{
+sudo apt-get install gcc-4.6-arm-linux-gnueabihf=4.6.3-14 g++-4.6-arm-linux-gnueabihf=4.6.3-14
+    }}}
+
+== Compile and install libvpx (VP8 video codec library) ==
+
+The VP8 video codec library is already available in the main Debian repository. Run
+{{{ 
+sudo apt-get install libvpx-dev
+}}}
+to get the development headers and library. See also http://packages.debian.org/wheezy/libvpx-dev and http://www.webmproject.org/code/.
