@@ -92,7 +92,7 @@ When you're done, close gparted and let the SD card partitions automount by remo
 Download the relevant boot files (which are attached to this page):
 
  * a x-loader binary image i.e. MLO [[attachment:MLO]]
- * a u-boot bootloader binary image i.e. u-boot.bin, [[attachment:u-boot.bin]]
+ * a u-boot bootloader binary image i.e. u-boot.img, [[attachment:u-boot.img]]
  * a kernel binary image i.e. zImage, [[attachment:3.8.13-bone35.zImage]] from http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel, and corresponding modules, firmware, and kernel device tree binaries ([[attachment:3.8.13-bone35-modules.tar.gz]],  [[attachment:3.8.13-bone35-firmware.tar.gz]],  [[attachment:3.8.13-bone35-dtbs.tar.gz]])
  * a u-boot environment file i.e. uEnv.txt, [[attachment:uEnv.txt]] from http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript.
 
