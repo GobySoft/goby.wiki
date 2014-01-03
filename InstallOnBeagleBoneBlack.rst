@@ -106,7 +106,7 @@ sudo cp uEnv.txt /media/boot
 sudo mkdir -p /media/boot/dtbs/
 sudo tar xfov *-dtbs.tar.gz -C /media/boot/dtbs/
 sudo mkdir -p /media/rootfs/lib/firmware
-sudo tar xfv .*-firmware.tar.gz -C /media/rootfs/lib/firmware/
+sudo tar xfv *-firmware.tar.gz -C /media/rootfs/lib/firmware/
 sudo tar xfv *-modules.tar.gz -C /media/rootfs/
 }}}
 
@@ -274,7 +274,10 @@ printf "T0:23:respawn:/sbin/getty -L ttyO0 115200 vt102\n" >> /etc/inittab
 
 
  1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the BBB itself.
- 1. Type "exit" or Ctrl-C from the chroot'd bash.
+ 1. Unmount proc and dev
+  * {{{umount proc}}}
+  * {{{umount dev}}}
+ 1. Type "exit" or Ctrl-D from the chroot'd bash.
 
 <<Anchor(CopyOverRootFs)>>
 === Copy over the root filesystem and boot the Gumstix ===
