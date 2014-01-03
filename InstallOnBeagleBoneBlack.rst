@@ -1,6 +1,6 @@
 #acl TobySchneider:read,write,delete,revert,admin
 
-This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the BeagleBone Black (or BBB). 
+This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the !BeagleBone Black (or BBB). 
 
 === Conventions ===
 
@@ -12,13 +12,13 @@ This wiki entry uses a few conventions:
 pwd
 ls *
 }}}
- * Commands intended to be typed into the BeagleBone Black over serial console (picocom) or SSH will be formatted as such: 
+ * Commands intended to be typed into the BBB over serial console (picocom) or SSH will be formatted as such: 
  {{{
 # bbb 
 pwd
 ls *
 }}}
- * Commands that are to be typed into a chroot environment on the host representing the BeagleBone Black will be formatted:
+ * Commands that are to be typed into a chroot environment on the host representing the BBB will be formatted:
  {{{
 # bbb-chroot
 pwd
