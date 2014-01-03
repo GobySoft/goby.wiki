@@ -105,6 +105,7 @@ sudo cp *.zImage /media/boot
 sudo cp uEnv.txt /media/boot
 sudo mkdir -p /media/boot/dtbs/
 sudo tar xfov *-dtbs.tar.gz -C /media/boot/dtbs/
+sudo mkdir -p /media/rootfs/lib/firmware
 sudo tar xfv .*-firmware.tar.gz -C /media/rootfs/lib/firmware/
 sudo tar xfv *-modules.tar.gz -C /media/rootfs/
 }}}
