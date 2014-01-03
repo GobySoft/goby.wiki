@@ -91,16 +91,22 @@ When you're done, close gparted and let the SD card partitions automount by remo
 
 Download the relevant boot files (which are attached to this page, originally from http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/):
 
- * a x-loader binary image e.g. MLO [[attachment:MLO]]
- * a u-boot bootloader binary image e.g. u-boot.bin, [[attachment:u-boot.bin]]
- * a kernel binary image e.g. uImage, [[attachment:uImage]].
+ * a x-loader binary image i.e. MLO [[attachment:MLO]]
+ * a u-boot bootloader binary image i.e. u-boot.bin, [[attachment:u-boot.bin]]
+ * a kernel binary image i.e. zImage, [[attachment:3.8.13-bone35.zImage]] from http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel, and corresponding modules, firmware, and kernel device tree binaries ([[attachment:3.8.13-bone35-modules.tar.gz]],  [[attachment:3.8.13-bone35-firmware.tar.gz]],  [[attachment:3.8.13-bone35-dtbs.tar.gz]])
+ * a u-boot environment file i.e. uEnv.txt, [[attachment:uEnv.txt]] from http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript.
 
 The copying '''order matters'''!
 
 {{{
 sudo cp MLO /media/boot
 sudo cp u-boot.bin /media/boot
-sudo cp uImage /media/boot
+sudo cp *.zImage /media/boot
+sudo cp uEnv.txt /media/boot
+sudo mkdir -p /media/boot/dtbs/
+sudo tar xfov *-dtbs.tar.gz -C /media/boot/dtbs/
+sudo tar xfv .*-firmware.tar.gz -C /media/rootfs/lib/firmware/
+sudo tar xfv *-modules.tar.gz -C /media/rootfs/
 }}}
 
 
@@ -266,7 +272,7 @@ printf "T0:23:respawn:/sbin/getty -L ttyO0 115200 vt102\n" >> /etc/inittab
 
 
 
- 1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
+ 1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the BBB itself.
  1. Type "exit" or Ctrl-C from the chroot'd bash.
 
 <<Anchor(CopyOverRootFs)>>
