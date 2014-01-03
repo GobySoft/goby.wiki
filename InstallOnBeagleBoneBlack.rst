@@ -307,9 +307,11 @@ There are several approaches to compiling for the BBB:
  1. Native compilation on the board itself:
   * Pros: Easy to setup
   * Cons: Slow, requires access to the BBB.
+  * How to use: Simply {{{sudo apt-get install build-essential}}} on the BBB and go from there.
  1. "Native" emulated compilation on the chroot using QEMU (Note, this can be used to compile Debian packages using pbuilder-dist, which makes dependency resolution a breeze.)
   * Pros: Relatively easy to setup, probably faster than native, doesn't require access to the BBB.
   * Cons: Slower than full speed cross-compilation
+  * How to use: chroot in the filesystem on the host, then {{{sudo apt-get install build-essential}}}. For building Debian packages, see http://gobysoft.org/wiki/BuildingDebianPackages (you'll be using {{{pbuilder-dist wheezy armhf ...}}}).
  1. Cross-compiling on the host system
   * Pros: Fast, doesn't require access to the BBB.
   * Cons: Can be cumbersome to setup for projects with significant dependencies.
