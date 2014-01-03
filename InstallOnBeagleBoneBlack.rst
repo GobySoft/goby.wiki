@@ -171,11 +171,7 @@ sudo chroot ~/bbb/rootfs /bin/bash
 dpkg --configure -a
 }}}
  * Answer "no" when asked if you want to use "dash" as "/bin/sh".
- * {{{ifupdown}}} may fail to configure. Just run {{{dpkg}}} again:
- {{{
-# bbb-chroot
-dpkg --configure -a
-}}}
+
 
  1. Set the root user password
  {{{
