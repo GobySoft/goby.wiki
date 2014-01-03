@@ -1,6 +1,6 @@
 #acl TobySchneider:read,write,delete,revert,admin
 
-This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
+This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the BeagleBone Black. 
 
 === Conventions ===
 
@@ -12,15 +12,15 @@ This wiki entry uses a few conventions:
 pwd
 ls *
 }}}
- * Commands intended to be typed into the ''gumstix'' over serial console (picocom) or SSH will be formatted as such: 
+ * Commands intended to be typed into the BeagleBone Black over serial console (picocom) or SSH will be formatted as such: 
  {{{
-# gumstix 
+# bbb 
 pwd
 ls *
 }}}
- * Commands that are to be typed into a chroot environment on the host representing the gumstix will be formatted:
+ * Commands that are to be typed into a chroot environment on the host representing the BeagleBone Black will be formatted:
  {{{
-# gumstix-chroot
+# bbb-chroot
 pwd
 ls *
 }}}
@@ -31,25 +31,23 @@ ls *
 
 === Other useful websites ===
 
- * http://paul-strefling.blogspot.com/2011/06/installing-debian-on-gumstix-overo.html: These instructions are adapted from this post on the blog Necessarily Complicated. Many thanks to that post and you may find it helpful as well.
- * http://www.gumstix.org: Official Gumstix Software Page
- * http://wiki.gumstix.org/index.php?title=Main_Page: Gumstix User Wiki
+ * http://eewiki.net/display/linuxonarm/BeagleBone+Black
 
 
 === Hardware you need ===
 
  * A computer, the ''host'', capable of running Debian. Using a virtual machine is discouraged, especially if this is your first time.
- * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is sold separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
- * A micro-SDHC card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
+ * A !BeagleBone Black single board computer and the supplied USB cable.
+ * A micro-SDHC card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is large enough for most uses (64GB cards are also available).
  * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
- * Official Gumstix bootloaders and kernel (2.6.39) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]]. If you prefer to compile your own kernel (e.g. to use the power management features described in [[http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html|Sakoman's blog]], see CompileGumstixKernel.
- * Debian 6 ''squeeze'' which was the ''stable'' release at the time of this writing. The architecture is ''[[http://wiki.debian.org/ArmEabiPort|armel]]''. We'll be making use of the [[http://www.emdebian.org/|Emdebian]] ''grip'' distribution which provides some tools and a subset of packages adapted from ''squeeze'' to use less disk space. We'll also be getting some packages from the main ''squeeze'' repository as well.
+ * Official bootloaders from the latest (at the time of this writing) image (see http://beagleboard.org/latest-images). Linux kernel compiled using the instructions at http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel
+ * Debian 7 ''wheezy'' which was the ''stable'' release at the time of this writing. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''.
 
 === Setup: Host ===
 
-I'm using Ubuntu 12.04 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. Older versions of multistrap seem to broken, such as the one packaged with Ubuntu 10.04. If necessary, you can safely manually install a newer multistrap (e.g. http://packages.ubuntu.com/oneiric/multistrap) because it has minimal dependencies.
+I'm using Ubuntu 12.04 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. Older versions of multistrap seem to broken, such as the one packaged with Ubuntu 10.04. If necessary, you can safely manually install a newer multistrap because it has minimal dependencies.
 
 Required packages:
 
@@ -60,14 +58,14 @@ sudo apt-get install multistrap qemu-user-static picocom
 <<Anchor(Partition)>>
 === Partition the SD Card ===
 
-I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: http://www.gumstix.org/create-a-bootable-microsd-card.html.
+I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on Robert Nelson's post: http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-SetupmicroSD/SDcard
 
 You will need two primary partitions (you can probably have more if you want): 
 
- 1. a 64 MB fat32 (vfat) partition for the bootloaders and kernel. (I'm calling this "boot", as does Gumstix). 
- 2. an ext3 partition for the filesystem ("/") that uses the remaining space on the card. (I'm calling this "rootfs", as does Gumstix).
+ 1. a 64 MB fat32 (vfat) partition for the bootloaders and kernel. (I'm calling this "boot"). Set "Align to Cylinder" not "MiB".
+ 2. an ext4 partition for the filesystem ("/") that uses the remaining space on the card. (I'm calling this "rootfs").
 
-I prefer {{{gparted}}} for partition editing, which you can get with 
+The easiest way to get started is to use {{{gparted}}} for partition editing, which you can get with 
 {{{
 sudo apt-get install gparted
 }}}
