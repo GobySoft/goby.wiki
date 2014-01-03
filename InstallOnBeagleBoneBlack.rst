@@ -171,7 +171,7 @@ sudo chroot ~/bbb/rootfs /bin/bash
 dpkg --configure -a
 }}}
  * Answer "no" when asked if you want to use "dash" as "/bin/sh".
-
+ * I choose UTC for the time zone (13, then 33). You can use what you want here, though.
 
  1. Set the root user password
  {{{
