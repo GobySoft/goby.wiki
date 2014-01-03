@@ -296,12 +296,6 @@ sudo rsync -aP . /media/rootfs/
 sudo umount /media/boot
 sudo umount /media/rootfs
 }}}
- 1. Remove the SD card from the host and insert into the Gumstix.
- 1. Attach the mini USB-B to USB-A cable from the Console port on the Tobi board to the host. A USB serial device (e.g. {{{/dev/ttyUSB0}}}) will be created on the host.
- 1. Start a serial console on the host 
- {{{
-# host
-picocom /dev/ttyUSB0 -b 115200
-}}}
- 1. Power on the Gumstix.
- 1. Login using "gobysoft" and the password you gave when creating that user.
+ 1. Remove the SD card from the host and insert into the BBB.
+ 1. Power on the BBB (either through the 5V supply or the supplied USB cable).
+ 1. SSH in or use the serial console and login using "gobysoft" and the password you gave when creating that user.
