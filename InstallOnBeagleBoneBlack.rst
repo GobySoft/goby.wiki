@@ -314,8 +314,8 @@ There are several approaches to compiling for the BBB:
   * How to use: chroot in the filesystem on the host, then {{{sudo apt-get install build-essential}}}. For building Debian packages, see http://gobysoft.org/wiki/BuildingDebianPackages (you'll be using {{{pbuilder-dist wheezy armhf ...}}}).
  1. Cross-compiling on the host system (which should probably be a Debian Wheezy machine to avoid dependency problems with Ubuntu versions of these packages).
   * Pros: Fast, doesn't require access to the BBB.
-  * Cons: Can be cumbersome to setup for projects with significant dependencies.
-  * How to use: Get the cross-compilers from http://emdebian.org/crosstools.html. Note that the crosstools for armhf are for i386 only, so if you're using amd64 you'll have to force the architecture to install them.
+  * Cons: Can be cumbersome to setup for projects with significant dependencies (but xapt has gone a long way to help with this).
+  * How to use: Get the cross-compilers from http://emdebian.org/crosstools.html. 
     1. Add to {{{/etc/apt/sources.list}}} (unstable is not a typo here, it appears that as of this writing that the Emdebian folks haven't switched to calling Wheezy stable): 
     {{{
 deb http://www.emdebian.org/debian/ unstable main
@@ -329,14 +329,40 @@ sudo apt-get install emdebian-archive-keyring
 sudo apt-get update
     }}}
     1. {{{
-sudo apt-get install gcc-4.6-arm-linux-gnueabihf xapt
+sudo apt-get install gcc-4.7-arm-linux-gnueabihf xapt
 sudo xapt -a armhf -m libstdc++6-4.6-dev
-sudo apt-get install g++-4.6-arm-linux-gnueabihf
+sudo apt-get install g++-4.7-arm-linux-gnueabihf
     }}}
     1. Compile your code using the appropriate cross compiler, e.g. 
     {{{ 
-/usr/bin/arm-linux-gnueabihf-g++-4.6 hello.cpp -o hello-cc
+/usr/bin/arm-linux-gnueabihf-g++-4.7 hello.cpp -o hello-cc
     }}}
+    1. If you need dependencies, install them with xapt. E.g.,
+    {{{
+sudo xapt -a armhf -m libboost-date-time-dev 
+/usr/bin/arm-linux-gnueabihf-g++-4.7 date-time-test.cpp -o date-time -L /usr/arm-linux-gnueabihf/lib/ -lboost_date_time
+    }}}
+
+The referenced codes are {{{hello.cpp}}}:
+{{{
+#include <iostream>
+
+int main()
+{
+   std::cout << "Hello world!" << std::endl;
+
+}
+}}}
+and {{{date-time-test.cpp}}}
+{{{
+#include <iostream>
+#include <boost/date_time.hpp>
+
+int main()
+{
+  std::cout << to_simple_string(boost::posix_time::second_clock::universal_time()) << std::endl;
+}
+}}}
 
 == Compile and install libvpx (VP8 video codec library) ==
 
