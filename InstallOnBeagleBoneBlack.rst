@@ -1,6 +1,6 @@
 #acl TobySchneider:read,write,delete,revert,admin
 
-This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the BeagleBone Black. 
+This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the BeagleBone Black (or BBB). 
 
 === Conventions ===
 
@@ -58,7 +58,7 @@ sudo apt-get install multistrap qemu-user-static picocom
 <<Anchor(Partition)>>
 === Partition the SD Card ===
 
-I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on Robert Nelson's post: http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-SetupmicroSD/SDcard
+I will walk through one way of formatting the SD card. Further details of formatting the SD card for the BBB are available on Robert Nelson's post: http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-SetupmicroSD/SDcard
 
 You will need two primary partitions (you can probably have more if you want): 
 
@@ -87,9 +87,9 @@ When you're done, the SD card should look something like this:
 When you're done, close gparted and let the SD card partitions automount by removing the card and reinserting it. Alternatively you can mount on the command line with {{{mount}}}.
 
 
-=== Copy the Gumstix Bootloader and Kernel ===
+=== Copy the BBB Bootloader and Kernel ===
 
-Download the relevant boot files (which are attached to this page, originally from http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/):
+Download the relevant boot files (which are attached to this page):
 
  * a x-loader binary image i.e. MLO [[attachment:MLO]]
  * a u-boot bootloader binary image i.e. u-boot.bin, [[attachment:u-boot.bin]]
@@ -160,7 +160,7 @@ suite=wheezy
 sudo multistrap -f beaglebone-wheezy-hf.conf 
 }}}
 
- 1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/gumstix/rootfs}}}:
+ 1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/bbb/rootfs}}}:
  {{{
 # host
 sudo cp /usr/bin/qemu-arm-static ~/bbb/rootfs/usr/bin/
@@ -280,7 +280,7 @@ printf "T0:23:respawn:/sbin/getty -L ttyO0 115200 vt102\n" >> /etc/inittab
  1. Type "exit" or Ctrl-D from the chroot'd bash.
 
 <<Anchor(CopyOverRootFs)>>
-=== Copy over the root filesystem and boot the Gumstix ===
+=== Copy over the root filesystem and boot the BBB ===
 
  1. Copy over the files to the SD card (recursive, preserving permissions and showing progress):
  {{{ 
