@@ -307,10 +307,9 @@ There are several approaches to compiling for the BBB:
  1. Native compilation on the board itself:
   * Pros: Easy to setup
   * Cons: Slow, requires access to the BBB.
- 1. ''Native'' compilation on the chroot using QEMU
+ 1. "Native" emulated compilation on the chroot using QEMU (Note, this can be used to compile Debian packages using pbuilder-dist, which makes dependency resolution a breeze.)
   * Pros: Relatively easy to setup, probably faster than native, doesn't require access to the BBB.
   * Cons: Slower than full speed cross-compilation
-  Note, this can be used to compile Debian packages using pbuilder-dist, which makes dependency resolution a breeze.
  1. Cross-compiling on the host system
   * Pros: Fast, doesn't require access to the BBB.
   * Cons: Can be cumbersome to setup for projects with significant dependencies.
