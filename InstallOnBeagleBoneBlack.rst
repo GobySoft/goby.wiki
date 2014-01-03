@@ -322,10 +322,16 @@ deb http://www.emdebian.org/debian/ unstable main
     }}}
     1. 
     {{{
+sudo apt-get install emdebian-archive-keyring
+    }}}
+    1. 
+    {{{
 sudo apt-get update
     }}}
     1. {{{
-sudo apt-get install gcc-4.6-arm-linux-gnueabihf g++-4.6-arm-linux-gnueabihf xapt
+sudo apt-get install gcc-4.6-arm-linux-gnueabihf xapt
+sudo xapt -a armhf -m libstdc++6-4.6-dev
+sudo apt-get install g++-4.6-arm-linux-gnueabihf
     }}}
     1. Compile your code using the appropriate cross compiler, e.g. 
     {{{ 
