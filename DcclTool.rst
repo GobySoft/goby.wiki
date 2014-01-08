@@ -1,30 +1,107 @@
 discussion for the blueprint https://blueprints.launchpad.net/dccl/+spec/dccl-tool
 
- * -a [--analyze]: Load message (or file of messages), and display static information (bounds, etc.)
- * -e [--encode]: Encode message from protobuf text format version passed to STDIN to STDOUT.
- * -d [--decode]: Decode message to STDOUT from encoded format passed to STDIN
- * -l [--dlopen]: Open library containing protobuf messages 
- * -I [--proto_path]: Include directory containing protobuf messages
- * -m [--message]: Protobuf message(s) to load.
- * -f [--proto_file]: Proto file to open
- * --format: Format to encode/decode (bin|hex|base64)
+dccl
+ * -e, --encode        Encode a DCCL message to STDOUT from STDIN
+ * -d, --decode        Decode a DCCL message to STDOUT from STDIN
+ * -a, --analyze       Provides information on a given DCCL message definition (e.g. field sizes)
+ * -p, --display_proto Display the .proto definition of this message.
+ * -h, --help          Gives help on the usage of 'dccl'
+ * -I, --proto_path    Add another search directory for .proto files
+ * -l, --dlopen        Open this shared library containing compiled DCCL messages.
+ * -m, --message       Message name to encode, decode or analyze.
+ * -f, --proto_file    .proto file to load.
+ * --format            Format for encode output or decode input: 'hex' is ascii-encoded hexadecimal (default), 'textformat' is a Google Protobuf TextFormat byte string, 'base64' is ascii-encoded base 64.
 
-Analyze (show breakdown of field sizes, etc., similar to existing analyze_dccl tool):
+== Analyze ==
+(show breakdown of field sizes, etc., similar to existing analyze_dccl tool):
 {{{
 dccl -a [-I /some/proto/path] -f file.proto
 dccl -a -l libsomething.so -m ProtoMessageName
 }}}
 
-Encode:
-(binary [default], hex ascii, base64 ascii)
+=== proto file ===
 {{{
-echo "x: 23 y: 60 z: 57" | dccl -e -l libsomething.so -m ProtoMessageName --format=[bin|hex|base64]
-echo "x: 23 y: 60 z: 57" | dccl -e [-I /some/proto/path] -f file.proto -m ProtoMessageName --format=[bin|hex|base64]
+cd ~/dccl/3.0/src/test/dccl_header
+dccl -a -f test.proto -I /home/toby/dccl/3.0/include
 }}}
 
-Decode:
 {{{
-echo "23059A523EFF034" | dccl -d -l libsomething.so -m ProtoMessageName --format=hex
-echo "lkaj0vzlk09qa35" | dccl -d [-I /some/proto/path] file.proto -m ProtoMessageName --format=base64
+||||||| Dynamic Compact Control Language (DCCL) Codec |||||||
+1 messages loaded.
+Field sizes are in bits unless otherwise noted.
+======================== GobyMessage ========================
+Actual maximum size of message: 33 bytes / 264 bits
+        dccl.id head...........................8
+        user head............................166
+        body..................................88
+        padding to full byte...................2
+Allowed maximum size of message: 64 bytes / 512 bits
+--------------------------- Header ---------------------------
+dccl.id head...................................8
+GobyMessage..................................166
+        2. header............................166
+                10. time..............................17
+                20. time_signed.......................17
+                21. time_double.......................17
+                22. pasttime_double...................19
+                23. futuretime_double.................19
+                24. time_precision....................27
+                25. time_double_precision.............37
+                11. source_platform....................5
+                13. dest_type..........................2
+                14. dest_platform......................6
+---------------------------- Body ----------------------------
+GobyMessage.................................8-88
+        1. telegram.........................8-88
+}}}
+
+=== shared library ===
+{{{
+dccl -a -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck 
+}}}
+{{{
+||||||| Dynamic Compact Control Language (DCCL) Codec |||||||
+1 messages loaded.
+Field sizes are in bits unless otherwise noted.
+============== goby.acomms.protobuf.NetworkAck ==============
+Actual maximum size of message: 7 bytes / 56 bits
+        dccl.id head...........................8
+        user head.............................32
+        body..................................15
+        padding to full byte...................1
+Allowed maximum size of message: 32 bytes / 256 bits
+--------------------------- Header ---------------------------
+dccl.id head...................................8
+goby.acomms.protobuf.NetworkAck...............32
+        1. message_src.........................5
+        2. message_dest........................5
+        3. message_time.......................17
+        10. ack_src............................5
+---------------------------- Body ----------------------------
+goby.acomms.protobuf.NetworkAck...............15
+        4. message_dccl_id....................15
+}}}
+
+== Encode ==
+(hex ascii, base64 ascii, Protobuf TextFormat ascii)
+{{{
+echo "x: 23 y: 60 z: 57" | dccl -e -l libsomething.so -m ProtoMessageName --format=[textformat|hex|base64]
+echo "x: 23 y: 60 z: 57" | dccl -e [-I /some/proto/path] -f file.proto -m ProtoMessageName --format=[textformat|hex|base64]
+}}}
+
+=== Example ===
+ * {{{
+echo "message_dccl_id: 2605 ack_src: 10 message_src: 4 message_dest: 2 message_time: 1389220739054210" | dccl -e --format=base64 -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck
+ }}}
+ {{{
+DGUQ+lwtCg==
+ }}}
+ * 
+
+== Decode ==
+{{{
+echo "0c6510fa5c2d0a" | dccl -d -l libsomething.so -m ProtoMessageName --format=hex
+echo "DGUQ+lwtCg==" | dccl -d [-I /some/proto/path] file.proto -m ProtoMessageName --format=base64
+echo "\014e\020\372\\-\n"  | dccl -d -l libsomething.so -m ProtoMessageName --format=textformat
 echo "x: 23 y: 60 z: 57" | dccl -e -l libsomething.so -m ProtoMessageName | dccl -d -l libsomething.so -m ProtoMessageName
 }}}
