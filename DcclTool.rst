@@ -10,7 +10,7 @@ dccl
  * -l, --dlopen        Open this shared library containing compiled DCCL messages.
  * -m, --message       Message name to encode, decode or analyze.
  * -f, --proto_file    .proto file to load.
- * --format            Format for encode output or decode input: 'hex' is ascii-encoded hexadecimal (default), 'textformat' is a Google Protobuf TextFormat byte string, 'base64' is ascii-encoded base 64.
+ * --format            Format for encode output or decode input: 'hex' is ascii-encoded hexadecimal (default), 'textformat' is a Google Protobuf TextFormat byte string (i.e. output of DebugString()), 'base64' is ascii-encoded base 64.
 
 == Analyze ==
 (show breakdown of field sizes, etc., similar to existing analyze_dccl tool):
@@ -96,8 +96,18 @@ echo "message_dccl_id: 2605 ack_src: 10 message_src: 4 message_dest: 2 message_t
  {{{
 DGUQ+lwtCg==
  }}}
- * 
-
+ * {{{
+echo "message_dccl_id: 2605 ack_src: 10 message_src: 4 message_dest: 2 message_time: 1389220739054210" | dccl -e -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck
+ }}}
+ {{{
+0c6510fa5c2d0a
+ }}}
+ * {{{
+echo "message_dccl_id: 2605 ack_src: 10 message_src: 4 message_dest: 2 message_time: 1389220739054210" | dccl -e -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck --format=textformat
+ }}}
+ {{{
+"\014e\020\372\\-\n"
+ }}}
 == Decode ==
 {{{
 echo "0c6510fa5c2d0a" | dccl -d -l libsomething.so -m ProtoMessageName --format=hex
@@ -105,3 +115,38 @@ echo "DGUQ+lwtCg==" | dccl -d [-I /some/proto/path] file.proto -m ProtoMessageNa
 echo "\014e\020\372\\-\n"  | dccl -d -l libsomething.so -m ProtoMessageName --format=textformat
 echo "x: 23 y: 60 z: 57" | dccl -e -l libsomething.so -m ProtoMessageName | dccl -d -l libsomething.so -m ProtoMessageName
 }}}
+
+=== Examples ===
+ * {{{
+echo "0c6510fa5c2d0a" | dccl -d -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck 
+ }}}
+ {{{
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 10
+ }}}
+ * {{{
+echo "DGUQ+lwtCg==" | dccl -d -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck --format=base64
+ }}}
+ {{{
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 10
+ }}}
+ * {{{ 
+(for i in 1 2 3 4 5; do echo "message_dccl_id: 2605 ack_src: $i message_src: 4 message_dest: 2 message_time: 1389220739054210" | dccl -e -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck --format=textformat; done) > test.txt
+ }}}
+ {{{
+cat test.txt | dccl -d -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck --format=textformat
+ }}}
+ {{{
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 1
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 2
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 3
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 4
+message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2605 ack_src: 5
+ }}}
+ test.txt
+ {{{
+"\014e\020\372\024-\n"
+"\014e\020\372\034-\n"
+"\014e\020\372$-\n"
+"\014e\020\372,-\n"
+"\014e\020\3724-\n"
+ }}}
