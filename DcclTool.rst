@@ -10,7 +10,7 @@ dccl
  * -l, --dlopen        Open this shared library containing compiled DCCL messages.
  * -m, --message       Message name to encode, decode or analyze.
  * -f, --proto_file    .proto file to load.
- * --format            Format for encode output or decode input: 'hex' is ascii-encoded hexadecimal (default), 'textformat' is a Google Protobuf TextFormat byte string (i.e. output of DebugString()), 'base64' is ascii-encoded base 64.
+ * --format            Format for encode output or decode input: 'hex' is ascii-encoded hexadecimal (default), 'textformat' is a Google Protobuf !TextFormat byte string (i.e. output of !DebugString()), 'base64' is ascii-encoded base 64.
 
 == Analyze ==
 (show breakdown of field sizes, etc., similar to existing analyze_dccl tool):
