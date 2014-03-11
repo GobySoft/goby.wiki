@@ -19,6 +19,7 @@ tar xfvz wt-3.2*.tar.gz
   }}}
   * Compile:
   {{{
+cd wt-3.2.3
 cmake .
 make
 sudo make install
