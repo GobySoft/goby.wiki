@@ -25,6 +25,8 @@ make -j4
 sudo make install
   }}}
 
+ 1. You will also need X11 to properly run these missions. Go to http://xquartz.macosforge.org/landing/ to download the XQuartz dmg and run the installer.
+
  1. Go to the [[#All|All]] section below and complete the steps described there.
 
 === Linux (Ubuntu) ===
