@@ -27,6 +27,15 @@ sudo make install
 
  1. You will also need X11 to properly run these missions. Go to http://xquartz.macosforge.org/landing/ to download the XQuartz dmg and run the installer.
 
+ 1. If you downloaded the newest XCode release, you will need to patch boost to fix a compile bug specific to boost 1.55 using LLVM 3.4. To see if you need to complete this step, run {{{clang -v}}}. If the output includes "(based on LLVM 3.3svn)" you can skip this step. If it says "(based on LLVM 3.4svn)" please follow the directions below.
+  1. Download these two patches to a folder on your computer (e.g. ~/Desktop): [[attachment:boost1.patch]] [[attachment:boost2.patch]]
+  1. Apply the patches:
+  {{{
+cd /opt/local
+sudo patch -p1 < ~/Desktop/boost1.patch
+sudo patch -p1 < ~/Desktop/boost2.patch
+  }}}
+
  1. Go to the [[#All|All]] section below and complete the steps described there.
 
 === Linux (Ubuntu) ===
