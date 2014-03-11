@@ -34,6 +34,7 @@ sudo make install
  1.#1 Install the packages required to build Goby
  {{{
 sudo add-apt-repository ppa:goby-dev/ppa
+sudo add-apt-repository ppa:tes/lamss-moos10
  }}}
 
 
