@@ -20,7 +20,7 @@ tar xfvz wt-3.2*.tar.gz
   * Compile:
   {{{
 cd wt-3.2.3
-cmake .
+cmake . -DENABLE_SSL=OFF
 make
 sudo make install
   }}}
