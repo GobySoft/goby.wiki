@@ -12,16 +12,16 @@ sudo port install bzr boost fltk-devel protobuf-cpp zmq22 picocom
  }}}
 
  1. You will need to install the Wt Web Toolkit from source since {{{port}}} doesn't have a package:
-  * Download http://sourceforge.net/projects/witty/files/wt/3.2.3/wt-3.2.3.tar.gz
+  * Download http://sourceforge.net/projects/witty/files/wt/3.3.2/wt-3.3.2-rc2.tar.gz
   * Extract:
   {{{
-tar xfvz wt-3.2*.tar.gz
+tar xfvz wt-3*.tar.gz
   }}}
   * Compile:
   {{{
-cd wt-3.2.3
+cd wt-3*
 cmake . -DENABLE_SSL=OFF
-make
+make -j4
 sudo make install
   }}}
 
