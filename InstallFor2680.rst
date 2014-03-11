@@ -6,9 +6,9 @@ Pick the instructions that match your machine:
 
 === Mac OS X ===
 
- 1. You will probably already have some of these packages, but rerun this command to be sure:
+ 1. You will probably already have some of these packages, but port will automatically skip them if so:
  {{{
-sudo port install bzr boost fltk-devel protobuf-cpp zmq22 picocom
+sudo port install bzr boost fltk-devel protobuf-cpp zmq22 picocom proj
  }}}
 
  1. You will need to install the Wt Web Toolkit from source since {{{port}}} doesn't have a package:
