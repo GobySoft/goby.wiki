@@ -101,7 +101,7 @@ The copying '''order matters'''!
 {{{
 sudo cp MLO /media/boot
 sudo cp u-boot.img /media/boot
-sudo cp *.zImage /media/boot
+sudo cp *.zImage /media/boot/zImage
 sudo cp uEnv.txt /media/boot
 sudo mkdir -p /media/boot/dtbs/
 sudo tar xfov *-dtbs.tar.gz -C /media/boot/dtbs/
