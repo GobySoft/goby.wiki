@@ -262,3 +262,23 @@ Alternatively, {{{*.deb}}} files can be installed manually on the command line u
 dpkg -i *.deb
 }}}
 or, often more usefully, with automatic package dependency installation using {{{gdebi}}}: http://packages.debian.org/stable/gdebi
+
+== Configure APT over SSH ==
+
+ 1. {{{ssh-copy-id user@server}}}
+
+ 1. Add to {{{/root/.ssh/config}}}
+{{{
+Host server-apt
+HostName server
+User user
+Port 22
+IdentityFile /home/user/.ssh/id_rsa
+}}}
+
+ 1. Add to {{{/etc/apt/sources.list}}}
+
+{{{
+deb ssh://server-apt/path/to/deb/archive squeeze/
+deb-src ssh://server-apt/path/to/deb/archive squeeze/
+}}}
