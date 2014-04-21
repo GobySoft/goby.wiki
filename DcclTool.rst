@@ -1,5 +1,10 @@
 discussion for the blueprint https://blueprints.launchpad.net/dccl/+spec/dccl-tool
 
+== To do ==
+ 1. Make binary format for encode/decode and maybe make it the default. 
+ 1. Decode can take 0-N -m flags to load various messages (or messages could be loaded by the .so) and then decode automatically based on the ID
+
+== Overview ==
 dccl
  * -e, --encode        Encode a DCCL message to STDOUT from STDIN
  * -d, --decode        Decode a DCCL message to STDOUT from STDIN
