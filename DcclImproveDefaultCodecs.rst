@@ -1,5 +1,7 @@
 discussion for the blueprint https://blueprints.launchpad.net/dccl/+spec/dccl-improve-default-codecs
 
+Primary rationale: the repeated field implementation in v2 is quite inefficient when you want max_repeat to be any reasonable size. Also, the optional embedded message codec in v2 is buggy:  https://bugs.launchpad.net/dccl/+bug/1181026
+
 These changes break the v2 wire protocol so users must opt in explicitly by setting {{{option (dccl.msg).codec_version = 3}}} in the root DCCL message. Previous messages will function as before (using the v2 codecs).
 
 Improvements thus far:
