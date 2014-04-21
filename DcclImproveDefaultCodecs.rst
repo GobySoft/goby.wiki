@@ -17,3 +17,6 @@ Improvements thus far:
         virtual unsigned min_size_repeated();
 }}}
  These codecs will now use an integer (sized for min = 0, max = {{{(dccl.field).max_repeat}}}) indicating the number of elements present in the repeated field, N. This size integer is inserted before (i.e. in the lower bits) the N copies of the encoded field. This will greatly reduce the space used when max_repeat is larger than N.
+
+Improvements to do:
+ 1. v3::DefaultStringCodec should use the same idea as the new repeated codecs for the length of the string, rather than being fixed at a maximum of 255.
