@@ -1,5 +1,7 @@
 discussion for the blueprint https://blueprints.launchpad.net/dccl/+spec/dccl-tool
 
+Rationale: Have a command line tool that can work with DCCL messages (analyze (for designing and inspection of sizes)/encode/decode).
+
 == To do ==
  1. Make binary format for encode/decode and maybe make it the default. 
  1. Decode can take 0-N -m flags to load various messages (or messages could be loaded by the .so) and then decode automatically based on the ID
