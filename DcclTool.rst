@@ -157,3 +157,17 @@ message_src: 4 message_dest: 2 message_time: 1389220739000000 message_dccl_id: 2
 "\014e\020\372,-\n"
 "\014e\020\3724-\n"
  }}}
+ * {{{
+(for i in 1 2 3 7 5; do echo "message_dccl_id: 2605 ack_src: $i message_src: 4 message_dest: 2 message_time: 1389220739054210"; done) | dccl -e -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck > test.txt && hexdump test.txt && cat test.txt |  dccl -d -l /home/toby/goby/2.1/lib/libgoby_acomms.so -m goby.acomms.protobuf.NetworkAck
+}}}
+ {{{
+0000000 650c fa10 2d14 0c0a 1065 1cfa 0a2d 650c
+0000010 fa10 2d24 0c0a 1065 44fa 0a2d 650c fa10
+0000020 2d34 000a                              
+0000023
+message_src: 4 message_dest: 2 message_time: 1398206339000000 message_dccl_id: 2605 ack_src: 1
+message_src: 4 message_dest: 2 message_time: 1398206339000000 message_dccl_id: 2605 ack_src: 2
+message_src: 4 message_dest: 2 message_time: 1398206339000000 message_dccl_id: 2605 ack_src: 3
+message_src: 4 message_dest: 2 message_time: 1398206339000000 message_dccl_id: 2605 ack_src: 7
+message_src: 4 message_dest: 2 message_time: 1398206339000000 message_dccl_id: 2605 ack_src: 5
+}}}
