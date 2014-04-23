@@ -40,7 +40,7 @@ message EmbeddedMsg2
 
 }}}
 
-dccl::Codec::info gives us
+dccl::Codec::info gives us (the codec is listed now to the right of the field size)
 
 {{{
 --------------------------- Header ---------------------------
