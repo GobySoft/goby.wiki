@@ -4,6 +4,7 @@ Primary rationale: We want to improve the default codecs but preserve full backw
 
 Add two new message level extensions that are ONLY valid in the root DCCL message: {{{codec_group}}} and {{{codec_version}}}. {{{codec_version}}} is an integer N that is identical to {{{codec_group = "dccl.defaultN"}}} used to indicate the default codec version the users want (currently either 2 or 3 for (Goby)-DCCL v2 or DCCL v3). If both are specified, codec_group takes precedence. The codec_group specified in the root message is inherited by child messages.
 
+For example (this is similar to what's in dccl/test/dccl_codec_group)
 {{{
 
 message TestMsgGroup
