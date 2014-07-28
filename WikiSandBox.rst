@@ -10,6 +10,16 @@ You may want to open HelpOnEditing in a new window or tab while you edit.
 
 ----
 
+{{{#!GraphViz dot
+digraph finite_state_machine {
+	good -> good [ label = "p" ];
+	bad -> bad [ label = "p" ];
+	good -> bad [ label = "1-p" ];
+	bad -> good [ label = "1-p" ];
+        graph [overlap=false]
+}
+}}}
+
 {{{#!GraphViz neato
  graph MOOS6 {
     MOOSDB -- { pHelmIvp iBellhop pAcommsHandler pEnvtGrad iHuxley } [dir=both color=red]
