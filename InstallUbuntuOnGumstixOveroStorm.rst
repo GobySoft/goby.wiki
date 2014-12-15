@@ -79,9 +79,10 @@ When you're done, let the SD card partitions automount by removing the card and 
 
 Download the relevant boot files (which are attached to this page, originally compiled from https://github.com/tsaubergine/linux/tree/whoi-3.2 and https://github.com/tsaubergine/u-boot/tree/v2014.07-wip):
 
- * a x-loader binary image e.g. MLO [[attachment:MLO]]
- * a u-boot bootloader binary image e.g. u-boot.img, [[attachment:u-boot.img]]
- * a kernel binary image e.g. uImage, [[attachment:uImage]].
+ * a x-loader binary image i.e MLO [[attachment:MLO]]
+ * a u-boot bootloader binary image i.e. u-boot.img, [[attachment:u-boot.img]]
+ * a kernel binary image i.e. uImage, [[attachment:uImage]].
+ * kernel modules [[attachment:modules.tar.xz]]
 
 The copying '''order matters'''!
 
