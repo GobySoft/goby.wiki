@@ -92,62 +92,11 @@ sudo cp u-boot.img /media/boot
 sudo cp uImage /media/boot
 }}}
 
-=== Test using the Gumstix Angstrom distribution (optional) ===
-
-If you'd like to make sure your Gumstix hardware setup is working before creating the Debian filesystem, you can use the default Angstrom distribution that Gumstix provides. To do so:
-
- 1. Download  [[attachment:omap3-desktop-nand-image-overo-booted.tar.bz2]] 
- 1. {{{ 
-cd /media/rootfs
-sudo tar xfj /path/to/omap3-desktop-nand-image-overo-booted.tar.bz2
-}}}
- 1. {{{ls}}} should show:
- {{{
-bin   dev  home  linuxrc  mnt   sbin  tmp  var
-boot  etc  lib   media    proc  sys   usr
-}}}
- 1. {{{ 
-sudo umount /media/boot
-sudo umount /media/rootfs
-}}}
- 1. Remove the SD card from the host and insert into the Gumstix.
- 1. Attach the mini USB-B to USB-A cable from the Console port on the Tobi board to the host. A USB serial device (e.g. {{{/dev/ttyUSB0}}}) will be created on the host.
- 1. Start a serial console on the host 
- {{{
-picocom /dev/ttyUSB0 -b 115200
-}}}
- 1. Power on the Gumstix.
- 1. The Gumstix should boot via the serial console. Username is ''root'' with no password.
- 1. When you are done, power off the Gumstix, remove the SD card and reinsert into the host. Carefully clear the rootfs to prepare for the Debian installation:
- {{{
- sudo rm -rf /media/rootfs/*
-}}}
-
 === Obtain a root filesystem ===
 
-==== Download a pre-prepared Emdebian root filesystem ====
+==== Create an Ubuntu root filesystem on the host ====
 
-If you want to save time, you can simply download one of the root filesystems that I have already prepared and skip to [[#CopyOverRootFs|Copying over the Root Filesystem]]:
-
- * Basic filesystem created by following the instructions in this section:  [[attachment:basic_emdebian_grip_armel_rootfs.tar.gz]]
- * Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: Forthcoming soon.
-
-Whichever you choose, untar them to a folder on your machine (e.g. ~/gumstix/rootfs):
-
-{{{
-# host
-mkdir -p ~/gumstix/rootfs
-cd ~/gumstix/rootfs
-sudo tar xfvz basic_emdebian_grip_armel_rootfs.tar.gz .
-}}}
-
-If you use these in a chroot on your computer, replace the /usr/bin/qemu-arm-static in the downloaded filesystem with the one from your system or the version mismatch can cause problems.
-
-Otherwise, this section will teach you how to make your own root filesystem from scratch.
-
-==== Create a Emdebian root filesystem on the host ====
-
-We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a bootable Debian root ''armel'' filesystem on the host that we can later copy to the Gumstix.
+We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a bootable Ubuntu root ''armhf'' filesystem on the host that we can later copy to the Gumstix.
 
  1. Pick a folder to work from, e.g. {{{~/gumstix}}}.
  1. Make a directory to hold the root fileystem: 
@@ -156,48 +105,41 @@ We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a boo
 cd ~/gumstix
 mkdir rootfs
 }}} 
- 1. Create a file called {{{emdebian.conf}}} in {{{~/gumstix}}} and put in the following:
+ 1. Create a file called {{{trusty.conf}}} in {{{~/gumstix}}} and put in the following:
  {{{
 [General]
-arch=armel
-directory=~/gumstix/rootfs
+arch=armhf
+directory=rootfs
+# same as --tidy-up option if set to true
+cleanup=true
+# same as --no-auth option if set to true
+# keyring packages listed in each debootstrap will
+# still be installed.
 noauth=true
+# whether to add the /suite to be explicit about where apt
+# needs to look for packages. Default is false.
+explicitsuite=false
+# extract all downloaded archives (default is true)
 unpack=true
-debootstrap=Grip Networking Debian Misc
-aptsources=Grip Debian
+# the order of sections is not important.
+# the debootstrap option determines which repository
+# is used to calculate the list of Priority: required packages.
+debootstrap=Ubuntu
+aptsources=Ubuntu
 
-[Grip]
-packages=locales udev adduser sudo nano build-essential less
-source=http://www.emdebian.org/grip
-keyring=emdebian-archive-keyring
-components=main
-suite=wheezy-grip
-
-[Misc]
-packages=wget 
-source=http://www.emdebian.org/grip
-keyring=emdebian-archive-keyring
-components=main
-suite=wheezy-grip
-
-[Networking]
-packages=netbase ifupdown iproute net-tools iputils-ping ntp 
-source=http://www.emdebian.org/grip
-keyring=emdebian-archive-keyring
-suite=wheezy-grip
-
-[Debian]
-packages=zile
-source=http://mirrors.mit.edu/debian
-keyring=debian-archive-keyring
-suite=wheezy
+[Ubuntu]
+packages=apt zile adduser makedev less isc-dhcp-client netbase ifupdown iproute net-tools iputils-ping openssh-server sudo picocom minicom build-essential wget curl locales gnu-fdisk traceroute socat zip unzip nano m4 psmisc rsync lsof vim cpufrequtils aptitude iperf module-init-tools udev rsyslog pps-tools ntp bzr gpp
+source=http://ports.ubuntu.com/ubuntu-ports/
+keyring=ubuntu-keyring
+suite=trusty
+components=main restricted multiverse universe
 }}}
- These packages will be installed on the new root filesystem that we will later copy to the SD card. Feel free to add/remove packages to suit your needs; however, you can always use {{{apt-get}}} later to add/remove the packages listed here. Emdebian packages are listed here: http://www.emdebian.org/grip/search.php?arch=armel&distro=stable and Debian packages are listed here: http://www.debian.org/distrib/packages. When present, prefer Emdebian packages to Debian packages as they are supposed to be smaller.
+ These packages will be installed on the new root filesystem that we will later copy to the SD card. Feel free to add/remove packages to suit your needs; however, you can always use {{{apt-get}}} later to add/remove the packages listed here.
 
- 1. Create the root filesystem in the directory given in {{{emdebian.conf}}}:
+ 1. Create the root filesystem in the directory given in {{{trusty.conf}}}:
  {{{
 # host
-sudo multistrap -f emdebian.conf 
+sudo multistrap -f trusty.conf 
 }}}
 
  1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/gumstix/rootfs}}}:
@@ -217,7 +159,6 @@ sudo chroot ~/gumstix/rootfs /bin/bash
 # gumstix-chroot
 dpkg --configure -a
 }}}
- * Answer "no" when asked if you want to use "dash" as "/bin/sh".
  * {{{ifupdown}}} may fail to configure. Just run {{{dpkg}}} again:
  {{{
 # gumstix-chroot
