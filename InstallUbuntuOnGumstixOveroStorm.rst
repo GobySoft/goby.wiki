@@ -40,7 +40,7 @@ ls *
  * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
- * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/whoi-3.2|Linux 3.2]] and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
+ * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.img]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/whoi-3.2|Linux 3.2]] and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
  * Ubuntu 14.04 ''trusty'' which was the long term support (LTS) release at the time of this writing. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''. 
 
 === Setup: Host ===
@@ -58,46 +58,36 @@ sudo apt-get install multistrap qemu-user-static picocom
 
 I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: http://www.gumstix.org/create-a-bootable-microsd-card.html.
 
-You will need two primary partitions (you can probably have more if you want): 
+The SD card is usually seems to usually be {{{/dev/mmcblk0}}}, so I'll assume that's what it is here. Download the Gumstix partition tool: [[attachment:mk2partsd]].
 
- 1. a 64 MB fat32 (vfat) partition for the bootloaders and kernel. (I'm calling this "boot", as does Gumstix). 
- 2. an ext3 partition for the filesystem ("/") that uses the remaining space on the card. (I'm calling this "rootfs", as does Gumstix).
-
-I prefer {{{gparted}}} for partition editing, which you can get with 
-{{{
-sudo apt-get install gparted
+ 1. Unmount any existing partitions, e.g. 
+ {{{
+sudo umount /dev/mmcblk0p1
+}}}
+ 1. Make the mk2partsd tool executable: 
+ {{{
+chmod a+x mk2partsd
+}}}
+ 1. Run the partitioner
+ {{{
+sudo ./mk2partsd /dev/mmcblk0
 }}}
 
-The SD card is usually seems to usually be {{{/dev/mmcblk0}}}, so I'll assume that's what it is here. 
-
- 1. {{{
-sudo gparted
-}}}
- 1. Locate the SD card {{{/dev/mmcblk0}}}
- 1. Unmount and delete any existing partitions (be sure you have the SD card, not another drive!)
- 1. Add the two partitions mentioned above.
- 1. Set the "boot" flag on the fat32 partition.
-
-When you're done, the SD card should look something like this:
-
-{{attachment:gparted.png}}
-
-When you're done, close gparted and let the SD card partitions automount by removing the card and reinserting it. Alternatively you can mount on the command line with {{{mount}}}.
-
+When you're done, let the SD card partitions automount by removing the card and reinserting it. Alternatively you can mount on the command line with {{{mount}}}.
 
 === Copy the Gumstix Bootloader and Kernel ===
 
-Download the relevant boot files (which are attached to this page, originally from http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/):
+Download the relevant boot files (which are attached to this page, originally compiled from https://github.com/tsaubergine/linux/tree/whoi-3.2 and https://github.com/tsaubergine/u-boot/tree/v2014.07-wip):
 
  * a x-loader binary image e.g. MLO [[attachment:MLO]]
- * a u-boot bootloader binary image e.g. u-boot.bin, [[attachment:u-boot.bin]]
+ * a u-boot bootloader binary image e.g. u-boot.img, [[attachment:u-boot.img]]
  * a kernel binary image e.g. uImage, [[attachment:uImage]].
 
 The copying '''order matters'''!
 
 {{{
 sudo cp MLO /media/boot
-sudo cp u-boot.bin /media/boot
+sudo cp u-boot.img /media/boot
 sudo cp uImage /media/boot
 }}}
 
