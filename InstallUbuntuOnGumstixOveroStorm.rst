@@ -1,4 +1,4 @@
-This walk-through teaches you how to set up Ubuntu 14.04 on an embedded ARM computer, the Gumstix OveroSTORM. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
+This walk-through teaches you how to set up Ubuntu 12.04 on an embedded ARM computer, the Gumstix OveroSTORM. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
 
 === Conventions ===
 
@@ -41,11 +41,11 @@ ls *
 === Software we will install ===
 
  * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.img]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/whoi-3.2|Linux 3.2]] and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
- * Ubuntu 14.04 ''trusty'' which was the long term support (LTS) release at the time of this writing. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''. 
+ * Ubuntu 12.04 ''precise'' which was the long term support (LTS) release compatible with Linux 3.2. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''. 
 
 === Setup: Host ===
 
-I'm using Ubuntu 14.04 as the host machine distribution. You need to use a 14.04 or newer Ubuntu machine as your host. 
+I'm using Ubuntu 14.04 as the host machine distribution. You need to use a 12.04 or newer Ubuntu machine as your host. 
 
 Required packages:
 
@@ -105,7 +105,7 @@ We will use ''[[http://wiki.debian.org/Multistrap|multistrap]]'' to create a boo
 cd ~/gumstix
 mkdir rootfs
 }}} 
- 1. Create a file called {{{trusty.conf}}} in {{{~/gumstix}}} and put in the following:
+ 1. Create a file called {{{ubuntu.conf}}} in {{{~/gumstix}}} and put in the following:
  {{{
 [General]
 arch=armhf
@@ -128,18 +128,18 @@ debootstrap=Ubuntu
 aptsources=Ubuntu
 
 [Ubuntu]
-packages=apt zile adduser makedev less isc-dhcp-client netbase ifupdown iproute net-tools iputils-ping openssh-server sudo picocom minicom build-essential wget curl locales gnu-fdisk traceroute socat zip unzip nano m4 psmisc rsync lsof vim cpufrequtils aptitude iperf module-init-tools udev rsyslog pps-tools ntp bzr gpp
+packages=apt zile adduser makedev less isc-dhcp-client netbase ifupdown iproute net-tools iputils-ping openssh-server sudo picocom minicom build-essential wget curl locales gnu-fdisk traceroute socat zip unzip nano m4 psmisc rsync lsof vim cpufrequtils aptitude iperf module-init-tools udev rsyslog ntp bzr gpp
 source=http://ports.ubuntu.com/ubuntu-ports/
 keyring=ubuntu-keyring
-suite=trusty
+suite=precise
 components=main restricted multiverse universe
 }}}
  These packages will be installed on the new root filesystem that we will later copy to the SD card. Feel free to add/remove packages to suit your needs; however, you can always use {{{apt-get}}} later to add/remove the packages listed here.
 
- 1. Create the root filesystem in the directory given in {{{trusty.conf}}}:
+ 1. Create the root filesystem in the directory given in {{{ubuntu.conf}}}:
  {{{
 # host
-sudo multistrap -f trusty.conf 
+sudo multistrap -f ubuntu.conf 
 }}}
 
  1. Copy the QEMU ARM emulator into the new root filesystem so that it is on the path once we {{{chroot}}} to {{{~/gumstix/rootfs}}}:
@@ -154,14 +154,12 @@ sudo cp /usr/bin/qemu-arm-static ~/gumstix/rootfs/usr/bin/
 sudo mount -o bind /dev ~/gumstix/rootfs/dev
 sudo chroot ~/gumstix/rootfs /bin/bash
 }}}
+
  1. Finish setting up packages:
  {{{
 # gumstix-chroot
-dpkg --configure -a
-}}}
- * {{{ifupdown}}} may fail to configure. Just run {{{dpkg}}} again:
- {{{
-# gumstix-chroot
+/var/lib/dpkg/info/dash.preinst install
+sudo ln -s /usr/lib/insserv/insserv /sbin/insserv
 dpkg --configure -a
 }}}
 
@@ -174,16 +172,9 @@ passwd
  1. Add a user and (if desired) give it sudo permissions
  {{{
 # gumstix-chroot
-adduser mituser
-printf "mituser       ALL=(ALL) ALL" >> /etc/sudoers
+adduser gobysoft
+printf "gobysoft      ALL=(ALL) ALL" >> /etc/sudoers
 }}}
-
- 1. Configure locales for your language(s). I'm assuming you're US English (en_US.UTF-8); if not, choose other locales.
- {{{
-# gumstix-chroot
-dpkg-reconfigure locales
-}}}
- (136 is en_US.UTF-8, probably set this to default)
 
  1. Add a DNS server (Google is good)
  {{{
@@ -252,6 +243,10 @@ proc            /proc           proc    defaults        0       0
 
  1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
  1. Type "exit" or Ctrl-C from the chroot'd bash.
+ 1. Unmount the bind mounted dev
+ {{{
+sudo umount ~/gumstix/rootfs/dev
+}}}
 
 <<Anchor(CopyOverRootFs)>>
 === Copy over the root filesystem and boot the Gumstix ===
@@ -263,6 +258,13 @@ cd ~/gumstix/rootfs
 sudo rsync -aP . /media/rootfs/
 }}}
  In the future, if you make changes to the rootfs on the host computer that you can to propagate to the SD card, simply run this command again. Run it with source and destination reversed to update the host computer rootfs if you make changes directly on the SD card. 
+ 
+ 1. Install the kernel modules
+ {{{
+#host
+cd /media/rootfs/
+tar xfJ modules.tar.xz
+}}}
 
  1. Unmount the SD card partitions:
  {{{ 
@@ -284,124 +286,3 @@ picocom /dev/ttyUSB0 -b 115200
 # gumstix
 sudo apt-get install openssh-server
 }}}
-
-== Cross Compiling ==
-
-Native compilation of c++ code on the gumstix can be quite slow, but it's not difficult to setup cross compilation.  
-
-=== Install the Cross Compiler ===
-
-On your development machine, or wherever you would like the cross compiler to run, add the emdebian squeeze main repository to your apt sources list (something like /etc/apt/sources.list):
- {{{ 
-deb http://www.emdebian.org/debian squeeze main
-}}}
-
-Install aptitude if you don't already have it.  Update your package list and install the emdebian version of g++-4.4-arm-linux-gnueabi (currently 4.4.5-8).  The ubuntu version may have some issues, so we download the emdebian version just to be safe.  
-
- {{{ 
-aptitude update
-sudo aptitude install g++-4.4-arm-linux-gnueabi=4.4.5-8
-}}}
-
-Aptitude will probably list a number of unresolved dependencies such as gcc-4.4-arm-linux-gnueabi=4.4.5-8.  Accept the solution that installs the emdebian version of these packages (this was the second solution in my case).  You should be able to use synaptic package manager or similar to do this as well.  
-
-=== Setting up DistCC ===
-
-[[http://code.google.com/p/distcc/|Distcc]] let's us cross compile without having to worry about any differences between the gumstix and your host machine.  Distcc can operate in two modes - standard and pump.  In its standard mode distcc only does compilation remotely while preprocessing and linking is performed locally.  In pump mode, header files are also distributed so that preprocessing can be done remotely as well.  
-
-We'll need to install distcc on both the client (the gumstix) and the host (the computer you want running the cross compiler).  On your host computer this should be as easy as installing the distcc package.  
-
-{{{
-sudo apt-get install distcc
-}}}
-
-Once you've done this add the following two symlinks:
-
-{{{
-cd /usr/lib/distcc
-sudo ln -s `which distcc` arm-linux-gnueabi-gcc-4.4
-sudo ln -s `which distcc` arm-linux-gnueabi-g++-4.4
-}}}
-
-Now to install on the gumstix.  If only using standard mode then you can just install the distcc package here as well.  The distcc-pump package seems to have a python dependency issue though so you'll need to build from source to be able to use it.  Just download the most recent tarball from the distcc website and following their instructions for building and installing.  After it's done you should have a bunch of symlinks in /usr/lib/distcc including arm-linux-gnueabi-g++-4.4 -> distcc and arm-linux-gnueabi-gcc-4.4 -> distcc.  
-
-To use distcc in a cmake project such as goby or moos you'll need to tell cmake to use distcc.  One way to do this is using cmake-curses-gui.  Use advanced mode to set the c and c++ compilers to /usr/lib/distcc/arm-linux-gnueabi-gcc-4.4 and /usr/lib/distcc/arm-linux-gnueabi-g++-4.4.  
-
-Start the distcc daemon on your host machine with appropriate allows.  The following will allow any machine with a 192.168.1.x ip address to connect.  
-
-{{{
-distccd --daemon --allow '192.168.1.0/24'
-}}}
-
-On the gumstix start distcc in standard mode after providing it the host machine's ip address.  
-
-{{{
-DISTCC_HOSTS=192.168.1.100 make -j4
-}}}
-
-Or to use pump mode: (pump may also be named distcc-pump)
-
-{{{
-DISTCC_POTENTIAL_HOSTS=192.168.1.100 pump make -j4
-}}}
-
-Since linking is still performed locally on the gumstix you probably won't get much benefit past 4 jobs.  Distcc-pump will be faster than plain distcc, but sometimes has trouble finding all the necessary includes for certain projects (including Goby).  
-
-If you're using Ubuntu 12.04 to compile for Debian squeeze, you'll need to "apt-pin" the arm packages for Debian squeeze. Use {{{/etc/apt/preferences}}}:
-{{{
-Package: *-4.4-arm-linux-gnueabi* *-4.4-dev-armel-cross
-Pin: release a=stable
-Pin-Priority: 1100
-}}}
-
-And add {{{/etc/apt/sources.list.d/emdebian.list}}}:
-{{{
-deb http://www.emdebian.org/debian/ squeeze main
-}}}
-
-
-== Troubleshooting ==
-
- * Problem (library package in Emdebian (-em1) but dev package only in Debian): 
- {{{
-Some packages could not be installed. This may mean that you have
-requested an impossible situation or if you are using the unstable
-distribution that some required packages have not yet been created
-or been moved out of Incoming.
-The following information may help to resolve the situation:
-
-The following packages have unmet dependencies:
- libcrypto++-dev : Depends: libcrypto++8 (= 5.6.0-6) but 5.6.0-6em1 is to be installed
-}}}
- 
- Solution: Use {{{aptitude}}} instead of {{{apt-get}}}. Usually the second solution will properly "downgrade" the lib package to the Debian version so the Debian dev package can be installed.
- {{{
-apt-get install aptitude
-aptitude install libcrypto++-dev
-}}}
-
- Alternative solution (force Debian version to be installed):
-
- {{{ 
-apt-get install libcrypto++8=5.6.0-6
-}}}
-
- * Problem (gumstix-chroot has no hardware entropy for ssh, etc.)
- {{{
-Fatal: no entropy gathering module detected
-}}}
-
- Solution (bind your real /dev to the chroot /dev so the chroot can see the real /dev/random, etc)
- {{{
-# host
-sudo mount -o bind /dev /media/rootfs/dev
-}}}
-
-
- When you're done, remember to 
-
- {{{
-# host
-sudo umount /media/rootfs/dev
-}}}
- before removing the SD card.
