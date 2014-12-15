@@ -1,4 +1,4 @@
-This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
+This walk-through teaches you how to set up Ubuntu 14.04 on an embedded ARM computer, the Gumstix OveroSTORM. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to InstallFromSource. Please make any changes or corrections to this document ([[GobyHome|create a wiki account|&action=newaccount]] first if you don't have one).
 
 === Conventions ===
 
@@ -29,25 +29,23 @@ ls *
 
 === Other useful websites ===
 
- * http://paul-strefling.blogspot.com/2011/06/installing-debian-on-gumstix-overo.html: These instructions are adapted from this post on the blog Necessarily Complicated. Many thanks to that post and you may find it helpful as well.
  * http://www.gumstix.org: Official Gumstix Software Page
  * http://wiki.gumstix.org/index.php?title=Main_Page: Gumstix User Wiki
 
-
 === Hardware you need ===
 
- * A computer, the ''host'', capable of running Debian. Using a virtual machine is discouraged, especially if this is your first time.
- * A [[https://www.gumstix.com/store/index.php?cPath=33|Gumstix Overo COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi expansion board and Overo "Water", which is sold separately or as a [[https://www.gumstix.com/store/product_info.php?products_id=251|kit]].
- * A micro-SDHC card. I'm using a [[http://www.amazon.com/Transcend-microSDHC-TS32GUSDHC4E-Frustration-Free-Packaging/dp/B0056TYX8U/ref=sr_1_1?ie=UTF8&qid=1320772984&sr=8-1|Transcend 32GB]] card, which is the largest available size in SDHC.
+ * A computer, the ''host'', capable of running Ubuntu. Using a virtual machine is discouraged, especially if this is your first time.
+ * A [[https://store.gumstix.com/index.php/category/33/|Gumstix Overo STORM COM]] and [[https://www.gumstix.com/store/index.php?cPath=40|expansion board]]. I'm using the Tobi and Thumbo expansion boards and Overo "WaterSTORM."
+ * A micro-SDHC card. I'm using a [[http://smile.amazon.com/dp/B00IVPU6AU|Samsung Pro 32GB]] card.
  * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
- * Official Gumstix bootloaders and kernel (2.6.39) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]]. If you prefer to compile your own kernel (e.g. to use the power management features described in [[http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html|Sakoman's blog]], see CompileGumstixKernel.
- * Debian 6 ''squeeze'' which was the ''stable'' release at the time of this writing. The architecture is ''[[http://wiki.debian.org/ArmEabiPort|armel]]''. We'll be making use of the [[http://www.emdebian.org/|Emdebian]] ''grip'' distribution which provides some tools and a subset of packages adapted from ''squeeze'' to use less disk space. We'll also be getting some packages from the main ''squeeze'' repository as well.
+ * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.bin]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/whoi-3.2|Linux 3.2]] and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
+ * Ubuntu 14.04 ''trusty'' which was the long term support (LTS) release at the time of this writing. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''. 
 
 === Setup: Host ===
 
-I'm using Ubuntu 12.04 as the host machine distribution. You need to use a new Debian or Debian-derivative (Ubuntu, Mint, etc.) as your host. Older versions of multistrap seem to broken, such as the one packaged with Ubuntu 10.04. If necessary, you can safely manually install a newer multistrap (e.g. http://packages.ubuntu.com/oneiric/multistrap) because it has minimal dependencies.
+I'm using Ubuntu 14.04 as the host machine distribution. You need to use a 14.04 or newer Ubuntu machine as your host. 
 
 Required packages:
 
