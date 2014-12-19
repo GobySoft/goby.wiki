@@ -167,6 +167,7 @@ dpkg --configure -a
  {{{
 # gumstix-chroot
 mv /var/run /var/run2
+mkdir /var/run
 dpkg --configure -a
 }}}
 
