@@ -202,7 +202,14 @@ iface eth0 inet static
 address 192.168.0.20
 netmask 255.255.255.0
 gateway 192.168.0.1
+
+// optional usb
+auto usb0
+iface usb0 inet dhcp
+
 }}}
+
+
 
  1. Restart networking to apply the new interface {{{eth0}}}
  {{{
