@@ -221,10 +221,19 @@ printf "gambero" > /etc/hostname
 printf "127.0.0.1   gambero\n" >> /etc/hosts
 }}}
 
- 1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2)
+ 1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2). Add a file called "/etc/init/ttyO2.conf" with the following contents:
  {{{ 
 # gumstix-chroot
-printf "T0:2345:respawn:/sbin/getty -L 115200 ttyO2 vt102\n" >> /etc/inittab
+# ttyS0 - getty
+#
+# This service maintains a getty on ttyS0 from the point the system is
+# started until it is shut down again.
+
+start on stopped rc or RUNLEVEL=[12345]
+stop on runlevel [!12345]
+
+respawn
+exec /sbin/getty -L 115200 ttyO2 vt102
 }}}
 
  1. Add a proc filesystem (http://en.wikipedia.org/wiki/Procfs) to fstab 
