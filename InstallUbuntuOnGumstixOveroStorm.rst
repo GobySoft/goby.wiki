@@ -263,7 +263,7 @@ sudo rsync -aP . /media/rootfs/
  {{{
 #host
 cd /media/rootfs/
-tar xfJ modules.tar.xz
+sudo tar xfJ /path/to/modules.tar.xz
 }}}
 
  1. Unmount the SD card partitions:
