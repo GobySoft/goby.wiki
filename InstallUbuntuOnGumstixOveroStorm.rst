@@ -162,6 +162,13 @@ sudo chroot ~/gumstix/rootfs /bin/bash
 ln -s /usr/lib/insserv/insserv /sbin/insserv
 dpkg --configure -a
 }}}
+ 
+ 1. base-files may fail to configure. If it does, try the following
+ {{{
+# gumstix-chroot
+mv /var/run /var/run2
+dpkg --configure -a
+}}}
 
  1. Set the root user password
  {{{
