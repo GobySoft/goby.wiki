@@ -159,7 +159,7 @@ sudo chroot ~/gumstix/rootfs /bin/bash
  {{{
 # gumstix-chroot
 /var/lib/dpkg/info/dash.preinst install
-sudo ln -s /usr/lib/insserv/insserv /sbin/insserv
+ln -s /usr/lib/insserv/insserv /sbin/insserv
 dpkg --configure -a
 }}}
 
