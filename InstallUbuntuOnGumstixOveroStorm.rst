@@ -265,6 +265,14 @@ proc            /proc           proc    defaults        0       0
 
 }}}
 
+ 1. If you are using a "STORM" board, these are not stable at 1GHz using Linux 3.2 (non-"STORM" boards can skip this step). To avoid this problem, underclock the CPU. To do this, in /etc/init.d/cpufrequtils, set:
+ {{{
+ENABLE="true"
+GOVERNOR="conservative"
+MAX_SPEED="800000"
+MIN_SPEED="0"
+}}}
+
  1. Do anything else you want to do in the chroot environment, such as installing Goby: InstallFromSource. Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
  1. Type "exit" or Ctrl-C from the chroot'd bash.
  1. Unmount the bind mounted dev
