@@ -40,7 +40,7 @@ ls *
  * An SDHC reader (some SD readers do not read SDHC cards).
 === Software we will install ===
 
- * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.img]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/whoi-3.2|Linux 3.2]] and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
+ * Gumstix bootloaders and kernel (3.2) image:  [[attachment:MLO]], [[attachment:u-boot.img]], [[attachment:uImage]], [[attachment:modules.tar.xz]], [[attachment:kernel-config]]. I built these images from the repositories: [[https://github.com/tsaubergine/linux/tree/tes-omap-3.2|Linux 3.2]] (commit 7d06c6e) and [[https://github.com/tsaubergine/u-boot/tree/v2014.07-wip|u-boot 2014-07]]. If you prefer to compile your own kernel, see CompileGumstixKernel.
  * Ubuntu 12.04 ''precise'' which was the long term support (LTS) release compatible with Linux 3.2. The architecture is ''[[https://wiki.debian.org/ArmHardFloatPort|armhf]]''. 
 
 === Setup: Host ===
