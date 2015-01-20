@@ -77,7 +77,7 @@ When you're done, let the SD card partitions automount by removing the card and 
 
 === Copy the Gumstix Bootloader and Kernel ===
 
-Download the relevant boot files (which are attached to this page, originally compiled from https://github.com/tsaubergine/linux/tree/whoi-3.2 and https://github.com/tsaubergine/u-boot/tree/v2014.07-wip):
+Download the relevant boot files (which are attached to this page):
 
  * a x-loader binary image i.e MLO [[attachment:MLO]]
  * a u-boot bootloader binary image i.e. u-boot.img, [[attachment:u-boot.img]]
