@@ -238,8 +238,7 @@ printf "127.0.0.1   gambero\n" >> /etc/hosts
 
  1. Add a tty (console) on the appropriate serial port (ttyO2 for the Tobi board for this kernel version; older kernels used ttyS2). Add a file called "/etc/init/ttyO2.conf" with the following contents:
  {{{ 
-# gumstix-chroot
-# ttyS0 - getty
+# tty02 - getty
 #
 # This service maintains a getty on ttyS0 from the point the system is
 # started until it is shut down again.
