@@ -24,7 +24,7 @@
 || 32-35 || Unassigned || ||
 || 36-39 || Scientific Systems Company, Inc. (SSCI) || ||
 || 40-43 || Unassigned || ||
-|| 44-47 || Unassigned || ||
+|| 44-47 || Phoenix International || ||
 || 48-51 || Unassigned || ||
 || 52-55 || Unassigned || ||
 || 56-59 || Unassigned || ||
@@ -51,5 +51,6 @@
 || 0x1CFF || Bluefin Robotics || DCCL Metadata (DCCL ID next bytes) followed by Binary until end-of-data (determined out of band) ||
 || 7424-9215 || Unassigned || ||
 || 9216-9471 (0x24XX) || Scientific Systems Company, Inc. (SSCI) || ||
-|| 9472-16384 || Unassigned || ||
+|| 9472-11263 || Unassigned || ||
+|| 11263-11519 (0x2CXX) || Phoenix International || ||
 || 16384-32767 || Unassigned || ||
