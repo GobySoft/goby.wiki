@@ -38,6 +38,8 @@
 || 513 || Goby/DCCL || goby.acomms.protobuf.ModemDriverStatus ||
 || 514 || Goby/DCCL || goby.acomms.protobuf.RouteCommand ||
 || 515 || Goby/DCCL || micromodem.protobuf.HardwareControlCommand ||
+|| 516 || Goby/DCCL || goby.acomms.protobuf.TimeUpdateRequest ||
+|| 517 || Goby/DCCL || goby.acomms.protobuf.TimeUpdateResponse ||
 || 5120-5375 (0x14XX) || MIT LAMSS || ||
 || 5120 || MIT LAMSS ||  MSTiffPiece  ||
 || 5121 || MIT LAMSS ||  MSTiffImageRequest ||
