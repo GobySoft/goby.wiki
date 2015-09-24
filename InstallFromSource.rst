@@ -3,7 +3,7 @@ These instructions are for installing Goby from source code for developers, user
 
 === Get Code ===
 
-Please download or checkout the code using bazaar. Currently, version 2.0 is the preferred stable series for new projects.
+Please download or checkout the code using bazaar. Currently, version 2.1 is the preferred stable series for new projects.
 
 ==== Download ====
 
@@ -24,7 +24,7 @@ Please note that this code is likely to contain bugs.
  * Check out a branch of the goby project:
   * Read-only:
   {{{
-bzr checkout lp:goby/2.0
+bzr checkout lp:goby/2.1
   }}}
   (Please note that the following message that is displayed by bzr is ''not'' an error, as you are only attempting to gain read access to goby (not write): {{{You have not informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".}}} )
   * Read / write (developers of goby):
@@ -42,7 +42,8 @@ bzr checkout lp:goby
 === Configure, Compile, and Install ===
 Goby uses [[http://www.cmake.org/|CMake]] to configure its build environment. If you are comfortable using {{{cmake}}}, go ahead and use it as normal. If you have never used CMake, you can build Goby using the provided scripts as explained in this section:
 
- * Satisfy third-party library dependences (boost, etc.):
+ * Install DCCL3: See http://libdccl.org/
+ * Satisfy additional third-party library dependences (boost, etc.):
   * Ubuntu: 
   {{{
 cd goby; sudo ./DEPENDENCIES ubuntu
