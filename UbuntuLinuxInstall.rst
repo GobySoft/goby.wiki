@@ -11,11 +11,17 @@ sudo apt-get update
 sudo apt-get install libgoby2-dev libgoby2
 }}}
 
-Optional applications (goby_liaison, etc.)
+Optional applications (goby_modemdriver, etc.)
 
 {{{
 sudo apt-get install goby2-apps
 }}}
+
+Optional graphical tools (Goby Liaison)
+{{{
+sudo apt-get install goby2-gui
+}}}
+
 
 Optional [[http://www.robots.ox.ac.uk/~mobile/MOOS/wiki/pmwiki.php|MOOS]] Applications (pAcommsHandler, etc)
 
