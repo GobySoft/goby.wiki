@@ -2,7 +2,7 @@
 
 Use this version of Goby for new projects.
 
-If you are using Ubuntu older than 10.04, please see InstallFromSource.
+If you are using Ubuntu that is not a current LTS release, please see InstallFromSource.
 
 Developer libraries:
 {{{
