@@ -6,6 +6,7 @@ If you are using Ubuntu that is not a current LTS release, please see InstallFro
 
 Developer libraries:
 {{{
+sudo add-apt-repository ppa:dccl-dev/ppa
 sudo add-apt-repository ppa:goby-dev/ppa
 sudo apt-get update
 sudo apt-get install libgoby2-dev libgoby2
