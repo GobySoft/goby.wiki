@@ -13,7 +13,7 @@
 || 7 || Goby || goby.acomms.protobuf.!FileFragment ||
 || 8 || Goby || goby.acomms.protobuf.!TransferRequest ||
 || 9 || Goby || goby.acomms.protobuf.!TransferResponse ||
-|| 10 || Goby || micromodem.protobuf.!MMApplicationAck ||
+|| 10 || Goby || micromodem.protobuf.MMApplicationAck ||
 || 11-15 || Goby / DCCL || Reserved ||
 || 16-19 || Unassigned || ||
 || 20 || MIT LAMSS || !LamssStatus ||
