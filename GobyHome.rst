@@ -23,11 +23,10 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * ThirdParty: list of open source projects used in Goby.
 
 === Other Goby Sites ===
- * {{attachment:launchpad.png|Launchpad Logo}} Home page (download or checkout code, bug tracking, answers)
-   . https://launchpad.net/goby
+ * {{attachment:github.png|Github Logo}} Home page (download or checkout code, bug/issue tracking)
+   . https://github.com/GobySoft/goby
  * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
-   . http://gobysoft.org/doc/2.0
-   . http://gobysoft.org/doc/1.1
+   . http://gobysoft.org/doc/2.1
  * {{attachment:moin.png|MoinMoin Logo}} Wiki
    . http://gobysoft.org/wiki
  * {{attachment:mailman.png|Mailman Logo}} Mailing list
@@ -42,7 +41,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 
 === Contributing to the Wiki ===
 
-You are welcome to contribute your knowledge here. Unfortunately, we have a significant problem with spam. To avoid spammers, '''we ask you to please email gobysoft@gmail.com asking to have an account created''' and we will get back to you quickly with your credentials. Many apologies for the inconvenience.
+You are welcome to contribute your knowledge here. Unfortunately, we have a significant problem with spam. To avoid spammers, '''we ask you to please email toby@gobysoft.org asking to have an account created''' and we will get back to you quickly with your credentials. Many apologies for the inconvenience.
 
 
 === Who we are ===
