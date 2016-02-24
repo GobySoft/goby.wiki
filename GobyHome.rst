@@ -46,4 +46,4 @@ You are welcome to contribute your knowledge here. Unfortunately, we have a sign
 
 === Who we are ===
 
-Goby is developed by GobySoft (https://github.com/GobySoft) and various contributors from the open source marine robotics community. The lead developer is Toby Schneider (https://github.com/tsaubergine)
+Goby is developed by !GobySoft (https://github.com/GobySoft) and various contributors from the open source marine robotics community. The lead developer is Toby Schneider (https://github.com/tsaubergine)
