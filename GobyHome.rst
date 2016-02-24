@@ -23,7 +23,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
  * ThirdParty: list of open source projects used in Goby.
 
 === Other Goby Sites ===
- * {{attachment:github.png|Github Logo}} Home page (download or checkout code, bug/issue tracking)
+ * {{attachment:github.png|Github Logo}} Github source code page (download or checkout code, bug/issue tracking)
    . https://github.com/GobySoft/goby
  * {{attachment:paper.png|Chinese for Paper}} Documentation (including Doxygen)
    . http://gobysoft.org/doc/2.1
