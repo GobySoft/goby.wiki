@@ -4,6 +4,9 @@ Most Useful:
  * DcclIdTable
  * MicroModemRates
 
+Goby3:
+ * Goby3Sketches
+
 Miscellaneous:
  * MicroModemDriverDataFlow
  * ToDoForV1
