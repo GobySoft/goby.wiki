@@ -10,8 +10,8 @@ Related pages
 
 These pages are linked in-text, but also provided here for easy reference:
 
--   [MCCIWireProtocol](..%20_wire%20protocol:%20../MCCIWireProtocol)
--   [MCCIDistributionSchema](..%20_distribution%20schema:%20../MCCIDistributionSchema)
+-   [MCCIWireProtocol](../MCCIWireProtocol)
+-   [MCCIDistributionSchema](../MCCIDistributionSchema)
 -   [MCCIServerOperation](../MCCIServerOperation)
 
 Motivation
