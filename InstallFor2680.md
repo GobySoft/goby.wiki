@@ -32,11 +32,8 @@ Linux (Ubuntu)
 
         sudo add-apt-repository ppa:goby-dev/ppa
         sudo add-apt-repository ppa:tes/lamss-moos10
-
-\#.
-
->     sudo apt-get update -qq
->     sudo apt-get build-dep goby2
+        sudo apt-get update -qq
+        sudo apt-get build-dep goby2
 
 1.  Go to the [All](InstallFor2680#All) section below and complete the steps described there.
 
