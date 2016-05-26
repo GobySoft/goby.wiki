@@ -255,7 +255,7 @@ We will use [multistrap](http://wiki.debian.org/Multistrap) to create a bootable
         # bbb-chroot
         printf "T0:23:respawn:/sbin/getty -L ttyO0 115200 vt102\n" >> /etc/inittab
 
-18. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](../InstallFromSource). Your host computer (even running QEMU) is likely much faster than the BBB itself.
+18. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](InstallFromSource). Your host computer (even running QEMU) is likely much faster than the BBB itself.
 19. Unmount proc and dev
     -   `umount proc`
     -   `umount dev`

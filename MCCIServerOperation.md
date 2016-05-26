@@ -1,7 +1,7 @@
 MCCI: Server Operation
 ======================
 
-The [MCCI](../MCCIDesignNotes) server is the broker of all inter-client communication, including cases of inter-node communication.
+The [MCCI](MCCIDesignNotes) server is the broker of all inter-client communication, including cases of inter-node communication.
 
 Bootup
 ------
@@ -12,13 +12,13 @@ TBD: the order of these steps
     1.  Node Address
     2.  Soft limit on clients' requests timeouts (must be communicated on client-server handshake)
     3.  Retention timeout for foreign data (how long the server caches incoming foreign data -- may not be necessary, and 10 seconds would be on the high side of this value)
-    4.  [Distribution Schema](../MCCIDistributionSchema) to use
-    5.  [Distribution Policy](../MCCIDistributionPolicy) to use
+    4.  [Distribution Schema](MCCIDistributionSchema) to use
+    5.  [Distribution Policy](MCCIDistributionPolicy) to use
 
-2.  The [Distribution Schema](../MCCIDistributionSchema) is loaded
+2.  The [Distribution Schema](MCCIDistributionSchema) is loaded
     1.  the SHA-1 of the distribution schema is calculated
 
-3.  The [Distribution Policy](../MCCIDistributionPolicy) is loaded
+3.  The [Distribution Policy](MCCIDistributionPolicy) is loaded
 
 Client Connection
 -----------------
@@ -28,7 +28,7 @@ TBD
 Accepting and Processing Requests
 ---------------------------------
 
-Without outstanding requests, the server does nothing; it would ignore every [data packet](../MCCIWireProtocol) sent to it.
+Without outstanding requests, the server does nothing; it would ignore every [data packet](MCCIWireProtocol) sent to it.
 
 *Note: the following algorithm might be better implemented as threads and scheduling, but it is presented as iteration in python for simple if/then/else clarity*
 

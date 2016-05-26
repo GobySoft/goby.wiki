@@ -53,7 +53,7 @@ See unit tests (goby/2.0/src/test/acomms/amac\*) and examples (goby/2.0/share/ex
 
 ### Global option extension for Goby
 
-Reworked dccl and queue options extensions to use a single embedded message field for each type of option extension (DCCLFieldOptions / [QueueFieldOptions](../QueueFieldOptions) for field option extensions, DCCLMessageOptions/QueueMessageOptions for message option extensions).
+Reworked dccl and queue options extensions to use a single embedded message field for each type of option extension (DCCLFieldOptions / [QueueFieldOptions](QueueFieldOptions) for field option extensions, DCCLMessageOptions/QueueMessageOptions for message option extensions).
 
 This reduces the number of option extensions taken by Goby to one, instead of a potentially large number and makes only minor syntactical changes. This allows Goby to "play nicely" with other users of Google Protocol Buffers option extensions (see discussion under "Custom Options" at <http://code.google.com/apis/protocolbuffers/docs/proto.html#options>).
 

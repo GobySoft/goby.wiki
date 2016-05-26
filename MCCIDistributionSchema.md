@@ -8,7 +8,7 @@ Motivation
 
 ### Efficiency
 
-The single greatest reason for a distribution schema is to save bandwidth and processing time. Rather than using variable-length strings, fixed-length integer IDs are sent in [messages](../MCCIWireProtocol) and converted to their string equivalents when needed for logging or debugging.
+The single greatest reason for a distribution schema is to save bandwidth and processing time. Rather than using variable-length strings, fixed-length integer IDs are sent in [messages](MCCIWireProtocol) and converted to their string equivalents when needed for logging or debugging.
 
 Rather than compute variable names into integers on a per-host basis, we ensure the same name-to-ID mapping on all vehicles by specifying it in advance and placing that exact schema on all vehicles. (It is reasonable to assume that the set of data names understood by a system of vehicles can be agreed upon before deployment.)
 

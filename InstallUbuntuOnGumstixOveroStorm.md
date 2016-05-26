@@ -1,6 +1,6 @@
 ## **This page is out-of-date and is only kept here for reference. I would suggest using <https://github.com/gumstix/live-build> for new images.**
 
-This walk-through teaches you how to set up Ubuntu 12.04 on an embedded ARM computer, the Gumstix OveroSTORM. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to [InstallFromSource](../InstallFromSource). Please make any changes or corrections to this document ([create a wiki account](../GobyHome) first if you don't have one).
+This walk-through teaches you how to set up Ubuntu 12.04 on an embedded ARM computer, the Gumstix OveroSTORM. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to [InstallFromSource](InstallFromSource). Please make any changes or corrections to this document ([create a wiki account](GobyHome) first if you don't have one).
 
 Conventions
 ===========
@@ -46,7 +46,7 @@ Hardware you need
 Software we will install
 ========================
 
--   Gumstix bootloaders and kernel (3.2) image. I built these images from the repositories: [Linux 3.2](https://github.com/tsaubergine/linux/tree/tes-omap-3.2) (commit 7d06c6e) and [u-boot 2014-07](https://github.com/tsaubergine/u-boot/tree/v2014.07-wip). If you prefer to compile your own kernel, see [CompileGumstixKernel](../CompileGumstixKernel]].
+-   Gumstix bootloaders and kernel (3.2) image. I built these images from the repositories: [Linux 3.2](https://github.com/tsaubergine/linux/tree/tes-omap-3.2) (commit 7d06c6e) and [u-boot 2014-07](https://github.com/tsaubergine/u-boot/tree/v2014.07-wip). If you prefer to compile your own kernel, see [CompileGumstixKernel](CompileGumstixKernel]].
 -   Ubuntu 12.04 *precise* which was the long term support (LTS) release compatible with Linux 3.2. The architecture is [armhf](https://wiki.debian.org/ArmHardFloatPort).
 
 Setup: Host
@@ -255,7 +255,7 @@ We will use [multistrap](http://wiki.debian.org/Multistrap) to create a bootable
         MAX_SPEED="800000"
         MIN_SPEED="0"
 
-19. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](../InstallFromSource). Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
+19. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](InstallFromSource). Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
 20. Type "exit" or Ctrl-C from the chroot'd bash.
 21. Unmount the bind mounted dev
 

@@ -10,9 +10,9 @@ Related pages
 
 These pages are linked in-text, but also provided here for easy reference:
 
--   [MCCIWireProtocol](../MCCIWireProtocol)
--   [MCCIDistributionSchema](../MCCIDistributionSchema)
--   [MCCIServerOperation](../MCCIServerOperation)
+-   [MCCIWireProtocol](MCCIWireProtocol)
+-   [MCCIDistributionSchema](MCCIDistributionSchema)
+-   [MCCIServerOperation](MCCIServerOperation)
 
 Motivation
 ----------
@@ -54,8 +54,8 @@ The server exerts no control over which clients might update a given variable, h
 MCCI will integrate with all communications technologies currently used by AUVs
 
 -   acoustic modems, via existing Goby libraries
--   radio ethernet ([FreeWave](../FreeWave))
--   [WiFi](../WiFi)
+-   radio ethernet ([FreeWave](FreeWave))
+-   [WiFi](WiFi)
 -   Iridium
 
 Design Goals

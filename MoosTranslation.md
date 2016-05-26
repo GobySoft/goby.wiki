@@ -68,7 +68,7 @@ Steps to use pTranslator/pAcommsHandler:
         > }
 
     2.  1 or more `create` directive(s): defines how to assemble the protobuf message. You can use multiple creates, which are all merged to create the final (single) protobuf message. For both `create` and `publish` you currently have 5 parse/serialize techniques:
-        1.  TECHNIQUE\_PROTOBUF\_TEXT\_FORMAT: exactly the same as if you used the Google [TextFormat](../TextFormat) class: <https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.text_format>.
+        1.  TECHNIQUE\_PROTOBUF\_TEXT\_FORMAT: exactly the same as if you used the Google [TextFormat](TextFormat) class: <https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.text_format>.
         2.  TECHNIQUE\_PROTOBUF\_NATIVE\_ENCODED: exactly the same as if you used the default binary Google encoding (binary), represented as a byte string. This tends to break the MOOS tools that assume strings are ASCII / UTF-8. I'm not even sure MOOS can handle transporting this correctly.
         3.  TECHNIQUE\_COMMA\_SEPARATED\_KEY\_EQUALS\_VALUE\_PAIRS: all fields represented as key1=value1,key2=value2,... Messages with submessages flattened and the keys assembled by concatenation separated with "\_". This is similar to the existing "NODE\_REPORT" variable.
         4.  TECHNIQUE\_FORMAT: sort of like printf / scanf, except instead of typed directives (e.g. %d), I use numeric directives that correspond the protobuf message field id (e.g. foobar=%2%). Submessages can be referenced using ":" (e.g. %5:1%, where field 5 is a Message), repeated fields can be referenced using "." (e.g. %7.1%, where field 7 is repeated). Note the ending % on each directive, which is different than printf.

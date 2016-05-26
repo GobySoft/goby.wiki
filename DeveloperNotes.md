@@ -2,28 +2,28 @@ This page is for various developer notes. For example, the explanation of some a
 
 Most Useful:
 
--   [DcclIdTable](../DcclIdTable)
--   [MicroModemRates](../MicroModemRates)
+-   [DcclIdTable](DcclIdTable)
+-   [MicroModemRates](MicroModemRates)
 
 Goby3:
 
--   [Goby3Sketches](../Goby3Sketches)
+-   [Goby3Sketches](Goby3Sketches)
 
 Miscellaneous:
 
--   [MicroModemDriverDataFlow](../MicroModemDriverDataFlow)
--   [ToDoForV1](../ToDoForV1)
--   [ToDoBeforeV2Release](../ToDoBeforeV2Release)
--   [ToDoBeforeDcclV3Release](../ToDoBeforeDcclV3Release)
--   [PostCaptureMerge](../PostCaptureMerge)
--   [BuildingDebianPackages](../BuildingDebianPackages)
--   [FrontSeatInterface](../FrontSeatInterface)
+-   [MicroModemDriverDataFlow](MicroModemDriverDataFlow)
+-   [ToDoForV1](ToDoForV1)
+-   [ToDoBeforeV2Release](ToDoBeforeV2Release)
+-   [ToDoBeforeDcclV3Release](ToDoBeforeDcclV3Release)
+-   [PostCaptureMerge](PostCaptureMerge)
+-   [BuildingDebianPackages](BuildingDebianPackages)
+-   [FrontSeatInterface](FrontSeatInterface)
 
 MOOS:
 
--   [MoosTranslation](../MoosTranslation)
+-   [MoosTranslation](MoosTranslation)
 
 Data Distribution
 
--   [MCCIDesignNotes](../MCCIDesignNotes)
+-   [MCCIDesignNotes](MCCIDesignNotes)
 

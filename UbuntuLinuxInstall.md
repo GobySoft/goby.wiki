@@ -3,7 +3,7 @@ Stable Series (Version 2.1)
 
 Use this version of Goby for new projects.
 
-If you are using Ubuntu that is not a current LTS release, please see [InstallFromSource](../InstallFromSource).
+If you are using Ubuntu that is not a current LTS release, please see [InstallFromSource](InstallFromSource).
 
 Developer libraries:
 
@@ -31,4 +31,4 @@ Optional unit tests:
 Install from source
 ===================
 
-For other ways to access Goby (via version control software, from source, etc.) see [InstallFromSource](../InstallFromSource)
+For other ways to access Goby (via version control software, from source, etc.) see [InstallFromSource](InstallFromSource)

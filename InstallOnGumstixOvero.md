@@ -1,6 +1,6 @@
 ## **This page is out-of-date and is only kept here for reference. I would suggest using <https://github.com/gumstix/live-build> for new images.**
 
-This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to [InstallFromSource](../InstallFromSource). Please make any changes or corrections to this document ([create a wiki account](../GobyHome) first if you don't have one).
+This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to [InstallFromSource](InstallFromSource). Please make any changes or corrections to this document ([create a wiki account](GobyHome) first if you don't have one).
 
 Conventions
 ===========
@@ -47,7 +47,7 @@ Hardware you need
 Software we will install
 ========================
 
--   Official Gumstix bootloaders and kernel (2.6.39) image. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](../CompileGumstixKernel]].
+-   Official Gumstix bootloaders and kernel (2.6.39) image. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](CompileGumstixKernel]].
 -   Debian 6 *squeeze* which was the *stable* release at the time of this writing. The architecture is [armel](http://wiki.debian.org/ArmEabiPort). We'll be making use of the [Emdebian](http://www.emdebian.org/) *grip* distribution which provides some tools and a subset of packages adapted from *squeeze* to use less disk space. We'll also be getting some packages from the main *squeeze* repository as well.
 
 Setup: Host
@@ -257,7 +257,7 @@ We will use [multistrap](http://wiki.debian.org/Multistrap) to create a bootable
         # <file system> <mount point>   <type>  <options>       <dump>  <pass>
         proc            /proc           proc    defaults        0       0
 
-20. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](../InstallFromSource). Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
+20. Do anything else you want to do in the chroot environment, such as installing Goby: [InstallFromSource](InstallFromSource). Your host computer (even running QEMU) is likely much faster than the Gumstix itself.
 21. Type "exit" or Ctrl-C from the chroot'd bash.
 
 Copy over the root filesystem and boot the Gumstix

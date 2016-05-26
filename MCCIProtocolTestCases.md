@@ -1,7 +1,7 @@
 MCCI: Protocol Test Cases
 =========================
 
-These test cases describe (and verify) the basic [wire protocol](../MCCIWireProtocol) of [MCCI](../MCCIDesignNotes).
+These test cases describe (and verify) the basic [wire protocol](MCCIWireProtocol) of [MCCI](MCCIDesignNotes).
 
 The cases will consider the following topology:
 

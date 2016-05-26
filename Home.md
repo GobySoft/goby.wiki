@@ -12,18 +12,18 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 Contents
 --------
 
--   [WhatIsGoby](../WhatIsGoby): a brief description of what the Goby project contains.
--   [QuickStart](../QuickStart): get started using Goby now.
--   [InstallingGoby](../InstallingGoby): steps for installing Goby on various platforms.
--   [Examples](../Examples): simple snippets of code showing how to use Goby.
--   [AboutTheWiki](../AboutTheWiki): information to help you use this wiki.
+-   [WhatIsGoby](WhatIsGoby): a brief description of what the Goby project contains.
+-   [QuickStart](QuickStart): get started using Goby now.
+-   [InstallingGoby](InstallingGoby): steps for installing Goby on various platforms.
+-   [Examples](Examples): simple snippets of code showing how to use Goby.
+-   [AboutTheWiki](AboutTheWiki): information to help you use this wiki.
 
 Developer
 ---------
 
--   [BluePrints](../BluePrints): details for blueprints registered at <https://blueprints.launchpad.net/goby>
--   [DeveloperNotes](../DeveloperNotes): Assorted informal notes and documentation (for developers).
--   [ThirdParty](../ThirdParty): list of open source projects used in Goby.
+-   [BluePrints](BluePrints): details for blueprints registered at <https://blueprints.launchpad.net/goby>
+-   [DeveloperNotes](DeveloperNotes): Assorted informal notes and documentation (for developers).
+-   [ThirdParty](ThirdParty): list of open source projects used in Goby.
 
 Other Goby Sites
 ----------------

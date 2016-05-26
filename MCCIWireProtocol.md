@@ -1,7 +1,7 @@
 MCCI Wire Protocol
 ==================
 
-Part of [MCCI](../MCCIDesignNotes).
+Part of [MCCI](MCCIDesignNotes).
 
 Motivation
 ----------
@@ -13,7 +13,7 @@ The communications strategy should also be simple and efficient in terms of proc
 Normal Operation
 ----------------
 
-After the system is configured, launched, and running, there are several desired modes to be supported. The currency of this system is named data (**data packets**), originating on a specific server node and having a specific variable name (a.k.a. "queue name", as it is called in [PubSub](../PubSub)). The server assigns revision numbers to each named piece of data, starting from 1 and guaranteed to be increasing contiguously.
+After the system is configured, launched, and running, there are several desired modes to be supported. The currency of this system is named data (**data packets**), originating on a specific server node and having a specific variable name (a.k.a. "queue name", as it is called in [PubSub](PubSub)). The server assigns revision numbers to each named piece of data, starting from 1 and guaranteed to be increasing contiguously.
 
 A **data packet** is organized as follows:
 
@@ -27,7 +27,7 @@ A **data packet** is organized as follows:
 
 
 -   The **Node Address** is similar to an IP address. It uniquely identifies the MCCI server -- each MCCI server in the system of autonomous vehicles must have a distinct address. The value of 0 is a special case, indicating the "localhost" MCCI server.
--   The **Variable ID** represents the name of the data (a string) according to its entry in the [Distribution Schema](../MCCIDistributionSchema).
+-   The **Variable ID** represents the name of the data (a string) according to its entry in the [Distribution Schema](MCCIDistributionSchema).
 -   The **Payload** is the value of the data. *Note that "who published the data" and "when the data was published" are not part of this structure; if they are desired, they must be included as part of the payload and are invisible to MCCI.*
 
 ### Publishing New Data
@@ -66,7 +66,7 @@ All requests for data are sent to a client's own server.
 | Quantity | unsigned integer |
 | Direction | bit |
 
--   The **Timeout** is a timestamp in milliseconds (*IK: Can't use timeout duration, otherwise forwarding the request would result in never-ending timeouts*) specifying the deadline that the server should honor for the request to be fulfilled. (See: [MCCI Server Operation](../MCCIServerOperation)).
+-   The **Timeout** is a timestamp in milliseconds (*IK: Can't use timeout duration, otherwise forwarding the request would result in never-ending timeouts*) specifying the deadline that the server should honor for the request to be fulfilled. (See: [MCCI Server Operation](MCCIServerOperation)).
 -   The **Node Address** specifies the origin of the desired data. (If either are 0, it means "localhost". If -1, it means "any host". These requests will not be forwarded under any circumstances.)
 -   The **Variable ID** specifies the name of the desired data. (If 0, it means wildcard. These requests will not be forwarded under any circumstances.)
 -   The **Revision** specifies the desired revision, with 0 being a special case that means "the latest".
@@ -85,10 +85,10 @@ The server's configuration contains:
 
 ### Client Connection
 
-TBD: the handshaking that happens between client and server to establish how many bytes might be used in each Variable ID and Node Address. The server and client should also verify that they are using the same (SHA1-same) [Distribution Schema](../MCCIDistributionSchema). Alternatively, the schema could be read by the server only, and the client could query the server for the relevant mappings. This alternate approach might be problematic because it would require the client to abort at runtime (rather than at startup) if any variable names are not available.
+TBD: the handshaking that happens between client and server to establish how many bytes might be used in each Variable ID and Node Address. The server and client should also verify that they are using the same (SHA1-same) [Distribution Schema](MCCIDistributionSchema). Alternatively, the schema could be read by the server only, and the client could query the server for the relevant mappings. This alternate approach might be problematic because it would require the client to abort at runtime (rather than at startup) if any variable names are not available.
 
 See Also
 --------
 
--   [MCCIProtocolTestCases](../MCCIProtocolTestCases)
+-   [MCCIProtocolTestCases](MCCIProtocolTestCases)
 

@@ -46,6 +46,6 @@ I created this walk-through on Ubuntu 12.04; any recent Debian or derivative sho
         make modules_install INSTALL_MOD_PATH=/media/rootfs
         cp arch/arm/boot/uImage /media/boot
 
-    Change `/media/rootfs` and `/media/boot` to correspond to your root filesystem and boot partitions. See [InstallOnGumstixOvero](../InstallOnGumstixOvero) for details on partitioning your SD card and creating a filesystem.
+    Change `/media/rootfs` and `/media/boot` to correspond to your root filesystem and boot partitions. See [InstallOnGumstixOvero](InstallOnGumstixOvero) for details on partitioning your SD card and creating a filesystem.
 
 

@@ -66,9 +66,9 @@ Ugly API Draft 0
 
 TES (10/1/12)
 
--   [MessageCodec](../MessageCodec) looks good, in general. I'm not sold on discarding the DCCLConfig protobuf message, but would consider having a simpler overload for configure (like you have above) without it.
+-   [MessageCodec](MessageCodec) looks good, in general. I'm not sold on discarding the DCCLConfig protobuf message, but would consider having a simpler overload for configure (like you have above) without it.
 -   As a point of style, I prefer to use pointers instead of non-const reference. This makes it clear from reading the calling code that your object is going to be modified. See encode / decode methods above.
--   [TypeRegistry](../TypeRegistry) needs a way to load a \*.proto file directly. I think [DynamicProtobufManager](../DynamicProtobufManager) and [FieldCodecManager](../FieldCodecManager) are still separate concepts. Perhaps rather than having [TypeRegistry](../TypeRegistry) at all, we put the reduced (simplified) loading of messages & codecs in [MessageCodec](../MessageCodec)?
+-   [TypeRegistry](TypeRegistry) needs a way to load a \*.proto file directly. I think [DynamicProtobufManager](DynamicProtobufManager) and [FieldCodecManager](FieldCodecManager) are still separate concepts. Perhaps rather than having [TypeRegistry](TypeRegistry) at all, we put the reduced (simplified) loading of messages & codecs in [MessageCodec](MessageCodec)?
 -   if we're getting rid of "decode\_repeated", decode needs a way to be called recursively, either by returning the remaining part of the unused byte string or taking a string pointer and removing the used bytes. That is,
 
         std::string decode(const std::string& bytes, google::protobuf::Message* msg); // returns remainder
@@ -79,8 +79,8 @@ CAM (10/5/12)
 
 -   Pointers v. non-const reference is fine - I'll probably forget, but I will try to conform (and have no problem with it). I just try to be good about const vs. non-const references to indicate mutability.
 -   I think we need an encode/decode repeated on further reflection, though I'd love to just use a std::list&lt;Message\*&gt; rather than the templating stuff. I understand why you're doing it (smart pointers) so we can talk about this.
--   I like the idea of a simplified set of API calls for loading messages/codecs, but I don't know if it's practical. If you have two [MessageCodec](../MessageCodec)'s, how do they share the set of field codecs? Are they static? Do you register once per instance? Neither of those seemed palatable based on our previous discussions, but I'm all ears if you have an idea.
--   I took another stab at a "two-registry" solution - [ProtobufRegistry](../ProtobufRegistry) may just be DPM and that's fine. I'm not stuck on names at all.
+-   I like the idea of a simplified set of API calls for loading messages/codecs, but I don't know if it's practical. If you have two [MessageCodec](MessageCodec)'s, how do they share the set of field codecs? Are they static? Do you register once per instance? Neither of those seemed palatable based on our previous discussions, but I'm all ears if you have an idea.
+-   I took another stab at a "two-registry" solution - [ProtobufRegistry](ProtobufRegistry) may just be DPM and that's fine. I'm not stuck on names at all.
 
 <!-- -->
 
@@ -117,7 +117,7 @@ CAM (10/5/12)
 
 TES (10/8/12)
 
--   On the subject of templates and pointers: perhaps we make two API classes, a basic API (e.g. [MessageBasicCodec](../MessageBasicCodec)) that inherits from the advanced API (e.g. [MessageCodec](../MessageCodec)). The advanced API can have calls like
+-   On the subject of templates and pointers: perhaps we make two API classes, a basic API (e.g. [MessageBasicCodec](MessageBasicCodec)) that inherits from the advanced API (e.g. [MessageCodec](MessageCodec)). The advanced API can have calls like
 
         template<typename GoogleProtobufMessagePointer>
             void encode_repeated(std::string* encoded, const std::list<GoogleProtobufMessagePointer>& msgs)
@@ -127,12 +127,12 @@ TES (10/8/12)
         void encode_repeated(std::string* encoded, const std::list<google::protobuf::Message*>& msgs)
         { MessageCodec::encode_repeated(encoded, msgs); }
 
--   I think we should think of the reasons one would use more than one [MessageCodec](../MessageCodec). The one I can think of is using one for Micro-Modem mini-packets and one for normal data (using different ID codecs). In this case I don't think they would share any of the same messages, and thus each [MessageCodec](../MessageCodec) could have its own [FieldCodecRegistry](../FieldCodecRegistry) and [ProtobufRegistry](../ProtobufRegistry).
+-   I think we should think of the reasons one would use more than one [MessageCodec](MessageCodec). The one I can think of is using one for Micro-Modem mini-packets and one for normal data (using different ID codecs). In this case I don't think they would share any of the same messages, and thus each [MessageCodec](MessageCodec) could have its own [FieldCodecRegistry](FieldCodecRegistry) and [ProtobufRegistry](ProtobufRegistry).
 
 Logging
 =======
 
-I think we can make this pretty simple by defining just our own custom streambuf, and doing away with [FlexOstream](../FlexOstream) and the various manipulators/color stuff completely. I left the name [FlexOstreamBuf](../FlexOstreamBuf) in there so you know what I'm talking about but I think we do away with that name too (maybe alternatively use DCCLLogBuffer?):
+I think we can make this pretty simple by defining just our own custom streambuf, and doing away with [FlexOstream](FlexOstream) and the various manipulators/color stuff completely. I left the name [FlexOstreamBuf](FlexOstreamBuf) in there so you know what I'm talking about but I think we do away with that name too (maybe alternatively use DCCLLogBuffer?):
 
     // .h
     namespace dccl {

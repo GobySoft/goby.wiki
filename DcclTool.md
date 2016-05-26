@@ -94,7 +94,7 @@ shared library
 Encode
 ======
 
-(hex ascii, base64 ascii, Protobuf [TextFormat](../TextFormat) ascii)
+(hex ascii, base64 ascii, Protobuf [TextFormat](TextFormat) ascii)
 
     echo "x: 23 y: 60 z: 57" | dccl -e -l libsomething.so -m ProtoMessageName --format=[textformat|hex|base64]
     echo "x: 23 y: 60 z: 57" | dccl -e [-I /some/proto/path] -f file.proto -m ProtoMessageName --format=[textformat|hex|base64]
