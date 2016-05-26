@@ -1,5 +1,3 @@
-\#format rst
-
 Goby provides a number of examples that are stored in either
 
 -   `goby/share/examples` (built from source locally)

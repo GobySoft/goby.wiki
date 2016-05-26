@@ -1,5 +1,3 @@
-\#format rst
-
 These instructions are rather terse and assume you have some familiarity building Debian filesystems from scratch. [InstallOnGumstixOvero](../InstallOnGumstixOvero) has more detail, some of which will be relevant here.
 
 1.  Change Soekris to 57600 baud

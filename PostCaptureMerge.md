@@ -1,5 +1,3 @@
-\#format rst
-
 Post CAPTURE 2011 changes merge (mostly all goby-acomms)
 ========================================================
 

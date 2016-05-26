@@ -1,5 +1,3 @@
-\#format rst
-
 MCCI: Mission-Centric Communications Infrastructure
 ===================================================
 

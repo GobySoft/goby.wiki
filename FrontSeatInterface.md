@@ -1,5 +1,3 @@
-\#format rst
-
 iFrontSeat / FrontSeatInterfaceBase Finite State Machine (FSM)
 ==============================================================
 

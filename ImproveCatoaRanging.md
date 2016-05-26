@@ -1,5 +1,3 @@
-\#format rst
-
 Discussion on the blueprint improve-catoa-ranging registered at <https://blueprints.launchpad.net/goby/+spec/improve-catoa-ranging>
 
 For our reference, the WHOI manual including CATOA: [401004-SPEC Micro-Modem Synchronous Navigation Guide](http://acomms.whoi.edu/documents/Synchronous%20Navigation%20With%20MicroModem%20RevD.pdf)

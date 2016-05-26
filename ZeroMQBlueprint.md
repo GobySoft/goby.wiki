@@ -1,5 +1,3 @@
-\#format rst
-
 Wire specification \[uint32 - protocol specification (e.g. CCL, DCCL, Protobuf, ... )\]\[type/name/subname/subsubname\]\[body of message (variable bytes)\]
 
 e.g. \[00000000000001\]\[[MyMessage](../MyMessage)\]\[0x2bacd34ef34...\] which is 0x000000014d794d6573736167652bacd34ef34...

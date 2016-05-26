@@ -1,5 +1,3 @@
-\#format rst
-
 -   [TobySchneider](../TobySchneider)
 -   [TestingProfile](../TestingProfile)
 -   [IanKatz](../IanKatz)

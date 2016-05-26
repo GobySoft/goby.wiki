@@ -1,5 +1,3 @@
-\#format rst
-
 Open Source Projects used in Goby
 =================================
 

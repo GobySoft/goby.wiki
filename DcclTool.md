@@ -1,5 +1,3 @@
-\#format rst
-
 discussion for the blueprint <https://blueprints.launchpad.net/dccl/+spec/dccl-tool>
 
 Rationale: Have a command line tool that can work with DCCL messages (analyze (for designing and inspection of sizes)/encode/decode).

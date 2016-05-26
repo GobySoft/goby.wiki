@@ -1,5 +1,3 @@
-\#format rst
-
 This page explains the logical flow of sending messages using the WHOI Micro-Modem in the Goby driver `MMDriver`.
 
 A few things up front:

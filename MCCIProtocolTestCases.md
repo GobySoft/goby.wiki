@@ -1,5 +1,3 @@
-\#format rst
-
 MCCI: Protocol Test Cases
 =========================
 

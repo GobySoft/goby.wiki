@@ -1,5 +1,3 @@
-\#format rst
-
 Compiling the Gumstix kernel
 ============================
 

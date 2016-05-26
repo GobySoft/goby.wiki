@@ -1,5 +1,3 @@
-\#format rst
-
 DCCL ID Assignment Table
 ========================
 

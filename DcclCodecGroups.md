@@ -1,5 +1,3 @@
-\#format rst
-
 discussion for the blueprint <https://blueprints.launchpad.net/dccl/+spec/dccl-codec-groups>
 
 Primary rationale: We want to improve the default codecs but preserve full backwards compatibility with version 2.

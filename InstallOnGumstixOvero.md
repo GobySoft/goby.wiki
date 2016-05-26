@@ -1,5 +1,3 @@
-\#format rst
-
 This walk-through teaches you how to set up Debian on an embedded ARM computer, the Gumstix Overo. If you already have a working Linux distribution on your Gumstix and want only to install Goby, you may want to skip straight to [InstallFromSource](../InstallFromSource). Please make any changes or corrections to this document ([create a wiki account](../GobyHome) first if you don't have one).
 
 Conventions

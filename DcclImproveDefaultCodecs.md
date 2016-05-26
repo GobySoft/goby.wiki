@@ -1,5 +1,3 @@
-\#format rst
-
 discussion for the blueprint <https://blueprints.launchpad.net/dccl/+spec/dccl-improve-default-codecs>
 
 Primary rationale: the repeated field implementation in v2 is quite inefficient when you want max\_repeat to be any reasonable size. Also, the optional embedded message codec in v2 is buggy: <https://bugs.launchpad.net/dccl/+bug/1181026>

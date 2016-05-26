@@ -1,5 +1,3 @@
-\#format rst
-
 Discussion on the blueprint dccl-protobuf-overhaul registered at <https://blueprints.launchpad.net/goby/+spec/dccl-protobuf-overhaul>
 
 The goal of this blueprint is to rewrite DCCL to use Google Protocol Buffers as the object typing instead of custom XML defined objects used in DCCL v1 and prior.

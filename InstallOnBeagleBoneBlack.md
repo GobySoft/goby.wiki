@@ -1,5 +1,3 @@
-\#format rst
-
 This walk-through teaches you how to set up Debian Wheezy on an embedded ARM computer, the BeagleBone Black (or BBB).
 
 Conventions

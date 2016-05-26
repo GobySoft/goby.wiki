@@ -1,5 +1,3 @@
-\#format rst
-
 Preliminary docs on pAcommsHandler / pTranslator translation functionality
 ==========================================================================
 

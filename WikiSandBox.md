@@ -1,5 +1,3 @@
-\#format rst \#\# Please edit system and help pages ONLY in the master wiki! \#\# For more information, please see MoinMoin:MoinDev/Translation. \#\# master-page:WikiSandBox
-
 Wiki Sand Box
 =============
 

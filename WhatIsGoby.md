@@ -1,5 +1,3 @@
-\#format rst
-
 What is Goby?
 =============
 

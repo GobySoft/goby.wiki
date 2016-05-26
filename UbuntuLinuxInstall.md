@@ -1,5 +1,3 @@
-\#format rst
-
 Stable Series (Version 2.1)
 ===========================
 

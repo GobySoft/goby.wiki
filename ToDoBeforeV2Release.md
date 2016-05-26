@@ -1,5 +1,3 @@
-\#format rst
-
 List of Broken things to fix + to do before release (Version 2.0.2)
 ===================================================================
 
