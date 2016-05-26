@@ -9,7 +9,7 @@ iFrontSeat / FrontSeatInterfaceBase Finite State Machine (FSM)
 
 -   command substate FSM
 
-    [[attachments/graphviz-fs\_substate-cb14006a3d3f19e3231518fda7bc3de8bce74d37.png]]
+    [[attachments/graphviz-fs_substate-cb14006a3d3f19e3231518fda7bc3de8bce74d37.png]]
 
 Frontseat FSM
 =============
