@@ -51,7 +51,7 @@ Other Goby Sites
 Contributing to the Wiki
 ------------------------
 
-You are welcome to contribute your knowledge here. Unfortunately, we have a significant problem with spam. To avoid spammers, **we ask you to please email** [<toby@gobysoft.org>](mailto:toby@gobysoft.org) **asking to have an account created** and we will get back to you quickly with your credentials. Many apologies for the inconvenience.
+You are welcome to contribute your knowledge here. Please feel free to edit this wiki if you have useful information to share with the community. 
 
 Who we are
 ----------
