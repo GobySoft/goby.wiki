@@ -72,7 +72,7 @@ Steps to use pTranslator/pAcommsHandler:
         2.  TECHNIQUE\_PROTOBUF\_NATIVE\_ENCODED: exactly the same as if you used the default binary Google encoding (binary), represented as a byte string. This tends to break the MOOS tools that assume strings are ASCII / UTF-8. I'm not even sure MOOS can handle transporting this correctly.
         3.  TECHNIQUE\_COMMA\_SEPARATED\_KEY\_EQUALS\_VALUE\_PAIRS: all fields represented as key1=value1,key2=value2,... Messages with submessages flattened and the keys assembled by concatenation separated with "\_". This is similar to the existing "NODE\_REPORT" variable.
         4.  TECHNIQUE\_FORMAT: sort of like printf / scanf, except instead of typed directives (e.g. %d), I use numeric directives that correspond the protobuf message field id (e.g. foobar=%2%). Submessages can be referenced using ":" (e.g. %5:1%, where field 5 is a Message), repeated fields can be referenced using "." (e.g. %7.1%, where field 7 is repeated). Note the ending % on each directive, which is different than printf.
-        5.  TECHNIQUE\_PREFIXED\_PROTOBUF\_TEXT\_FORMAT (my recommendation for MOOS). Same as TECHNIQUE\_PROTOBUF\_TEXT\_FORMAT but prefixed with <%22@PB>\[[TypeName](../TypeName)\] ", so that you can put multiple Protobuf Types in a single MOOS Variable (if you really need to). It's also quite human readable and allows for programs to read / write generic Protobuf messages.
+        5.  TECHNIQUE\_PREFIXED\_PROTOBUF\_TEXT\_FORMAT (my recommendation for MOOS). Same as TECHNIQUE\_PROTOBUF\_TEXT\_FORMAT but prefixed with "@PB[TypeName] ", so that you can put multiple Protobuf Types in a single MOOS Variable (if you really need to). It's also quite human readable and allows for programs to read / write generic Protobuf messages.
 
             This technique is useful enough, I made two shortcut functions for use in your C++ code (\#include "goby/moos/moos\_protobuf\_helpers.h"): :
 
@@ -85,7 +85,7 @@ Steps to use pTranslator/pAcommsHandler:
 
 A translator\_entry needs to be defined for each protobuf message you want to use. Multiple translator\_entries can be created for a given Protobuf Message if they are all TRIGGER\_PUBLISH.
 
-All this verbiage is useless without an example. See [[attachments/test.moos\_test.moos\`<attachment:None%60_> which uses attachment:node\_report.proto\_node)report.proto\`<attachment:None%60_> (change library paths and then "pAntler test.moos"]].
+All this verbiage is useless without an example. See [test.moos](attachments/test.moos) which uses attachment:node\_report.proto\_node)report.proto\`<attachment:None%60_> (change library paths and then "pAntler test.moos").
 
 > -   pTranslator\_MOOS2PB converts a bunch of NAV\* MOOS junk into a single TECHNIQUE\_PREFIXED\_PROTOBUF\_TEXT\_FORMAT encoded message and writes it to NODE\_REPORT\_LOCAL\_PB. - pTranslator\_PB2MOOS does the opposite, taking the nice NODE\_REPORT\_LOCAL\_PB and writing VEHNAME\_NAV\_X and VEHNAME\_NAV\_Y (shows use of TECHNIQUE\_FORMAT and how it works in `moos_var` too).
 
