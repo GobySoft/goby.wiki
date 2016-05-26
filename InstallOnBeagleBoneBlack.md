@@ -91,10 +91,10 @@ Copy the BBB Bootloader and Kernel
 
 Download the relevant boot files (which are attached to this page):
 
--   a x-loader binary image i.e. MLO [[attachments/MLO]]MLO\`<attachment:None%60_>
--   a u-boot bootloader binary image i.e. u-boot.img, [[attachments/u-boot.img]]u-boot.img\`<attachment:None%60_>
--   a kernel binary image i.e. zImage, [[attachments/3.8.13-bone35.zImage\_3.8.13-bone35.zImage\`<attachment:None%60_> from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel>, and corresponding modules, firmware, and kernel device tree binaries (attachment:3.8.13-bone35-modules.tar.gz\_3.8.13-bone35-modules.tar.gz\`<attachment:None%60_>, attachment:3.8.13-bone35-firmware.tar.gz\_3.8.13-bone35-firmware.tar.gz\`<attachment:None%60_>, attachment:3.8.13-bone35-dtbs.tar.gz)3.8.13-bone35-dtbs.tar.gz\`<attachment:None%60_>]]
--   a u-boot environment file i.e. uEnv.txt, [[attachments/uEnv.txt]]uEnv.txt\`<attachment:None%60_> from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript>.
+-   a x-loader binary image i.e. MLO [[attachments/MLO]]
+-   a u-boot bootloader binary image i.e. u-boot.img, [[attachments/u-boot.img]]
+-   a kernel binary image i.e. zImage, [[attachments/3.8.13-bone35.zImage]] from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel>, and corresponding modules, firmware, and kernel device tree binaries.
+-   a u-boot environment file i.e. uEnv.txt, [[attachments/uEnv.txt]] from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript>.
 
 The copying **order matters**!
 
