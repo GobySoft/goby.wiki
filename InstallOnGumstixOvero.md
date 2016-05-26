@@ -45,7 +45,7 @@ Hardware you need
 Software we will install
 ========================
 
--   Official Gumstix bootloaders and kernel (2.6.39) image: [[attachments/MLO\_MLO\`<attachment:None%60_>, attachment:u-boot.bin\_u-boot.bin\`<attachment:None%60_>, attachment:uImage)uImage\`<attachment:None%60_>. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](../CompileGumstixKernel]].
+-   Official Gumstix bootloaders and kernel (2.6.39) image. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](../CompileGumstixKernel]].
 -   Debian 6 *squeeze* which was the *stable* release at the time of this writing. The architecture is [armel](http://wiki.debian.org/ArmEabiPort). We'll be making use of the [Emdebian](http://www.emdebian.org/) *grip* distribution which provides some tools and a subset of packages adapted from *squeeze* to use less disk space. We'll also be getting some packages from the main *squeeze* repository as well.
 
 Setup: Host
@@ -91,11 +91,11 @@ When you're done, close gparted and let the SD card partitions automount by remo
 Copy the Gumstix Bootloader and Kernel
 ======================================
 
-Download the relevant boot files (which are attached to this page, originally from <http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/>):
+Download the relevant boot files (<http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/>):
 
--   a x-loader binary image e.g. MLO [[attachments/MLO]]MLO\`<attachment:None%60_>
--   a u-boot bootloader binary image e.g. u-boot.bin, [[attachments/u-boot.bin]]u-boot.bin\`<attachment:None%60_>
--   a kernel binary image e.g. uImage, [[attachments/uImage]]uImage\`<attachment:None%60_>.
+-   a x-loader binary image e.g. MLO
+-   a u-boot bootloader binary image e.g. u-boot.bin
+-   a kernel binary image e.g. uImage
 
 The copying **order matters**!
 
@@ -103,61 +103,8 @@ The copying **order matters**!
     sudo cp u-boot.bin /media/boot
     sudo cp uImage /media/boot
 
-Test using the Gumstix Angstrom distribution (optional)
-=======================================================
-
-If you'd like to make sure your Gumstix hardware setup is working before creating the Debian filesystem, you can use the default Angstrom distribution that Gumstix provides. To do so:
-
-1.  Download [[attachments/omap3-desktop-nand-image-overo-booted.tar.bz2]]omap3-desktop-nand-image-overo-booted.tar.bz2\`<attachment:None%60_>
-
-\#.
-
->     cd /media/rootfs
->     sudo tar xfj /path/to/omap3-desktop-nand-image-overo-booted.tar.bz2
-
-1.  `ls` should show:
-
-        bin   dev  home  linuxrc  mnt   sbin  tmp  var
-        boot  etc  lib   media    proc  sys   usr
-
-\#.
-
->     sudo umount /media/boot
->     sudo umount /media/rootfs
-
-1.  Remove the SD card from the host and insert into the Gumstix.
-2.  Attach the mini USB-B to USB-A cable from the Console port on the Tobi board to the host. A USB serial device (e.g. `/dev/ttyUSB0`) will be created on the host.
-3.  Start a serial console on the host
-
-        picocom /dev/ttyUSB0 -b 115200
-
-4.  Power on the Gumstix.
-5.  The Gumstix should boot via the serial console. Username is *root* with no password.
-6.  When you are done, power off the Gumstix, remove the SD card and reinsert into the host. Carefully clear the rootfs to prepare for the Debian installation:
-
-        sudo rm -rf /media/rootfs/*
-
 Obtain a root filesystem
 ========================
-
-Download a pre-prepared Emdebian root filesystem
-------------------------------------------------
-
-If you want to save time, you can simply download one of the root filesystems that I have already prepared and skip to [Copying over the Root Filesystem](InstallOnGumstixOvero#CopyOverRootFs):
-
--   Basic filesystem created by following the instructions in this section: [[attachments/basic\_emdebian\_grip\_armel\_rootfs.tar.gz\_basic\_emdebian\_grip\_armel]]rootfs.tar.gz\`<attachment:None%60_>
--   Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: Forthcoming soon.
-
-Whichever you choose, untar them to a folder on your machine (e.g. ~/gumstix/rootfs):
-
-    # host
-    mkdir -p ~/gumstix/rootfs
-    cd ~/gumstix/rootfs
-    sudo tar xfvz basic_emdebian_grip_armel_rootfs.tar.gz .
-
-If you use these in a chroot on your computer, replace the /usr/bin/qemu-arm-static in the downloaded filesystem with the one from your system or the version mismatch can cause problems.
-
-Otherwise, this section will teach you how to make your own root filesystem from scratch.
 
 Create a Emdebian root filesystem on the host
 ---------------------------------------------
