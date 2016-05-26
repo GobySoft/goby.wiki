@@ -16,7 +16,6 @@ Contents
 -   [QuickStart](QuickStart): get started using Goby now.
 -   [InstallingGoby](InstallingGoby): steps for installing Goby on various platforms.
 -   [Examples](Examples): simple snippets of code showing how to use Goby.
--   [AboutTheWiki](AboutTheWiki): information to help you use this wiki.
 
 Developer
 ---------
