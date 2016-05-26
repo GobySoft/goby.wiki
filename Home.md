@@ -12,7 +12,7 @@ The Goby Underwater Autonomy Project aims to create a unified framework for mult
 Contents
 --------
 
--   [WhatIsGoby](../WhatIsGoby): a brief description of what the Goby project contains.
+-   [WhatIsGoby](WhatIsGoby): a brief description of what the Goby project contains.
 -   [QuickStart](../QuickStart): get started using Goby now.
 -   [InstallingGoby](../InstallingGoby): steps for installing Goby on various platforms.
 -   [Examples](../Examples): simple snippets of code showing how to use Goby.
