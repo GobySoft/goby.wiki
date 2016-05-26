@@ -28,17 +28,17 @@ Developer
 Other Goby Sites
 ----------------
 
--   [[attachments/github.png) Github source code page (download or checkout code, bug/issue tracking]]
+-   [[attachments/github.png]] Github source code page (download or checkout code, bug/issue tracking)
 
     > <https://github.com/GobySoft/goby>
 
--   [[attachments/paper.png) Documentation (including Doxygen]]
+-   [[attachments/paper.png]] Documentation (including Doxygen)
 
     > <http://gobysoft.org/doc/2.1>
 
 -   [[attachments/moin.png]] Wiki
 
-    > <http://gobysoft.org/wiki>
+    > <https://github.com/GobySoft/goby/wiki>
 
 -   [[attachments/mailman.png]] Mailing list
 
@@ -47,10 +47,6 @@ Other Goby Sites
 -   [[attachments/ubuntu.png]] Ubuntu packages
 
     > <https://launchpad.net/~goby-dev/+archive/ppa>
-
--   [[attachments/cdash.png]] Nightly build dashboard
-
-    > <http://gobysoft.org/CDash>
 
 Contributing to the Wiki
 ------------------------
