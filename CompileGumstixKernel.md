@@ -26,7 +26,7 @@ I created this walk-through on Ubuntu 12.04; any recent Debian or derivative sho
 
     (Here's where you could choose a newer kernel version by choosing a different git branch).
 
-3.  Set your environmental variables to use the correct cross-toolchain (download: [[attachments/kernel-dev-deb.env]]
+3.  Set your environmental variables to use the correct cross-toolchain (download: [[attachments/kernel-dev-deb.env]])
 
         source kernel-dev-deb.env
 
