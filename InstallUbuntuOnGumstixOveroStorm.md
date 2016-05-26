@@ -46,7 +46,7 @@ Hardware you need
 Software we will install
 ========================
 
--   Gumstix bootloaders and kernel (3.2) image: attachment:MLO\_MLO\`<attachment:None%60_>, attachment:u-boot.img\_u-boot.img\`<attachment:None%60_>, attachment:uImage\_uImage\`<attachment:None%60_>, attachment:modules.tar.xz\_modules.tar.xz\`<attachment:None%60_>, attachment:kernel-config\_kernel-config\`<attachment:None%60_>. I built these images from the repositories: [Linux 3.2](https://github.com/tsaubergine/linux/tree/tes-omap-3.2) (commit 7d06c6e) and [u-boot 2014-07](https://github.com/tsaubergine/u-boot/tree/v2014.07-wip). If you prefer to compile your own kernel, see [CompileGumstixKernel](../CompileGumstixKernel).
+-   Gumstix bootloaders and kernel (3.2) image: (attachments/MLO\_MLO\`<attachment:None%60_>, attachment:u-boot.img\_u-boot.img\`<attachment:None%60_>, attachment:uImage\_uImage\`<attachment:None%60_>, attachment:modules.tar.xz\_modules.tar.xz\`<attachment:None%60_>, attachment:kernel-config)kernel-config\`<attachment:None%60_>. I built these images from the repositories: [Linux 3.2](https://github.com/tsaubergine/linux/tree/tes-omap-3.2) (commit 7d06c6e) and [u-boot 2014-07](https://github.com/tsaubergine/u-boot/tree/v2014.07-wip). If you prefer to compile your own kernel, see [CompileGumstixKernel](../CompileGumstixKernel).
 -   Ubuntu 12.04 *precise* which was the long term support (LTS) release compatible with Linux 3.2. The architecture is [armhf](https://wiki.debian.org/ArmHardFloatPort).
 
 Setup: Host
@@ -63,7 +63,7 @@ Partition the SD Card
 
 I will walk through one way of formatting the SD card. Further details of formatting the SD card for the Gumstix are available on their website: <http://www.gumstix.org/create-a-bootable-microsd-card.html>.
 
-The SD card is usually seems to usually be `/dev/mmcblk0`, so I'll assume that's what it is here. Download the Gumstix partition tool: attachment:mk2partsd\_mk2partsd\`<attachment:None%60_>.
+The SD card is usually seems to usually be `/dev/mmcblk0`, so I'll assume that's what it is here. Download the Gumstix partition tool: (attachments/mk2partsd)mk2partsd\`<attachment:None%60_>.
 
 1.  Unmount any existing partitions, e.g.
 
@@ -84,10 +84,10 @@ Copy the Gumstix Bootloader and Kernel
 
 Download the relevant boot files (which are attached to this page):
 
--   a x-loader binary image i.e MLO attachment:MLO\_MLO\`<attachment:None%60_>
--   a u-boot bootloader binary image i.e. u-boot.img, attachment:u-boot.img\_u-boot.img\`<attachment:None%60_>
--   a kernel binary image i.e. uImage, attachment:uImage\_uImage\`<attachment:None%60_>.
--   kernel modules attachment:modules.tar.xz\_modules.tar.xz\`<attachment:None%60_>
+-   a x-loader binary image i.e MLO (attachments/MLO)MLO\`<attachment:None%60_>
+-   a u-boot bootloader binary image i.e. u-boot.img, (attachments/u-boot.img)u-boot.img\`<attachment:None%60_>
+-   a kernel binary image i.e. uImage, (attachments/uImage)uImage\`<attachment:None%60_>.
+-   kernel modules (attachments/modules.tar.xz)modules.tar.xz\`<attachment:None%60_>
 
 The copying **order matters**!
 

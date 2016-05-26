@@ -87,7 +87,7 @@ Steps to use pTranslator/pAcommsHandler:
 
 A translator\_entry needs to be defined for each protobuf message you want to use. Multiple translator\_entries can be created for a given Protobuf Message if they are all TRIGGER\_PUBLISH.
 
-All this verbiage is useless without an example. See attachment:test.moos\_test.moos\`<attachment:None%60_> which uses attachment:node\_report.proto\_node\_report.proto\`<attachment:None%60_> (change library paths and then "pAntler test.moos").
+All this verbiage is useless without an example. See (attachments/test.moos\_test.moos\`<attachment:None%60_> which uses attachment:node\_report.proto\_node)report.proto\`<attachment:None%60_> (change library paths and then "pAntler test.moos").
 
 > -   pTranslator\_MOOS2PB converts a bunch of NAV\* MOOS junk into a single TECHNIQUE\_PREFIXED\_PROTOBUF\_TEXT\_FORMAT encoded message and writes it to NODE\_REPORT\_LOCAL\_PB. - pTranslator\_PB2MOOS does the opposite, taking the nice NODE\_REPORT\_LOCAL\_PB and writing VEHNAME\_NAV\_X and VEHNAME\_NAV\_Y (shows use of TECHNIQUE\_FORMAT and how it works in `moos_var` too).
 
