@@ -21,7 +21,7 @@ Motivation
 
 Consider AUVs **A**, **B**, **C**, **D**, **E**, and **F** with the following data links, red for underwater acoustic and blue for abovewater radio ethernet:
 
-(attachments/graphviz-G11-e794fea5cd0ca1137f0f8a469a3de73000c92ec5.png)
+[[attachments/graphviz-G11-e794fea5cd0ca1137f0f8a469a3de73000c92ec5.png]]
 
 We seek to enable the following use cases for communication in unified manner:
 
@@ -32,11 +32,11 @@ We seek to enable the following use cases for communication in unified manner:
 5.  **Distributed caching**: **A** requests the same information from **E**, but **B** delivers a cached copy of it without forwarding the request
 6.  [Dead drops](http://en.wikipedia.org/wiki/Dead_drop): **B** delivers information to **D** and disconnects. Later, **F** connects to **D** in order to retrieve the information that originated from **B**
 
-    (attachments/graphviz-G11-50bbd5353768079bdf2598bdbd745c14a9cefa69.png)
+    [[attachments/graphviz-G11-50bbd5353768079bdf2598bdbd745c14a9cefa69.png]]
 
 7.  **Communicative behavior**: **A** needs a high volume of data from **E**, so both vehicles decide to surface and establish a radio link between themselves
 
-    (attachments/graphviz-G11-e66eb12f6df99a4a60e187d31caabc40e4e28c9f.png)
+    [[attachments/graphviz-G11-e66eb12f6df99a4a60e187d31caabc40e4e28c9f.png]]
 
 We require these cases to remain operable in situations where packet losses are at least 50%, and where single-hop delay is at least 5 seconds.
 

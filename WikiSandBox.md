@@ -9,15 +9,15 @@ You may want to open [HelpOnEditing](../HelpOnEditing) in a new window or tab wh
 
 ------------------------------------------------------------------------
 
-(attachments/graphviz-finite\_state\_machine-c8c7b912eadff739247fb90762f3dc22cd7426fc.png)
+[[attachments/graphviz-finite\_state\_machine-c8c7b912eadff739247fb90762f3dc22cd7426fc.png]]
 
-(attachments/graphviz-MOOS6-59285a21b903b0b10a63bfde5ae4091650ed784e.png)
+[[attachments/graphviz-MOOS6-59285a21b903b0b10a63bfde5ae4091650ed784e.png]]
 
-(attachments/graphviz-G11-149cabd9848990d5e9a8a2770814fe47871b5da0.png)
+[[attachments/graphviz-G11-149cabd9848990d5e9a8a2770814fe47871b5da0.png]]
 
-(attachments/graphviz-G-b1a68636d619798bec19e8affe5f32a3ff23d157.png)
+[[attachments/graphviz-G-b1a68636d619798bec19e8affe5f32a3ff23d157.png]]
 
-(attachments/graphviz-E-78bc6ac006040e58fa3142308d45ca7c02b85936.png)
+[[attachments/graphviz-E-78bc6ac006040e58fa3142308d45ca7c02b85936.png]]
 
 Formatting
 ----------

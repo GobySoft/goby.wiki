@@ -18,7 +18,7 @@ The graph is colored as follows:
 -   Red edges: path upon failure.
 -   Green edges: path upon success.
 
-(attachments/graphviz-deb3-300a2622f7ecc143821d1e78aba07579e4897bd5.png)
+[[attachments/graphviz-deb3-300a2622f7ecc143821d1e78aba07579e4897bd5.png]]
 
 Upstream author
 ===============
@@ -159,7 +159,7 @@ Upload package(s)
 
 In order to build packages that depend on another package, the dependency needs to be built and available, either locally or in the main Debian repository. Our group has a set of projects (outside of the main Debian repository) with this dependency graph:
 
-(attachments/graphviz-build-9203add3b580569e0571bdb9af6d9d0e01420d0d.png)
+[[attachments/graphviz-build-9203add3b580569e0571bdb9af6d9d0e01420d0d.png]]
 
 Thus `moos` must be built first, then uploaded (locally), before building `goby2` or `moos-ivp`, which must both be built and uploaded before building `lamss` and so on.
 

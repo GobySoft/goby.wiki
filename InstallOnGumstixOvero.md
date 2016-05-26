@@ -47,7 +47,7 @@ Hardware you need
 Software we will install
 ========================
 
--   Official Gumstix bootloaders and kernel (2.6.39) image: (attachments/MLO\_MLO\`<attachment:None%60_>, attachment:u-boot.bin\_u-boot.bin\`<attachment:None%60_>, attachment:uImage)uImage\`<attachment:None%60_>. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](../CompileGumstixKernel).
+-   Official Gumstix bootloaders and kernel (2.6.39) image: [[attachments/MLO\_MLO\`<attachment:None%60_>, attachment:u-boot.bin\_u-boot.bin\`<attachment:None%60_>, attachment:uImage)uImage\`<attachment:None%60_>. If you prefer to compile your own kernel (e.g. to use the power management features described in [Sakoman's blog](http://www.sakoman.com/OMAP/an-overiew-of-omap3-power-management-with-2639-pm.html), see [CompileGumstixKernel](../CompileGumstixKernel]].
 -   Debian 6 *squeeze* which was the *stable* release at the time of this writing. The architecture is [armel](http://wiki.debian.org/ArmEabiPort). We'll be making use of the [Emdebian](http://www.emdebian.org/) *grip* distribution which provides some tools and a subset of packages adapted from *squeeze* to use less disk space. We'll also be getting some packages from the main *squeeze* repository as well.
 
 Setup: Host
@@ -86,7 +86,7 @@ The SD card is usually seems to usually be `/dev/mmcblk0`, so I'll assume that's
 
 When you're done, the SD card should look something like this:
 
-(attachments/gparted.png)
+[[attachments/gparted.png]]
 
 When you're done, close gparted and let the SD card partitions automount by removing the card and reinserting it. Alternatively you can mount on the command line with `mount`.
 
@@ -95,9 +95,9 @@ Copy the Gumstix Bootloader and Kernel
 
 Download the relevant boot files (which are attached to this page, originally from <http://cumulus.gumstix.org/images/angstrom/factory/2011-08-30-1058/>):
 
--   a x-loader binary image e.g. MLO (attachments/MLO)MLO\`<attachment:None%60_>
--   a u-boot bootloader binary image e.g. u-boot.bin, (attachments/u-boot.bin)u-boot.bin\`<attachment:None%60_>
--   a kernel binary image e.g. uImage, (attachments/uImage)uImage\`<attachment:None%60_>.
+-   a x-loader binary image e.g. MLO [[attachments/MLO]]MLO\`<attachment:None%60_>
+-   a u-boot bootloader binary image e.g. u-boot.bin, [[attachments/u-boot.bin]]u-boot.bin\`<attachment:None%60_>
+-   a kernel binary image e.g. uImage, [[attachments/uImage]]uImage\`<attachment:None%60_>.
 
 The copying **order matters**!
 
@@ -110,7 +110,7 @@ Test using the Gumstix Angstrom distribution (optional)
 
 If you'd like to make sure your Gumstix hardware setup is working before creating the Debian filesystem, you can use the default Angstrom distribution that Gumstix provides. To do so:
 
-1.  Download (attachments/omap3-desktop-nand-image-overo-booted.tar.bz2)omap3-desktop-nand-image-overo-booted.tar.bz2\`<attachment:None%60_>
+1.  Download [[attachments/omap3-desktop-nand-image-overo-booted.tar.bz2]]omap3-desktop-nand-image-overo-booted.tar.bz2\`<attachment:None%60_>
 
 \#.
 
@@ -147,7 +147,7 @@ Download a pre-prepared Emdebian root filesystem
 
 If you want to save time, you can simply download one of the root filesystems that I have already prepared and skip to [Copying over the Root Filesystem](InstallOnGumstixOvero#CopyOverRootFs):
 
--   Basic filesystem created by following the instructions in this section: (attachments/basic\_emdebian\_grip\_armel\_rootfs.tar.gz\_basic\_emdebian\_grip\_armel)rootfs.tar.gz\`<attachment:None%60_>
+-   Basic filesystem created by following the instructions in this section: [[attachments/basic\_emdebian\_grip\_armel\_rootfs.tar.gz\_basic\_emdebian\_grip\_armel]]rootfs.tar.gz\`<attachment:None%60_>
 -   Basic filesystem plus compiled Goby bazaar checkouts to /opt/goby/1.1 and /opt/goby/2.0: Forthcoming soon.
 
 Whichever you choose, untar them to a folder on your machine (e.g. ~/gumstix/rootfs):
