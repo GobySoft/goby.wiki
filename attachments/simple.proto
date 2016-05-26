@@ -1,0 +1,6 @@
+message SimpleConfig
+{ 
+    required double a_double = 1;
+    optional bool a_bool = 2;
+    optional string a_string = 3;
+}
