@@ -1,126 +1,145 @@
+#format rst
 ## Please edit system and help pages ONLY in the master wiki!
 ## For more information, please see MoinMoin:MoinDev/Translation.
-##master-page:WikiSandBox
-#format wiki
-#language en
-= Wiki Sand Box =
-'''Feel free to experiment here, after the four dashes below. Please do not create new pages without any meaningful content just to try it out!'''
+## master-page:WikiSandBox
 
-You may want to open HelpOnEditing in a new window or tab while you edit.
+Wiki Sand Box
+=============
 
-----
+**Feel free to experiment here, after the four dashes below. Please do not create new pages without any meaningful content just to try it out!**
 
-{{{#!GraphViz dot
-digraph finite_state_machine {
-splines=true;
-sep="+25,25";
-overlap=scalexy;
-nodesep=0.6;
-	good -> good [ label = "p" ];
-	bad -> bad [ label = "p" ];
-	good -> bad [ label = "1-p" ];
-	good -> bad [ label = "1-p"];
+You may want to open HelpOnEditing_ in a new window or tab while you edit.
 
-}
-}}}
+-------------------------
 
-{{{#!GraphViz neato
- graph MOOS6 {
-    MOOSDB -- { pHelmIvp iBellhop pAcommsHandler pEnvtGrad iHuxley } [dir=both color=red]
-    iBellhop -- { 1 2 3 } [dir=both color=blue]
-graph [overlap=false]
-  }
-}}}
 
-{{{#!GraphViz dot
- graph G11 {
-    a -- b [dir=both color=red]
-    a -- c [dir=both color=red]
-  }
-}}}
 
-{{{#!GraphViz dot
-digraph G
-{
- a -> b -> c;
- b -> d;
- a [shape=polygon,sides=5,peripheries=3,color=purple,style=filled];
- c [shape=polygon,sides=4,skew=.4,label="hello world"]
- d [shape=invtriangle];
- e [shape=polygon,sides=4,distortion=.7];
- }
-}}}
-{{{#!GraphViz dot
- digraph E {
- main -> parse -> execute;
- main -> init;
- main -> cleanup;
- cleanup -> main;
- execute -> make_string;
- execute -> printf
- init -> make_string;
- main -> printf;
- execute -> compare;
- }
-}}}
-<<Anchor(formatting)>>
-== Formatting ==
-''italic'' '''bold''' {{{typewriter}}}
+`attachment:graphviz-finite_state_machine-c8c7b912eadff739247fb90762f3dc22cd7426fc.png`_
 
-`backtick typewriter` (configurable)
+`attachment:graphviz-MOOS6-59285a21b903b0b10a63bfde5ae4091650ed784e.png`_
 
-~+bigger +~ ~-smaller this is how it works  -~
+`attachment:graphviz-G11-149cabd9848990d5e9a8a2770814fe47871b5da0.png`_
 
-{{{
-preformatted some more
-and some more lines too
-}}}
-{{{
-#!python
-def syntax(highlight):
-    print "on"
-    return None
-}}}
-{{{
-#!java
-  public void main(String[] args]){
-     System.out.println("Hello world!");
-  }
-}}}
-== Linking ==
-HelpOnEditing MoinMoin:InterWiki
+`attachment:graphviz-G-b1a68636d619798bec19e8affe5f32a3ff23d157.png`_
 
-http://moinmo.in/ [[http://www.python.org/|Python]]
+`attachment:graphviz-E-78bc6ac006040e58fa3142308d45ca7c02b85936.png`_
 
-someone@example.com
+.. _formatting:
+
+
+
+Formatting
+----------
+
+*italic* **bold** ``typewriter``
+
+``backtick typewriter`` (configurable)
+
+:big:`bigger`  :small:`smaller this is how it works`  
+
+::
+
+   preformatted some more
+   and some more lines too
+
+::
+
+   def syntax(highlight):
+       print "on"
+       return None
+
+::
+
+     public void main(String[] args]){
+        System.out.println("Hello world!");
+     }
+
+Linking
+-------
+
+HelpOnEditing_ InterWiki_
+
+http://moinmo.in/ Python_
+
+`someone@example.com`_
 
 There are anchor links here:
- * [[#anchorname1]]
- * [[#formatting|Anchor with description(to Formatting block)]]
 
-=== Image Link ===
-{{http://c2.com/sig/wiki.gif}}
+* `#anchorname1`_
 
-== Smileys ==
-/!\ Alert
+* `Anchor with description(to Formatting block)`_
 
-<<ShowSmileys>>
+Image Link
+~~~~~~~~~~
 
-<<Anchor(anchorname1)>>
-== Lists ==
-=== Bullet ===
- * first
+http://c2.com/sig/wiki.gif
+
+Smileys
+-------
+
+|/!/| Alert
+
+`[[ShowSmileys]]`_
+
+.. _anchorname1:
+
+
+
+Lists
+-----
+
+Bullet
+~~~~~~
+
+* first
+
   1. nested and numbered
-  1. numbered lists are renumbered
- * second
- * third blockquote
-  . deeper
-=== Glossary ===
- Term:: Definition
-=== Drawing ===
-{{drawing:mytest}}
-{{drawing:anywikitest.adraw}}
-= Heading 1 =
-== Heading 2 ==
-=== Heading 3 ===
-==== Heading 4 ====
+
+  #. numbered lists are renumbered
+
+* second
+
+* third blockquote
+
+    deeper
+
+Glossary
+~~~~~~~~
+
+Term  Definition
+
+Drawing
+~~~~~~~
+
+`mytest.tdraw`_ `anywikitest.adraw`_
+
+Heading 1
+=========
+
+Heading 2
+---------
+
+Heading 3
+~~~~~~~~~
+
+Heading 4
+:::::::::
+
+.. ############################################################################
+
+.. _HelpOnEditing: ../HelpOnEditing
+
+.. _InterWiki: ../wiki:MoinMoin:InterWiki
+
+.. _Python: http://www.python.org/
+
+.. _someone@example.com: mailto:someone@example.com
+
+.. _#anchorname1: WikiSandBox#anchorname1
+
+.. _Anchor with description(to Formatting block): WikiSandBox#formatting
+
+.. _mytest.tdraw: drawing:mytest.tdraw
+
+.. _anywikitest.adraw: drawing:anywikitest.adraw
+
