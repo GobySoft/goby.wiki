@@ -1,6 +1,6 @@
 Mapping of WHOI Micro-Modem rates to packet and frames:
 
-(from <http://acomms.whoi.edu/documents/uModem%20Software%20Interface%20Guide.pdf>)
+(from <http://acomms.whoi.edu/wp-content/uploads/sites/20/2014/09/401040-SIG-Micromodem-Software-Interface-Guide.pdf>)
 
 | Packet Type | Max. num. of Frames | Bytes/Frame | Bytes/Packet |
 |-|-|-|-|
