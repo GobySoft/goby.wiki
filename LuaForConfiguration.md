@@ -5,7 +5,7 @@ Right now in [Goby2](http://launchpad.net/goby/2.0) we're using Protocol Buffers
 
 E.g.,
 
-[[attachments/simple.proto)simple.proto\`<attachment:None%60_> (defines a "message" that gets compiled to a C++ / Java / Python **class**]]
+[simple.proto](attachments/simple.proto) (defines a "message" that gets compiled to a C++ / Java / Python **class**)
 
     message SimpleConfig
     {
@@ -14,13 +14,13 @@ E.g.,
         optional string a_string = 3;
     }
 
-[[attachments/simple.pb.cfg)simple.pb.cfg\`<attachment:None%60_> (equivalent to a single ProcessConfig block of a ".moos" file]]
+[simple.pb.cfg](attachments/simple.pb.cfg) (equivalent to a single ProcessConfig block of a ".moos" file)
 
     a_double: 3.14159
     a_bool: true
     a_string: "hello"
 
-Which becomes (in C++) [[attachments/simple.cpp]]simple.cpp\`<attachment:None%60_>
+Which becomes (in C++) [simple.cpp](attachments/simple.cpp)
 
     #include "simple.pb.h"
     #include "goby/core.h"
@@ -49,7 +49,7 @@ which you can run by
     g++ simple.cpp simple.pb.cc -o simple -lgoby_core -I ~/goby/2.0/include -L ~/goby/2.0/lib
     ./simple simple.pb.cfg -d
 
-The problem is however, that [[attachments/simple.pb.cfg\_simple.pb.cfg\`<attachment:None%60_> is static and contains no scripting capability. What would be powerful is combining the schema (.proto) enforced configuration that we already have with the scripting power provided by Lua. I think this could work perhaps by redefining (or as an option) attachment:simple.pb.cfg]]simple.pb.cfg\`<attachment:None%60_> to simple.lua:
+The problem is however, that [simple.pb.cfg](attachments/simple.pb.cfg) is static and contains no scripting capability. What would be powerful is combining the schema (.proto) enforced configuration that we already have with the scripting power provided by Lua. I think this could work perhaps by redefining (or as an option) [simple.pb.cfg](attachments/simple.pb.cfg) to simple.lua:
 
 **simple.lua**
 
@@ -60,7 +60,7 @@ The problem is however, that [[attachments/simple.pb.cfg\_simple.pb.cfg\`<attach
       a_string  = "hello",
     }
 
-With some additional code in goby::core::Application to call the Lua API and instantiate the appropriate proto file, the [[attachments/simple.cpp]]simple.cpp\`<attachment:None%60_> code shouldn't need to change.
+With some additional code in goby::core::Application to call the Lua API and instantiate the appropriate proto file, the [simple.cpp](attachments/simple.cpp) code shouldn't need to change.
 
 Support for class based configuration hierarchy
 ===============================================
