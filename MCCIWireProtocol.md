@@ -17,7 +17,14 @@ After the system is configured, launched, and running, there are several desired
 
 A **data packet** is organized as follows:
 
-\[Table not converted\]
+|              |                   |
+|--------------|-------------------|
+| Node Address | unsigned integer |
+| Variable ID | unsigned integer |
+| Revision | unsigned integer |
+| Payload | byte array |
+
+
 
 -   The **Node Address** is similar to an IP address. It uniquely identifies the MCCI server -- each MCCI server in the system of autonomous vehicles must have a distinct address. The value of 0 is a special case, indicating the "localhost" MCCI server.
 -   The **Variable ID** represents the name of the data (a string) according to its entry in the [Distribution Schema](../MCCIDistributionSchema).
@@ -27,13 +34,22 @@ A **data packet** is organized as follows:
 
 Data produced by a client is sent to its server as a **production packet**.
 
-\[Table not converted\]
+|              |                   |
+|--------------|-------------------|
+| Variable ID | unsigned integer |
+| Response ID | unsigned integer |
+| Payload | byte array |
+
 
 -   The **Response ID** will be used by the server in response to this request; it can be any value the client wants, however a value of 0 indicates that the client does not want a response sent.
 
 The server responds with an **acceptance packet**.
 
-\[Table not converted\]
+|              |                   |
+|--------------|-------------------|
+| Response ID | unsigned integer |
+| Revision | unsigned integer |
+
 
 -   The **Response ID** is copied from the production packet, and the server provides the revision of the **data packet** that resulted from the client's original **production packet**.
 
@@ -41,7 +57,14 @@ The server responds with an **acceptance packet**.
 
 All requests for data are sent to a client's own server.
 
-\[Table not converted\]
+|              |                   |
+|--------------|-------------------|
+| Timeout | unsigned integer |
+| Node Address | unsigned integer |
+| Variable ID | unsigned integer |
+| Revision | unsigned integer |
+| Quantity | unsigned integer |
+| Direction | bit |
 
 -   The **Timeout** is a timestamp in milliseconds (*IK: Can't use timeout duration, otherwise forwarding the request would result in never-ending timeouts*) specifying the deadline that the server should honor for the request to be fulfilled. (See: [MCCI Server Operation](../MCCIServerOperation)).
 -   The **Node Address** specifies the origin of the desired data. (If either are 0, it means "localhost". If -1, it means "any host". These requests will not be forwarded under any circumstances.)
