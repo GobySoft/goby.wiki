@@ -89,12 +89,12 @@ When you're done, close gparted and let the SD card partitions automount by remo
 Copy the BBB Bootloader and Kernel
 ==================================
 
-Download the relevant boot files (which are attached to this page):
+Download the relevant boot files:
 
--   a x-loader binary image i.e. MLO [[attachments/MLO]]
--   a u-boot bootloader binary image i.e. u-boot.img, [[attachments/u-boot.img]]
--   a kernel binary image i.e. zImage, [[attachments/3.8.13-bone35.zImage]] from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel>, and corresponding modules, firmware, and kernel device tree binaries.
--   a u-boot environment file i.e. uEnv.txt, [[attachments/uEnv.txt]] from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript>.
+-   a x-loader binary image MLO
+-   a u-boot bootloader binary image i.e. u-boot.img
+-   a kernel binary image i.e. zImage, from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-LinuxKernel>, and corresponding modules, firmware, and kernel device tree binaries.
+-   a u-boot environment file i.e. uEnv.txt, from <http://eewiki.net/display/linuxonarm/BeagleBone+Black#BeagleBoneBlack-uEnv.txtbasedbootscript>.
 
 The copying **order matters**!
 
