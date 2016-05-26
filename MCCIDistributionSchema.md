@@ -23,43 +23,36 @@ Implementation
 
 The data distribution is implemented as an SQLite database with the following tables:
 
-\[Table not converted\]
+| Variable (implemented as 'var' due to reserved words) |                  |                                                                 |
+|-------------------------------------------------------|------------------|-----------------------------------------------------------------|
+| var_id                                                | unsigned integer |                                                                 |
+| name                                                  | string           |                                                                 |
+| enabled                                               | boolean          |                                                                 |
+| category_id                                           | unsigned integer | category.category_id                                            |
+| protobuf                                              | (identifier)     | Pointer to protobuf definition                                  |
+| unit                                                  | (identifier)     | OPTIONAL Pointer to UnitsML (or equivalent) definition of units |
 
 The Variable table is the only part of the distribution schema that is used by the MCCI server. Only the first 3 fields are used in server operation ("enable" being used to allow elements of a master schema to be turned on and off as desired). Protobuf and unit need not be present in a MCCI schema, although they may be of inestimable value to other system components.
 
-\[Table not converted\]
+| Category           |                                                                 |                      |
+|--------------------|-----------------------------------------------------------------|----------------------|
+| category_id        | unsigned integer                                                |                      |
+| name               | string                                                          |                      |
+| parent_category_id | unsigned integer                                                | category.category_id |
+| unsigned integer   | category.category_id                                            |                      |
+| (identifier)       | Pointer to protobuf definition                                  |                      |
+| (identifier)       | OPTIONAL Pointer to UnitsML (or equivalent) definition of units |                      |
 
-The Category table is used to provide a hierarchy of organization for a given variable (such as Sensors.. raw:: html  
-&rarr;
+The Category table is used to provide a hierarchy of organization for a given variable (such as Sensors->External->Ocean->CTD->**Salinity**, Sensors->Internal->Navigation->Velocity->DVL->**DVL\_X**). This would be used by various debugging tools to help visually organize the data.
 
-External.. raw:: html  
-&rarr;
+| Tag    |                  |
+|--------|------------------|
+| tag_id | unsigned integer |
+| name   | string           |
 
-Ocean.. raw:: html  
-&rarr;
-
-CTD.. raw:: html  
-&rarr;
-
-**Salinity**, Sensors.. raw:: html  
-&rarr;
-
-Internal.. raw:: html  
-&rarr;
-
-Navigation.. raw:: html  
-&rarr;
-
-Velocity.. raw:: html  
-&rarr;
-
-DVL.. raw:: html  
-&rarr;
-
-**DVL\_X**). This would be used by various debugging tools to help visually organize the data.
-
-\[Table not converted\]
-
-\[Table not converted\]
+| Variable_Tag (implemented as var_tag for consistency) |                  |            |
+|-------------------------------------------------------|------------------|------------|
+| var_id                                                | unsigned_integer | var.var_id |
+| tag_id                                                | unsigned integer | tag.tag_id |
 
 The Tag and Variable\_Tag tables can also be used by debugging tools to name arbitrary collections of variables. For example, all inputs and outputs in a chain of navigation-related processes.
