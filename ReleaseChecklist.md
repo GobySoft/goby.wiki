@@ -1,2 +1,29 @@
 Goby Release Checklist:
 
+* Merge all relevant pull requests into version branch (e.g. 2.1)
+* Check build and unit tests
+* Update version, release date (and soversion, if relevant) in `CMakeLists.txt`
+* Update release notes in release.txt
+* Commit and push updated version, etc.
+* Click "Draft a new release" at https://github.com/GobySoft/goby/releases
+* Grab the source tarball for the release using `git archive`:
+
+        git archive --prefix=goby2-2.1.2/ -o goby2-2.1.2.tar.gz 2.1.2
+
+* Build the Debian source package
+       
+        mv goby2-2.1.2.tar.gz ~/deb/src/goby2_2.1.2.orig.tar.gz
+        tar xfz goby2_2.1.2.orig.tar.gz 
+        cd goby2-2.1.2
+        bzr co lp:~goby-dev/goby/debian2 debian
+        cd debian
+        dch -i
+        # edit release notes for one of the Ubuntu LTS releases
+        debuild -S -sa
+        
+* Edit changelog for the other Ubuntu LTS releases
+     
+        emacs changelog 
+        # change release name and release distro
+        debuild -S -sd
+
