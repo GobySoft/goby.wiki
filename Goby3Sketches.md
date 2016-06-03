@@ -53,5 +53,7 @@ node\_interface -&gt; protobuf\_node ... to zeromq\_service -&gt; protobuf\_serv
    - libboost-signals-dev: use signals2, header only (isn't this the case in goby2? - perhaps used by Wt)
    - Wt: perhaps a python framework, Flask or Django?
    - NCurses: maybe we don't need the ncurses gui
+   - Protobuf: Keep
+   - ZeroMQ: Keep
 
 
