@@ -30,7 +30,7 @@ DCCL ID Assignment Table
 | 40-43 | Unassigned | |
 | 44-47 | Phoenix International | |
 | 48-51 | Unassigned | |
-| 52-55 | Unassigned | |
+| 52-55 | Autonomous Marine Systems | |
 | 56-59 | Unassigned | |
 | 60-63 | Unassigned | |
 | 64-123 | Unassigned | |
@@ -64,4 +64,6 @@ DCCL ID Assignment Table
 | 9216-9471 (0x24XX) | Scientific Systems Company, Inc. (SSCI) | |
 | 9472-11263 | Unassigned | |
 | 11263-11519 (0x2CXX) | Phoenix International | |
-| 16384-32767 | Unassigned | |
+| 11520-13312 | Unassigned || 
+| 13312-13567 (0x34XX) | Autonomous Marine Systems | | 
+| 13567-32767 | Unassigned | |
