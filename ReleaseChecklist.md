@@ -27,3 +27,6 @@ Goby Release Checklist:
         # change release name and release distro
         debuild -S -sd
 
+* Upload to PPA
+
+        dput ppa:goby-dev/ppa goby2_2.1.2-0gobydev6~ubuntu12.04.1_source.changes
