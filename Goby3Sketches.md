@@ -1,7 +1,7 @@
 ### Architectural
 
 - Requires C++11
-- No goby_moos
+- No goby_moos?
 - Not entirely compatible with Goby2
 
 ### Big Ideas
@@ -10,13 +10,15 @@
   - publish(intraprocess), e.g. interthread comms
   - publish(intraplatform, aka interprocess), e.g. UNIX sockets, TCP
   - publish(interplatform), e.g. Goby ModemDriver
-- Subscriptions at interplatform level: time interval between publications or priority level - tie this into Queue priority ideas?
--   Perhaps change inheritance hierarchy from
 
-node\_interface -&gt; protobuf\_node ... to zeromq\_service -&gt; protobuf\_service ... and include the desired service in the end application
+- Subscriptions at interplatform level: time interval between publications or priority level - tie this into Queue priority ideas?
+
+- Subscription scope forwarded: For a fully qualified subscription (e.g. type, group, vehicle specified for InterPlatform or type, group, process for InterProcess), the subscription is forwarded into that scope and future publications are forwarded to the outer scope.
+
+- Request/Reply infrastructure that acts in parallel to the pub/sub
 
 ### Reworkings 
--   Use enumerations for "groups" instead of strings
+-   Use enumerations for "groups" instead of strings - only at interplatform level
 -   Change wire protocol from /\[uint32\]MARSHALLING\_SCHEME/\[string\]group/\[string\]protobuf-name to
 
 \[uint32\]MARSHALLING\_SCHEME\[uint32\]group-enum\[uint32\]protobuf-type-hash/dccl id?
@@ -30,7 +32,7 @@ node\_interface -&gt; protobuf\_node ... to zeromq\_service -&gt; protobuf\_serv
 
 - Rewrite linebasedcomms
     - Simplify interface
-    - Fix asio loop to not buffer data, just call async_read_until repeatedly
+    - ~~Fix asio loop to not buffer data, just call async_read_until repeatedly~~ - this is done in 2.1-improve-iridium-driver
     - use boost::circular_buffer instead of vector for storing data
 
 - goby::util::as
