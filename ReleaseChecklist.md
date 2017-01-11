@@ -8,13 +8,14 @@ Goby Release Checklist:
 * Click "Draft a new release" at https://github.com/GobySoft/goby/releases
 * Grab the source tarball for the release using `git archive`:
 
-        git archive --prefix=goby2-2.1.2/ -o goby2-2.1.2.tar.gz 2.1.2
+        RELEASE=2.1.2
+        git archive --prefix=goby2-$RELEASE/ -o goby2-$RELEASE.tar.gz $RELEASE
 
 * Build the Debian source package
        
-        mv goby2-2.1.2.tar.gz ~/deb/src/goby2_2.1.2.orig.tar.gz
-        tar xfz goby2_2.1.2.orig.tar.gz 
-        cd goby2-2.1.2
+        mv goby2-$RELEASE.tar.gz ~/deb/src/goby2_$RELEASE.orig.tar.gz
+        tar xfz goby2_$RELEASE.orig.tar.gz 
+        cd goby2-$RELEASE
         bzr co lp:~goby-dev/goby/debian2 debian
         cd debian
         dch -i
