@@ -32,8 +32,9 @@ DCCL ID Assignment Table
 | 48-51 | Unassigned | |
 | 52-55 | Autonomous Marine Systems | |
 | 56-59 | Unassigned | |
-| 60-63 | Unassigned | |
-| 64-123 | Unassigned | |
+| 60-63 | Applied Physical Sciences (APS) | |
+| 64-67 | Applied Physical Sciences (APS) | |
+| 68-123 | Unassigned | |
 | 124-127 | Private / Testing | |
 
 **Two Byte Messages**
@@ -66,4 +67,6 @@ DCCL ID Assignment Table
 | 11263-11519 (0x2CXX) | Phoenix International | |
 | 11520-13312 | Unassigned || 
 | 13312-13567 (0x34XX) | Autonomous Marine Systems | | 
-| 13567-32767 | Unassigned | |
+| 13568-15359 | Unassigned ||
+| 15360-15615 (0x3CXX) | Applied Physical Sciences (APS) | |
+| 15616-32767 | Unassigned | |
