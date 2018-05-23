@@ -34,7 +34,10 @@ DCCL ID Assignment Table
 | 56-59 | Unassigned | |
 | 60-63 | Applied Physical Sciences (APS) | |
 | 64-67 | Applied Physical Sciences (APS) | |
-| 68-123 | Unassigned | |
+| 68 | WHOI DSL | dsl.progressive_imagery.protobuf.J2KMainHeader |
+| 69 | WHOI DSL | dsl.progressive_imagery.protobuf.J2KPacketFragment |
+| 70-71 | WHOI DSL | Reserved |
+| 72-123 | Unassigned | |
 | 124-127 | Private / Testing | |
 
 **Two Byte Messages**
