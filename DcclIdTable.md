@@ -73,7 +73,8 @@ DCCL ID Assignment Table
 | 13312-13567 (0x34XX) | Autonomous Marine Systems | | 
 | 13568-15359 | Unassigned ||
 | 15360-15615 (0x3CXX) | Applied Physical Sciences (APS) | |
-| 15616-17407 | Unassigned | |
+| 15616-15871 (0x3DXX) | Applied Physical Sciences (APS) | J-Series Messages |
+| 15872-17407 | Unassigned | |
 | 17408 (0x4400) | WHOI DSL | dsl.progressive_imagery.protobuf.J2KTransferStatus |
 | 17409-17663 (0x44XX) | WHOI DSL | Reserved |
 | 17664-32767 | Unassigned | |
