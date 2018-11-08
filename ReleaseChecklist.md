@@ -16,7 +16,7 @@ Goby Release Checklist:
         mv goby2-$RELEASE.tar.gz ~/deb/src/goby2_$RELEASE.orig.tar.gz
         tar xfz goby2_$RELEASE.orig.tar.gz 
         cd goby2-$RELEASE
-        bzr co lp:~goby-dev/goby/debian2 debian
+        git clone git@github.com:GobySoft/goby-debian.git -b 2.0 debian
         cd debian
         dch -i
         # edit release notes for one of the Ubuntu LTS releases
