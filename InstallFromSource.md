@@ -8,34 +8,28 @@ Please download or checkout the code using bazaar. Currently, version 2.1 is the
 Download
 --------
 
--   Download the latest release: <https://launchpad.net/goby/+download>
+-   Download the latest release: <https://github.com/GobySoft/goby/releases>
 -   Uncompress the tar.gz file:
 
         tar -xfvz goby*.tgz
 
-VCS Access (bazaar)
+VCS Access (Git)
 -------------------
 
 If you are a Goby developer or want the cutting edge version of Goby, use these instructions here. Please note that this code is likely to contain bugs.
 
--   Install bazaar (bzr) version control system: <http://wiki.bazaar.canonical.com/Download>
+-   Install Git version control system.
 -   Check out a branch of the goby project:
     -   Read-only:
 
-            bzr checkout lp:goby/2.1
-
-        (Please note that the following message that is displayed by bzr is *not* an error, as you are only attempting to gain read access to goby (not write): `You have not informed bzr of your Launchpad ID, and you must do this to write to Launchpad or access private data. See "bzr help launchpad-login".` )
+              git clone https://github.com/GobySoft/goby.git
 
     -   Read / write (developers of goby):
-        -   Register or login to launchpad: &lt;<https://launchpad.net/goby/+login>&gt;
-        -   Contact &lt;<https://launchpad.net/~tes>&gt; for access to the goby project
-        -   Let bzr know your launchpad id (replacing tes with your new launchpad id):
+        -   Register or login to Github.
+        -   Contact https://github.com/tsaubergine for access to the goby projec
+        -   Checkout a copy of goby:
 
-                bzr launchpad-login tes
-
-        -   Checkout a copy of goby (trunk):
-
-                bzr checkout lp:goby
+                git clone git@github.com:GobySoft/goby.git
 
 Configure, Compile, and Install
 ===============================
