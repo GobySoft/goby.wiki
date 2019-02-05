@@ -13,7 +13,6 @@ Goby3:
 Miscellaneous:
 
 -   [MicroModemDriverDataFlow](MicroModemDriverDataFlow)
--   [ToDoForV1](ToDoForV1)
 -   [ToDoBeforeV2Release](ToDoBeforeV2Release)
 -   [ToDoBeforeDcclV3Release](ToDoBeforeDcclV3Release)
 -   [PostCaptureMerge](PostCaptureMerge)
