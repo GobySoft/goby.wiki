@@ -9,8 +9,9 @@ DCCL ID Assignment Table
 | ID | Owner | Message Name |
 |------|--------|---------------|
 | 0  | Goby / DCCL | Not-a-valid-ID |
-| 1  | Goby | Multiple packed message |
-| 2-4 | Goby | Reserved |
+| 1  | Goby | Multiple packed message (is this used?) |
+| 2 | Goby | goby.middleware.protobuf.InterVehicleTransporterConfig |
+| 3-4 | Goby | Reserved |
 | 5 | Goby | goby.acomms.protobuf.MACUpdate |
 | 6 | Goby | goby.acomms.protobuf.NetworkAck |
 | 7 | Goby | goby.acomms.protobuf.FileFragment |
