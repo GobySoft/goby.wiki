@@ -10,7 +10,7 @@ DCCL ID Assignment Table
 |------|--------|---------------|
 | 0  | Goby / DCCL | Not-a-valid-ID |
 | 1  | Goby | Multiple packed message (is this used?) |
-| 2 | Goby | goby.middleware.protobuf.InterVehicleTransporterConfig |
+| 2 | Goby | goby.middleware.protobuf.InterVehicleSubscription |
 | 3-4 | Goby | Reserved |
 | 5 | Goby | goby.acomms.protobuf.MACUpdate |
 | 6 | Goby | goby.acomms.protobuf.NetworkAck |
