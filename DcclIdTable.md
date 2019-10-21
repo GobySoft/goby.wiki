@@ -54,6 +54,8 @@ DCCL ID Assignment Table
 | 515 | Goby/DCCL | micromodem.protobuf.HardwareControlCommand |
 | 516 | Goby/DCCL | goby.acomms.protobuf.TimeUpdateRequest |
 | 517 | Goby/DCCL | goby.acomms.protobuf.TimeUpdateResponse |
+| 518 | Goby/DCCL | goby.util.ais.protobuf.Position |
+| 519 | Goby/DCCL | goby.util.ais.protobuf.Voyage |
 | 5120-5375 (0x14XX) | MIT LAMSS | |
 | 5120 | MIT LAMSS |  MSTiffPiece  |
 | 5121 | MIT LAMSS |  MSTiffImageRequest |
