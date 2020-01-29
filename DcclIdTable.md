@@ -82,4 +82,6 @@ DCCL ID Assignment Table
 | 15872-17407 | Unassigned | |
 | 17408 (0x4400) | WHOI DSL | dsl.progressive_imagery.protobuf.J2KTransferStatus |
 | 17409-17663 (0x44XX) | WHOI DSL | Reserved |
-| 17664-32767 | Unassigned | |
+| 17664-19455 | Unassigned | |
+| 19456-19711 (0x4CXX) | Raytheon IDS (RAYCAT) | |
+| 19712-32767 | Unassigned | |
