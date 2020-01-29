@@ -39,7 +39,9 @@ DCCL ID Assignment Table
 | 69 | WHOI DSL | dsl.progressive_imagery.protobuf.J2KPacketFragment |
 | 70 | WHOI DSL | dsl.progressive_imagery.protobuf.J2KQueueUpdateAndAck |
 | 71 | WHOI DSL | Reserved |
-| 72-123 | Unassigned | |
+| 72-75 | Unassigned | |
+| 76-79 | Raytheon IDS (RAYCAT) | |
+| 77-123 | Unassigned | |
 | 124-127 | Private / Testing | |
 
 **Two Byte Messages**
