@@ -87,4 +87,6 @@ DCCL ID Assignment Table
 | 17409-17663 (0x44XX) | WHOI DSL | Reserved |
 | 17664-19455 | Unassigned | |
 | 19456-19711 (0x4CXX) | Raytheon IDS (RAYCAT) | |
-| 19712-32767 | Unassigned | |
+| 19712-20479 | Unassigned | |
+| 20480-20735 (0x50XX) | JaiaRobotics | |
+| 20736-32767 | Unassigned | |
