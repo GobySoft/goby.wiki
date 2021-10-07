@@ -41,7 +41,10 @@ DCCL ID Assignment Table
 | 71 | WHOI DSL | Reserved |
 | 72-75 | Unassigned | |
 | 76-79 | Raytheon IDS (RAYCAT) | |
-| 77-123 | Unassigned | |
+| 80 | JaiaRobotics | jaiabot.protobuf.Command | 
+| 81 | JaiaRobotics | jaiabot.protobuf.BotStatus | 
+| 82-83 | JaiaRobotics |
+| 84-123 | Unassigned | |
 | 124-127 | Private / Testing | |
 
 **Two Byte Messages**
