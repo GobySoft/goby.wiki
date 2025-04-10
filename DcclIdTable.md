@@ -44,8 +44,9 @@ DCCL ID Assignment Table
 | 76-79 | Raytheon IDS (RAYCAT) | |
 | 80 | JaiaRobotics | jaiabot.protobuf.Command | 
 | 81 | JaiaRobotics | jaiabot.protobuf.BotStatus | 
-| 82-83 | JaiaRobotics |
-| 84-123 | Unassigned | |
+| 82-83 | JaiaRobotics | |
+| 84-87 | BELUGA (GEOMAR) | |
+| 88-123 | Unassigned | |
 | 124-127 | Private / Testing | |
 
 **Two Byte Messages**
@@ -90,4 +91,6 @@ DCCL ID Assignment Table
 | 19456-19711 (0x4CXX) | Raytheon IDS (RAYCAT) | |
 | 19712-20479 | Unassigned | |
 | 20480-20735 (0x50XX) | JaiaRobotics | |
-| 20736-32767 | Unassigned | |
+| 20736-21503 | Unassigned | |
+| 21504-21759 (0x54XX) | BELUGA (GEOMAR) | |
+| 21760-32767 | Unassigned | |
